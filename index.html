@@ -446,6 +446,21 @@ function buildRows(src){
   return {rows,byScore,extra,bV,bC};
 }
 
+/* ---------- how much is needed to pass the unit above ---------- */
+function needFor(me,above,key,rows){
+  const mvAll=Math.max(1,...rows.map(r=>r.v)), mcAll=Math.max(1,...rows.map(r=>r.c));
+  const gap=x=>{
+    const mvv=me.v+(key==="v"?x:0), mcc=me.c+(key==="c"?x:0);
+    const mv=Math.max(mvAll,mvv), mc=Math.max(mcAll,mcc);
+    const a=S.wV*above.v/mv+S.wC*above.c/mc, m=S.wV*mvv/mv+S.wC*mcc/mc;
+    return m-a;
+  };
+  if(gap(1e9)<=1e-9) return null;
+  let lo=1,hi=1e9;
+  while(lo<hi){const mid=Math.floor((lo+hi)/2); if(gap(mid)>1e-9) hi=mid; else lo=mid+1}
+  return lo;
+}
+
 /* ---------- render ---------- */
 function chip(d,partial,base){
   if(d==null) return '<span class="chip nil">-</span>';
@@ -498,8 +513,15 @@ function render(src){
   let meBlock="";
   if(me&&withV.length){
     const above=byScore[me.pos-2];
-    const sub=me.pos===1?"Leading the standings":(above?(above.et-me.et).toFixed(2)+" points behind "+above.ab+", "+(lead.et-me.et).toFixed(2)+" behind the leader":"");
-    meBlock='<div class="stat me"><b>#'+me.pos+' of '+UNITS.length+'</b><span>'+esc(S.hi)+' standing</span><small>'+esc(sub)+'</small></div>';
+    let sub=me.pos===1?"Leading the standings":(above?(above.et-me.et).toFixed(2)+" points behind "+above.ab+", "+(lead.et-me.et).toFixed(2)+" behind the leader":"");
+    let sub2="";
+    if(me.pos===1&&byScore[1]) sub=sub+", "+(me.et-byScore[1].et).toFixed(2)+" points ahead of "+byScore[1].ab;
+    if(above){
+      const nv=needFor(me,above,"v",rows), nc=needFor(me,above,"c",rows), cw=S.cmMode==="raw"?"comments":"valid comments";
+      const parts=[]; if(nv!=null) parts.push("about "+fmt(nv)+" more views"); if(nc!=null) parts.push("about "+fmt(nc)+" more "+cw);
+      sub2=parts.length?"To pass "+above.ab+": "+parts.join(" or ")+", if the other units stay as they are.":"Passing "+above.ab+" takes a mix of more views and more "+cw+".";
+    }
+    meBlock='<div class="stat me"><b>#'+me.pos+' of '+UNITS.length+'</b><span>'+esc(S.hi)+' standing</span><small>'+esc(sub)+'</small>'+(sub2?'<small>'+esc(sub2)+'</small>':'')+'</div>';
   }
   $("stats").innerHTML=
     '<div class="stat"><b>'+withV.length+' of '+UNITS.length+'</b><span>Units with an entry</span></div>'+
