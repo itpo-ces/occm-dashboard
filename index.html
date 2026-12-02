@@ -52,13 +52,36 @@ button,input,select{font:inherit;color:inherit}
 #status.err{color:var(--neg);background:var(--neg-soft);padding:9px 13px;border-radius:9px}
 
 /* stats */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:26px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
-.stat.me{background:var(--gold-soft);border-color:var(--gold)}
-.stat b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:26px}
+.stats.nohero{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px}
 .stat span{color:var(--mut);font-size:13px}
-.stat.me b{color:var(--gold)}
-.stat small{display:block;color:var(--faint);font-size:12px;margin-top:1px}
+.stat b{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.stat b i,.hero em i{font-style:normal;font-size:14px;font-weight:500;color:var(--faint);letter-spacing:0}
+.stat small{color:var(--faint);font-size:12px}
+.stat small.up{color:var(--pos);font-weight:500}
+.hero{grid-column:1/-1;background:var(--gold-soft);border:1px solid var(--gold);border-radius:14px;padding:18px 22px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:center;min-width:0}
+.hero>div{display:flex;flex-direction:column;gap:12px;min-width:0}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hero-top span{font-weight:600}
+.hero-top small{display:block;color:var(--mut);font-weight:400;font-size:12.5px}
+.hero em{font-style:normal;font-size:38px;font-weight:650;letter-spacing:-.03em;color:var(--gold);line-height:1;white-space:nowrap}
+.hero-score{display:flex;align-items:baseline;gap:8px}
+.hero-score b{font-size:22px;font-weight:600}
+.hero-score span{color:var(--mut);font-size:13px}
+.hero .track{margin-top:0}
+.hero .track i{background:var(--gold)}
+.hero .gaps{gap:8px}
+.gaps div{display:flex;align-items:baseline;gap:8px}
+.gaps b{font-size:16px;font-weight:600;min-width:44px}
+.gaps span{color:var(--mut);font-size:13px}
+.need{border-left:1px solid color-mix(in srgb,var(--gold) 35%,transparent);padding-left:28px}
+.need-h{font-weight:600;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;color:var(--mut)}
+.opt b{color:var(--ink);font-size:15px;font-weight:600}
+.or{color:var(--faint);font-size:12.5px}
+.need p{margin:8px 0 0;color:var(--faint);font-size:12px}
 
 /* toolbar */
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
@@ -136,14 +159,17 @@ dialog::backdrop{background:rgb(10 15 26/.45);backdrop-filter:blur(3px)}
 @container (max-width:1500px){.h-est{display:none}}
 @container (max-width:1180px){.h-likes{display:none}}
 @media (max-width:1180px){.wrap{overflow-x:auto}}
-@media (min-width:821px) and (max-width:1100px){.stats{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:1100px){.hero{grid-template-columns:1fr;gap:16px}.need{border-left:0;padding-left:0;border-top:1px solid color-mix(in srgb,var(--gold) 35%,transparent);padding-top:14px}}
+@media (min-width:821px) and (max-width:1100px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat.wide{grid-column:span 2}}
 @media (max-width:820px){
   .page{padding:20px 14px 40px}
   .h-likes{display:none}
   .wrap{overflow-x:auto}
   table{min-width:600px}
   .stats{grid-template-columns:1fr 1fr;gap:10px}
-  .stat{padding:14px}
+  .stat.wide{grid-column:span 2}
+  .hero{padding:16px}
+  .stat{padding:12px 14px}
   .stat b{font-size:22px}
   .find{width:100%}
 }
@@ -509,26 +535,39 @@ function render(src){
   // stats
   const withV=rows.filter(r=>r.e);
   const sum=k=>withV.reduce((a,r)=>a+r[k],0);
-  const lead=byScore[0], me=byScore.find(r=>r.ab===S.hi);
-  let meBlock="";
+  const sumD=k=>{const a=withV.filter(r=>r[k]!=null); return a.length?a.reduce((x,r)=>x+r[k],0):null};
+  const lead=byScore[0], second=byScore[1], me=byScore.find(r=>r.ab===S.hi);
+  const cw=S.cmMode==="raw"?"comments":"valid comments";
+  const trend=(d,hrs)=>(d==null||d===0)?"":'<small class="up">'+(d>0?"+":"")+fmt(d)+' in '+hrs+'h</small>';
+  const tile=(label,val,sub,cls)=>'<div class="stat'+(cls?" "+cls:"")+'"><span>'+label+'</span><b>'+val+'</b>'+(sub||"")+'</div>';
+  let hero="";
   if(me&&withV.length){
     const above=byScore[me.pos-2];
-    let sub=me.pos===1?"Leading the standings":(above?(above.et-me.et).toFixed(2)+" points behind "+above.ab+", "+(lead.et-me.et).toFixed(2)+" behind the leader":"");
-    let sub2="";
-    if(me.pos===1&&byScore[1]) sub=sub+", "+(me.et-byScore[1].et).toFixed(2)+" points ahead of "+byScore[1].ab;
-    if(above){
-      const nv=needFor(me,above,"v",rows), nc=needFor(me,above,"c",rows), cw=S.cmMode==="raw"?"comments":"valid comments";
-      const parts=[]; if(nv!=null) parts.push("about "+fmt(nv)+" more views"); if(nc!=null) parts.push("about "+fmt(nc)+" more "+cw);
-      sub2=parts.length?"To pass "+above.ab+": "+parts.join(" or ")+", if the other units stay as they are.":"Passing "+above.ab+" takes a mix of more views and more "+cw+".";
+    let gaps="",need="";
+    if(!above){
+      gaps='<div class="gaps"><div><b>'+(second?(me.et-second.et).toFixed(2):"-")+'</b><span>points ahead of '+(second?esc(second.ab):"the next unit")+'</span></div></div>';
+    }else{
+      const g=[[(above.et-me.et).toFixed(2),"points behind "+esc(above.ab)+" (#"+above.pos+")"]];
+      if(above!==lead) g.push([(lead.et-me.et).toFixed(2),"points behind the leader, "+esc(lead.ab)]);
+      gaps='<div class="gaps">'+g.map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("")+'</div>';
+      const nv=needFor(me,above,"v",rows), nc=needFor(me,above,"c",rows), opts=[];
+      if(nv!=null) opts.push('<span class="opt"><b>+'+fmt(nv)+'</b> views</span>');
+      if(nc!=null) opts.push('<span class="opt"><b>+'+fmt(nc)+'</b> '+cw+'</span>');
+      need='<div class="need"><div class="need-h">To pass '+esc(above.ab)+'</div>'+
+        (opts.length?'<div class="opts">'+opts.join('<span class="or">or</span>')+'</div>':'<p>It takes a mix of more views and more '+cw+'.</p>')+
+        '<p>Estimates, if the other units stay as they are.</p></div>';
     }
-    meBlock='<div class="stat me"><b>#'+me.pos+' of '+UNITS.length+'</b><span>'+esc(S.hi)+' standing</span><small>'+esc(sub)+'</small>'+(sub2?'<small>'+esc(sub2)+'</small>':'')+'</div>';
+    hero='<div class="hero"><div><div class="hero-top"><span>'+esc(S.hi)+' standing<small>'+esc(me.name.replace(/^PNP /,""))+'</small></span><em>#'+me.pos+'<i> of '+UNITS.length+'</i></em></div>'+
+      '<div class="hero-score"><b>'+me.et.toFixed(2)+'%</b><span>total score</span></div>'+
+      '<div class="track"><i style="width:'+(me.et/Math.max(lead.et,0.0001)*100).toFixed(1)+'%"></i></div></div>'+gaps+need+'</div>';
   }
-  $("stats").innerHTML=
-    '<div class="stat"><b>'+withV.length+' of '+UNITS.length+'</b><span>Units with an entry</span></div>'+
-    '<div class="stat"><b>'+fmt(sum("v"))+'</b><span>Total views</span></div>'+
-    '<div class="stat"><b>'+fmt(sum("l"))+'</b><span>Total likes</span></div>'+
-    '<div class="stat"><b>'+fmt(sum("c"))+'</b><span>'+(S.cmMode==="raw"?"Total comments":"Valid comments")+'</span></div>'+
-    (withV.length?'<div class="stat"><b>'+lead.ab+'</b><span>Leading with '+lead.et.toFixed(2)+'%</span></div>':'')+meBlock;
+  $("stats").className="stats"+(hero?"":" nohero");
+  $("stats").innerHTML=hero+
+    tile("Units with an entry",withV.length+'<i> of '+UNITS.length+'</i>','<small>Videos found on the channel</small>')+
+    tile("Total views",fmt(sum("v")),trend(sumD("dv"),S.hV))+
+    tile("Total likes",fmt(sum("l")),trend(sumD("dl"),S.hV))+
+    tile(S.cmMode==="raw"?"Total comments":"Valid comments",fmt(sum("c")),trend(sumD("dc"),S.hC))+
+    (withV.length?tile("Leading the contest",esc(lead.ab)+'<i> '+lead.et.toFixed(2)+'%</i>','<small>'+esc(lead.name.replace(/^PNP /,""))+(second?", "+(lead.et-second.et).toFixed(2)+" points ahead of "+esc(second.ab):"")+'</small>',"wide"):"");
 
   // unassigned
   $("unm").hidden=!extra.length;
