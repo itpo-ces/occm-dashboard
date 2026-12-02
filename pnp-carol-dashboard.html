@@ -153,7 +153,8 @@ details p{margin:8px 0 0;max-width:720px}
 .rvh{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .rvh h3{margin:0;font-size:17px;font-weight:650}
 .rvh p{margin:2px 0 0;color:var(--mut);font-size:13px}
-.rvhint{color:var(--faint);font-size:12.5px}
+.rvu{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px}
+.rvu select{padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-weight:600}
 .rvsum{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-top:16px}
 .rvsum b{font-size:30px;font-weight:650;letter-spacing:-.02em;line-height:1.2}
 .rvsum span{color:var(--mut)}
@@ -726,7 +727,8 @@ function renderReview(){
   const rec=e&&!isDemo(e)?CM[e.id]:null;
   const items=!e?null:mode==="sample"?DEMO_REV:(rec&&rec.det?rec.items:null);
   const old=box.querySelector(".rvlist"), top=old?old.scrollTop:0;
-  const head='<div class="rvh"><div><h3>Comment review: '+esc(S.hi)+'</h3><p>'+(row?esc(row.name.replace(/^PNP /,"")):"")+'</p></div><small class="rvhint">Follows the highlighted unit in Settings</small></div>';
+  const sel='<select id="revU">'+UNITS.map(u=>'<option value="'+u[0]+'"'+(u[0]===S.hi?' selected':'')+'>'+u[0]+'</option>').join("")+'</select>';
+  const head='<div class="rvh"><div><h3>Comment review: '+esc(S.hi)+'</h3><p>'+(row?esc(row.name.replace(/^PNP /,"")):"")+'</p></div><label class="rvu">Unit '+sel+'</label></div>';
   box.innerHTML=head+(!e?'<p class="rvmsg">'+esc(S.hi)+' has no video yet, so there are no comments to review.</p>':
     !items?'<p class="rvmsg">Loading the comments of '+esc(S.hi)+'. This runs once for each unit you review.</p>':reviewBody(items,e));
   const nl=box.querySelector(".rvlist"); if(nl) nl.scrollTop=top;
@@ -741,6 +743,12 @@ $("rev").onclick=ev=>{
   store.set("pnpcarol.cmo",OVC);
   render(mode==="sample"?demo:entries);
 };
+$("rev").onchange=ev=>{
+  if(ev.target.id!=="revU") return;
+  S.hi=ev.target.value; store.set("pnpcarol.settings",S); revFilter="bad"; revLimit=60;
+  render(mode==="sample"?demo:entries); if(mode==="live") syncAll();
+};
+
 /* ---------- actions ---------- */
 function setStatus(m,err){const s=$("status");s.textContent=m||"";s.className=err?"err":""}
 async function refresh(){
