@@ -12,7 +12,7 @@ It runs entirely in the browser. There is no server, no build step and no databa
 - Summary tiles for totals and the current leader, with 3-hour and 12-hour trends.
 - Sort by score, views, likes or comments, plus a unit search box.
 - CSV export, light and dark themes, and a layout that works on phones.
-- A **Comment review** panel that lists comments with links or promo phrases, so you can correct the spam filter by hand.
+- A **Comment review** panel for the highlighted unit that lists its comments that are not counted (spam, repeats, PNP TV) and its counted ones, so you can correct the spam filter by hand.
 - Optional auto-refresh.
 - A **Preview sample** mode with made-up numbers, so you can see the layout without an API key.
 
@@ -57,15 +57,15 @@ YouTube does not show whether a commenter follows the channel, so "organic" is e
 
 ### Comment review panel
 
-Under the table, **Comment review** lists every comment that has a link or a promo phrase, with the unit, the account name, the reason it was flagged (promo link, promo phrase, or link that is not promo) and whether it is counted as spam or valid.
+The **Comment review** panel sits under the table and always follows the **highlighted unit**. Change the unit with the drop-down in the panel header (or in Settings) and the panel, the standing card and the counts all switch together.
 
-- Use **Mark spam** or **Mark valid** to overrule the filter for one comment, and **Reset** to go back to the automatic result. The scores update straight away.
-- Use the filter buttons to show all flagged comments, only those counted as spam, only links counted as valid, or only the ones you changed.
+- A summary shows how many comments are valid, with a colored bar for counted, spam, repeat and PNP TV comments.
+- The default view lists **Not counted** comments: spam, repeat comments from an account that already has a counted comment (or repeated text, depending on the counting mode) and comments by PNP TV itself. Each one says why it is not counted.
+- Use the filter chips to see **Counted** comments, only spam, only repeats, only PNP TV, the ones you changed, or all.
+- **Mark spam** or **Mark valid** overrules the filter for one comment, and **Reset** goes back to the automatic result. Scores update straight away. A repeat comment cannot be made valid, and PNP TV comments are skipped by the setting.
 - Your choices are saved in this browser and are kept when you use **Recount all comments**.
 - Links are shown as plain text and cannot be clicked from the panel.
-- All spam still counts once in total, so marking a comment as spam removes it from the valid count and marking it valid adds it back under the one-per-account rule.
-- Only the first 240 characters of a flagged comment are saved for the panel. Other comments are saved as small hashes only.
-- The first time you open this version, all comments are counted again once, because the spam rule changed.
+- To show every comment of the reviewed unit, its comments are saved with their text (first 240 characters) and author name. The first time you review a unit, that video's comments are loaded once more. Other videos keep only flagged comments as text; the rest are small hashes.
 
 ## Setup
 

@@ -144,21 +144,51 @@ a.watch:hover{text-decoration:underline}
 details{margin-top:18px;color:var(--mut)}
 summary{cursor:pointer;color:var(--ink);font-weight:500}
 details p{margin:8px 0 0;max-width:720px}
-#unm,#rev{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+#unm{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
 #unm p{color:var(--ink);margin:12px 0 0}
 #unm select{margin-top:4px;padding:6px 8px;border:1px solid var(--line);background:var(--bg);border-radius:8px;max-width:100%}
 #unm a{color:var(--accent)}
-#rev .rvbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
-#rev .rvlist{max-height:420px;overflow:auto;margin-top:8px}
-#rev .rv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
-#rev .rv p{margin:0;color:var(--ink);overflow-wrap:anywhere;max-width:none}
-#rev .rv small{display:block;color:var(--faint);font-size:12px;margin-top:2px}
-#rev .tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:99px;margin-right:6px;font-weight:500}
-#rev .tag.sp{background:var(--neg-soft);color:var(--neg)}
-#rev .tag.ok{background:var(--pos-soft);color:var(--pos)}
-#rev .rvact{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-#rev .rvact .btn{padding:4px 10px;font-size:12.5px}
-#rev .none{color:var(--faint)}
+/* comment review */
+.rvp{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.rvh{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.rvh h3{margin:0;font-size:17px;font-weight:650}
+.rvh p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.rvu{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px}
+.rvu select{padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-weight:600}
+.rvsum{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-top:16px}
+.rvsum b{font-size:30px;font-weight:650;letter-spacing:-.02em;line-height:1.2}
+.rvsum span{color:var(--mut)}
+.rvbar{display:flex;gap:2px;height:8px;border-radius:5px;overflow:hidden;background:var(--line);margin:8px 0 14px}
+.rvbar i{display:block;height:100%}
+.d-ok{background:var(--pos)}.d-spam{background:var(--neg)}.d-dup{background:var(--gold)}.d-own{background:var(--faint)}
+.fl{display:flex;flex-wrap:wrap;gap:6px}
+.fl button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:transparent;padding:5px 12px;border-radius:99px;cursor:pointer;color:var(--mut);font-size:13px;transition:background .15s}
+.fl button:hover{background:var(--hover)}
+.fl button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fl button i{width:8px;height:8px;border-radius:50%}
+.fl button em{font-style:normal;opacity:.7}
+.rvlist{margin-top:14px;max-height:540px;overflow:auto;border-top:1px solid var(--line)}
+.rv{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line);align-items:start}
+.rv:last-child{border-bottom:0}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:650;font-size:13px;background:var(--accent-soft);color:var(--accent)}
+.rv.spam .av{background:var(--neg-soft);color:var(--neg)}
+.rv.dup .av{background:var(--gold-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold)}
+.rv.own .av{background:var(--line);color:var(--mut)}
+.rvt{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.rvt b{font-weight:600}
+.rv p{margin:3px 0 0;overflow-wrap:anywhere}
+.rv small{display:block;margin-top:4px;color:var(--faint);font-size:12px}
+.tag{font-size:11.5px;padding:1px 8px;border-radius:99px;font-weight:500}
+.tag.sp{background:var(--neg-soft);color:var(--neg)}
+.tag.ok{background:var(--pos-soft);color:var(--pos)}
+.tag.du{background:var(--gold-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold)}
+.tag.ow{background:var(--line);color:var(--mut)}
+.rvact{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.rvact .btn{padding:5px 11px;font-size:12.5px}
+.rvmsg{color:var(--mut);margin:16px 0 0}
+.rvnote{color:var(--faint);font-size:12px;margin:12px 0 0;max-width:760px}
+.rvmore{display:block;margin:12px auto 0}
+@media (max-width:820px){.rvp{padding:16px 14px}.rv{grid-template-columns:auto minmax(0,1fr)}.rvact{grid-column:2;justify-content:flex-start}}
 
 /* settings */
 dialog{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:0;width:min(560px,94vw);box-shadow:0 20px 60px rgb(0 0 0/.25)}
@@ -244,7 +274,7 @@ dialog::backdrop{background:rgb(10 15 26/.45);backdrop-filter:blur(3px)}
       <tbody id="rows"></tbody>
     </table></div>
     <details id="unm" hidden><summary id="unmT"></summary><div id="unmB"></div></details>
-    <details id="rev" hidden><summary id="revT"></summary><div id="revB"></div></details>
+    <section id="rev" class="rvp" hidden aria-label="Comment review"></section>
     <details><summary>How the score works</summary>
       <p id="how"></p>
     </details>
@@ -415,35 +445,37 @@ function classify(t){
   return phrase?1:0;
 }
 const isSpam=t=>{const c=classify(t);return c===1||c===2};
-function toItem(c,id){
+function toItem(c,id,det){
   const s=c.snippet, txt=s.textOriginal||s.textDisplay||"";
   const n=txt.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"")||txt.trim().toLowerCase();
   const au=(s.authorChannelId&&s.authorChannelId.value)||s.authorDisplayName||"";
   const code=classify(txt);
-  /* [id, text hash, account hash, spam, own, code, snippet, author] - snippet and author only kept for flagged comments */
+  /* [id, text hash, account hash, spam, own, code, snippet, author] - snippet and author kept for flagged comments, and for every comment of the reviewed unit */
   return [id,h32(n),h32(au),(code===1||code===2)?1:0,au===S.channelId?1:0,code,
-    code?txt.replace(/\s+/g," ").trim().slice(0,240):"",code?(s.authorDisplayName||"").slice(0,40):""];
+    (code||det)?txt.replace(/\s+/g," ").trim().slice(0,240):"",(code||det)?(s.authorDisplayName||"").slice(0,40):""];
 }
-function validCount(items){
-  const byAcct=S.cmMode==="account", skipOwn=S.exOwn!=="no";
-  const seenT=new Set(), seenA=new Set(); let n=0, spam=0;
-  for(const [cid,t,a,s0,o] of items){
-    if(o&&skipOwn) continue;
-    const ov=OVC[cid], s=ov===1?1:ov===0?0:s0;
-    if(s){spam=1;continue}
-    if(byAcct){ if(seenA.has(a)) continue; seenA.add(a); n++; continue }
-    if(seenT.has(t)) continue; seenT.add(t); n++;
-  }
-  return n+spam;
+/* state of every comment: ok (counted), spam (all spam counts once), dup (repeat account or text), own (PNP TV) */
+function evalItems(items){
+  const byAcct=S.cmMode==="account", skipOwn=S.exOwn!=="no", seen=new Set();
+  return items.map(([cid,t,a,s0,o])=>{
+    if(o&&skipOwn) return "own";
+    const ov=OVC[cid], sp=ov===1?1:ov===0?0:s0;
+    if(sp) return "spam";
+    const k=byAcct?a:t; if(seen.has(k)) return "dup";
+    seen.add(k); return "ok";
+  });
 }
+function validCount(items){const st=evalItems(items);return st.filter(x=>x==="ok").length+(st.includes("spam")?1:0)}
 function recompute(e){
   if(isDemo(e)) return;
   if(S.cmMode==="raw"){e.cv=undefined;return}
   const rec=CM[e.id];
   e.cv=(rec&&rec.raw===e.c)?validCount(rec.items):undefined;
 }
+let hiVid="",syncing=false,resync=false;
 async function syncComments(e){
   const old=CM[e.id]||{raw:-1,newest:"",items:[]};
+  const det=!!old.det||e.id===hiVid;
   const have=new Set(old.items.map(x=>x[0]));
   const fresh=[]; let page="",stop=false,pages=0,newest=old.newest;
   while(!stop&&pages<80){
@@ -455,30 +487,38 @@ async function syncComments(e){
       if(old.newest&&ts<old.newest){stop=true;break}
       for(const c of [top].concat((th.replies&&th.replies.comments)||[])){
         const id=h32(c.id); if(have.has(id)) continue;
-        have.add(id); fresh.push(toItem(c,id));
+        have.add(id); fresh.push(toItem(c,id,det));
       }
       if(ts>newest) newest=ts;
     }
     page=j.nextPageToken; pages++; if(!page) break;
   }
-  CM[e.id]={raw:e.c,newest,items:fresh.concat(old.items)};
+  CM[e.id]={raw:e.c,newest,items:fresh.concat(old.items),det:det?1:0};
 }
 async function syncAll(){
-  const todo=entries.filter(e=>{
-    if(e.c===0){CM[e.id]={raw:0,newest:"",items:[]};return false}
-    const r=CM[e.id]; return !(r&&r.raw===e.c);
-  });
-  let n=0;
-  for(const e of todo){
-    n++; setStatus("Counting valid comments, video "+n+" of "+todo.length+"...");
-    try{await syncComments(e)}
-    catch(err){
-      if(/disabled/i.test(err.message)) CM[e.id]={raw:e.c,newest:"",items:[]};
-      else {setStatus("Could not read comments for \""+e.title+"\": "+err.message,true); await new Promise(r=>setTimeout(r,1500))}
+  if(syncing){resync=true;return}
+  syncing=true;
+  try{
+    const hr=lastRows.find(r=>r.ab===S.hi); hiVid=hr&&hr.e&&!isDemo(hr.e)?hr.e.id:"";
+    const todo=entries.filter(e=>{
+      if(e.c===0){CM[e.id]={raw:0,newest:"",items:[],det:1};return false}
+      const r=CM[e.id];
+      if(e.id===hiVid&&r&&!r.det){delete CM[e.id];return true} /* the reviewed unit needs every comment saved with its text */
+      return !(r&&r.raw===e.c);
+    }).sort((a,b)=>(b.id===hiVid)-(a.id===hiVid));
+    let n=0;
+    for(const e of todo){
+      n++; setStatus("Counting valid comments, video "+n+" of "+todo.length+"...");
+      try{await syncComments(e)}
+      catch(err){
+        if(/disabled/i.test(err.message)) CM[e.id]={raw:e.c,newest:"",items:[],det:1};
+        else {setStatus("Could not read comments for \""+e.title+"\": "+err.message,true); await new Promise(r=>setTimeout(r,1500))}
+      }
+      if(n%5===0||e.id===hiVid){store.set("pnpcarol.cm",CM); render(entries)}
     }
-    if(n%5===0){store.set("pnpcarol.cm",CM); render(entries)}
-  }
-  store.set("pnpcarol.cm",CM); render(entries);
+    store.set("pnpcarol.cm",CM); render(entries);
+  }finally{syncing=false}
+  if(resync){resync=false;await syncAll()}
 }
 
 /* ---------- rows ---------- */
@@ -634,51 +674,79 @@ function render(src){
   renderReview();
 }
 
-/* ---------- comment review panel ---------- */
-let revFilter="all";
+/* ---------- comment review panel (follows the highlighted unit) ---------- */
+let revFilter="bad",revLimit=60;
 const WHY={1:"promo phrase",2:"promo link",3:"link, not promo"};
-const effSpam=it=>{const ov=OVC[it[0]];return ov===1?true:ov===0?false:!!it[3]};
-function reviewItems(){
-  const out=[]; if(mode!=="live") return out;
-  entries.forEach(e=>{const rec=CM[e.id]; if(!rec) return; rec.items.forEach(it=>{if(it[5]) out.push({e,it})})});
-  return out;
+const ST={ok:["Counted","ok"],spam:["Spam","sp"],dup:["Repeat","du"],own:["PNP TV","ow"]};
+const DEMO_REV=[
+[-1,1,11,1,0,2,"Subscribe to my channel! bit.ly/free-load-now","Promo Pinoy"],
+[-2,2,12,1,0,1,"sub4sub po, check my channel for free gcash","Load Master 88"],
+[-3,3,13,0,0,3,"Watch the full rehearsal here: youtube.com/watch?v=abc123","Ana Reyes"],
+[-4,4,14,0,0,0,"Maligayang Pasko po, ITMS! Ang galing ng carol!","Mark Santos"],
+[-5,5,14,0,0,0,"Listening again, so good!","Mark Santos"],
+[-6,6,15,0,0,0,"Proud of our unit, God bless!","Liza Cruz"],
+[-7,7,16,0,1,0,"Thank you for watching, everyone!","PNP TV"],
+[-8,8,17,0,0,0,"Merry Christmas po sa lahat","Jun Dela Cruz"],
+[-9,9,18,0,0,3,"Photos of the practice: www.example.com/itms-practice","Carla Mendoza"]];
+function reviewBody(items,e){
+  if(!items.length) return '<p class="rvmsg">No comments on this video yet.</p>';
+  const st=evalItems(items), by=S.cmMode==="account";
+  const n={ok:0,spam:0,dup:0,own:0}; st.forEach(x=>n[x]++);
+  const counted=n.ok+(n.spam?1:0), nO=items.filter(it=>OVC[it[0]]!==undefined).length;
+  const F=[["bad","Not counted",n.spam+n.dup+n.own,""],["ok","Counted",n.ok,"ok"],["spam","Spam",n.spam,"spam"],
+    ["dup",by?"Same account":"Same text",n.dup,"dup"],["own","PNP TV",n.own,"own"],["ov","Changed by you",nO,""],["all","All",items.length,""]]
+    .filter(f=>f[2]||/^(bad|ok|all)$/.test(f[0]));
+  const chips=F.map(f=>'<button data-f="'+f[0]+'"'+(revFilter===f[0]?' class="on"':'')+'>'+(f[3]?'<i class="d-'+f[3]+'"></i>':'')+f[1]+' <em>'+fmt(f[2])+'</em></button>').join("");
+  const bar=["ok","spam","dup","own"].map(k=>n[k]?'<i class="d-'+k+'" style="width:'+(n[k]/items.length*100).toFixed(2)+'%" title="'+ST[k][0]+': '+fmt(n[k])+'"></i>':"").join("");
+  const keep=(x,it)=>revFilter==="all"||(revFilter==="bad"?x!=="ok":revFilter==="ov"?OVC[it[0]]!==undefined:x===revFilter);
+  const list=items.map((it,i)=>({it,x:st[i]})).filter(o=>keep(o.x,o.it));
+  const rows=list.slice(0,revLimit).map(({it,x})=>{
+    const ov=OVC[it[0]]!==undefined, code=it[5], name=it[7]||"Unknown account";
+    const why=x==="spam"?(ov?"Marked as spam by you":WHY[code]+", counted once with all spam"):
+      x==="dup"?(by?"This account already has a counted comment":"The same text is already counted"):
+      x==="own"?"Posted by PNP TV, skipped":(ov?"Marked valid by you":code?"Has a link that is not promo":"Counts as valid");
+    const act=x==="own"?"":'<button class="btn" data-act="'+(x==="spam"?"valid":"spam")+'" data-id="'+it[0]+'">'+(x==="spam"?"Mark valid":"Mark spam")+'</button>';
+    return '<div class="rv '+x+'"><span class="av" aria-hidden="true">'+esc(name.trim().charAt(0).toUpperCase()||"?")+'</span>'+
+      '<div><div class="rvt"><b>'+esc(name)+'</b><span class="tag '+ST[x][1]+'">'+ST[x][0]+'</span></div>'+
+      '<p>'+(it[6]?esc(it[6]):'<span class="none">Text not saved</span>')+'</p><small>'+why+'</small></div>'+
+      '<div class="rvact">'+act+(ov?'<button class="btn ghost" data-act="reset" data-id="'+it[0]+'">Reset</button>':'')+'</div></div>';
+  }).join("");
+  const empty=revFilter==="bad"?"Every comment on this video counts. Nothing was filtered out.":"Nothing in this view.";
+  return '<div class="rvsum"><b>'+fmt(counted)+'</b><span>valid of '+fmt(items.length)+' comments'+(n.spam?', and all '+fmt(n.spam)+' spam together count as 1':'')+(mode==="sample"?' (sample comments)':'')+'</span></div>'+
+    '<div class="rvbar" role="img" aria-label="Share of counted, spam, repeat and PNP TV comments">'+bar+'</div>'+
+    '<div class="fl">'+chips+'</div>'+
+    '<div class="rvlist">'+(rows||'<p class="rvmsg">'+empty+'</p>')+'</div>'+
+    (list.length>revLimit?'<button class="btn rvmore" data-more>Show '+Math.min(60,list.length-revLimit)+' more of '+fmt(list.length-revLimit)+' left</button>':'')+
+    '<p class="rvnote">Marking a comment as spam removes it from the valid count. Marking spam as valid adds it back, but only if its account has no counted comment yet. A repeat comment cannot be made valid. Links are shown as plain text.</p>';
 }
 function renderReview(){
   const box=$("rev"); if(!box) return;
-  const all=(S.cmMode==="raw")?[]:reviewItems();
-  if(!all.length){box.hidden=true;return}
+  if(mode==="idle"||S.cmMode==="raw"){box.hidden=true;return}
   box.hidden=false;
-  const nS=all.filter(x=>effSpam(x.it)).length;
-  $("revT").textContent="Comment review: "+fmt(nS)+" counted as spam, "+fmt(all.length-nS)+" with a link counted as valid";
-  if(!box.open) return;
-  const nO=all.filter(x=>OVC[x.it[0]]!==undefined).length;
-  const list=all.filter(x=>revFilter==="spam"?effSpam(x.it):revFilter==="valid"?!effSpam(x.it):revFilter==="ov"?OVC[x.it[0]]!==undefined:true)
-    .sort((a,b)=>(effSpam(b.it)-effSpam(a.it))||(a.e.unit||"").localeCompare(b.e.unit||""));
+  const row=lastRows.find(r=>r.ab===S.hi), e=row&&row.e;
+  const rec=e&&!isDemo(e)?CM[e.id]:null;
+  const items=!e?null:mode==="sample"?DEMO_REV:(rec&&rec.det?rec.items:null);
   const old=box.querySelector(".rvlist"), top=old?old.scrollTop:0;
-  const seg=[["all","All flagged"],["spam","Counted as spam"],["valid","Link, counted valid"],["ov","Changed by you ("+nO+")"]]
-    .map(f=>'<button data-f="'+f[0]+'"'+(revFilter===f[0]?' class="on"':'')+'>'+f[1]+'</button>').join("");
-  const rows=list.slice(0,150).map(({e,it})=>{
-    const sp=effSpam(it), ov=OVC[it[0]]!==undefined, vid=esc(e.id);
-    return '<div class="rv"><div><p><span class="tag '+(sp?'sp':'ok')+'">'+(sp?'Spam':'Valid')+'</span>'+esc(it[6])+'</p>'+
-      '<small>'+esc(e.unit||"?")+' - '+esc(it[7]||"unknown account")+' - '+WHY[it[5]]+(ov?' - set by you':'')+'</small></div>'+
-      '<div class="rvact"><button class="btn" data-act="'+(sp?'valid':'spam')+'" data-id="'+it[0]+'">'+(sp?'Mark valid':'Mark spam')+'</button>'+
-      (ov?'<button class="btn ghost" data-act="reset" data-id="'+it[0]+'">Reset</button>':'')+'</div></div>';
-  }).join("");
-  $("revB").innerHTML='<p>Only comments with a link or a promo phrase are listed. A link counts as spam only when it is a promo link (shortener, chat or invite link) or comes with a promo phrase. All spam together counts as one comment, so marking a comment as spam removes it from the valid count, and marking it valid adds it back under the one-per-account rule. Links are shown as plain text.</p>'+
-    '<div class="rvbar"><div class="seg" id="revSeg">'+seg+'</div></div>'+
-    '<div class="rvlist">'+(rows||'<p class="none">Nothing in this view.</p>')+
-    (list.length>150?'<p class="none">Showing the first 150 of '+fmt(list.length)+'.</p>':'')+'</div>';
+  const sel='<select id="revU">'+UNITS.map(u=>'<option value="'+u[0]+'"'+(u[0]===S.hi?' selected':'')+'>'+u[0]+'</option>').join("")+'</select>';
+  const head='<div class="rvh"><div><h3>Comment review: '+esc(S.hi)+'</h3><p>'+(row?esc(row.name.replace(/^PNP /,"")):"")+'</p></div><label class="rvu">Unit '+sel+'</label></div>';
+  box.innerHTML=head+(!e?'<p class="rvmsg">'+esc(S.hi)+' has no video yet, so there are no comments to review.</p>':
+    !items?'<p class="rvmsg">Loading the comments of '+esc(S.hi)+'. This runs once for each unit you review.</p>':reviewBody(items,e));
   const nl=box.querySelector(".rvlist"); if(nl) nl.scrollTop=top;
 }
-$("rev").addEventListener("toggle",renderReview);
-$("revB").onclick=ev=>{
+$("rev").onclick=ev=>{
   const f=ev.target.closest("[data-f]");
-  if(f){revFilter=f.dataset.f;renderReview();return}
+  if(f){revFilter=f.dataset.f;revLimit=60;renderReview();const nb=$("rev").querySelector('[data-f="'+revFilter+'"]');if(nb)nb.focus();return}
+  if(ev.target.closest("[data-more]")){revLimit+=60;renderReview();return}
   const b=ev.target.closest("[data-act]"); if(!b) return;
-  const id=b.dataset.id;
+  const id=+b.dataset.id;
   if(b.dataset.act==="reset") delete OVC[id]; else OVC[id]=b.dataset.act==="spam"?1:0;
   store.set("pnpcarol.cmo",OVC);
-  render(entries);
+  render(mode==="sample"?demo:entries);
+};
+$("rev").onchange=ev=>{
+  if(ev.target.id!=="revU") return;
+  S.hi=ev.target.value; store.set("pnpcarol.settings",S); revFilter="bad"; revLimit=60;
+  render(mode==="sample"?demo:entries); if(mode==="live") syncAll();
 };
 
 /* ---------- actions ---------- */

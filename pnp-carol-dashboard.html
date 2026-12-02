@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PNP Online Christmas Carol 2026 - Engagement Standings</title>
+<script>
+try{var t=localStorage.getItem("pnpcarol.theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}
+</script>
+<style>
+:root{
+  --bg:#f7f8fa;--surface:#fff;--ink:#0f1b33;--mut:#5f6b80;--faint:#97a0b0;--line:#e9ecf1;
+  --accent:#1e4fd6;--accent-soft:#e8eefc;--gold:#c8991f;--gold-soft:#fdf6e3;
+  --pos:#12794a;--pos-soft:#e6f5ee;--neg:#b42318;--neg-soft:#fdecea;--hover:#f4f6fa;
+  --font:"Segoe UI Variable Text","Segoe UI",Inter,"SF Pro Text",system-ui,-apple-system,Roboto,sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#0a0f1a;--surface:#0f1626;--ink:#e7ecf6;--mut:#98a3b8;--faint:#5f6b82;--line:#1b2438;
+  --accent:#7ea2ff;--accent-soft:#16224a;--gold:#e2b23e;--gold-soft:#241d0c;
+  --pos:#4cd694;--pos-soft:#0f2a20;--neg:#ff8a80;--neg-soft:#2d1514;--hover:#131b2e;
+}
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--font);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.page{max-width:1600px;margin:0 auto;padding:28px 24px 56px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* top */
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:space-between;margin-bottom:28px}
+.top h1{margin:0;font-size:22px;font-weight:650;letter-spacing:-.01em}
+.top p{margin:3px 0 0;color:var(--mut)}
+.actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--surface);padding:7px 13px;border-radius:9px;cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--hover)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.primary:hover{opacity:.88;background:var(--ink)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--mut)}
+.btn.ghost:hover{background:var(--hover);color:var(--ink)}
+.live{display:inline-flex;align-items:center;gap:7px;color:var(--mut);margin-right:8px;font-size:13px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+.live.on i{background:var(--pos);box-shadow:0 0 0 0 var(--pos);animation:pulse 2.4s ease-out infinite}
+.live.sample i{background:var(--gold)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pos) 55%,transparent)}80%,100%{box-shadow:0 0 0 7px transparent}}
+@media (prefers-reduced-motion:reduce){.live.on i{animation:none}}
+
+/* notice */
+#status{margin:0 0 18px;font-size:13px;color:var(--mut)}
+#status:empty{display:none}
+#status.err{color:var(--neg);background:var(--neg-soft);padding:9px 13px;border-radius:9px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:26px}
+.stats.nohero{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.stat span{color:var(--mut);font-size:13px}
+.stat b{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.stat b i,.hero em i{font-style:normal;font-size:14px;font-weight:500;color:var(--faint);letter-spacing:0}
+.stat small{color:var(--faint);font-size:12px}
+.stat small.up{color:var(--pos);font-weight:500}
+.hero{grid-column:1/-1;background:var(--gold-soft);border:1px solid var(--gold);border-radius:14px;padding:26px 30px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1.3fr);gap:36px;align-items:center;min-width:0}
+.hero>div{display:flex;flex-direction:column;gap:12px;min-width:0}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hero-top span{font-weight:650;font-size:19px}
+.hero-top small{display:block;color:var(--mut);font-weight:400;font-size:15px;margin-top:2px}
+.hero em{font-style:normal;font-size:58px;font-weight:650;letter-spacing:-.03em;color:var(--gold);line-height:1;white-space:nowrap}
+.hero em i{font-size:18px}
+.hero-score{display:flex;align-items:baseline;gap:10px}
+.hero-score b{font-size:38px;font-weight:650;letter-spacing:-.02em}
+.hero-score span{color:var(--mut);font-size:15px}
+.mini{display:flex;gap:40px}
+.mini>div{display:flex;flex-direction:column;gap:1px}
+.mini span{color:var(--mut);font-size:14px}
+.mini b{font-size:32px;font-weight:650;letter-spacing:-.02em;line-height:1.15}
+.mini small{color:var(--faint);font-size:13.5px}
+.hero .track{margin-top:0}
+.hero .track i{background:var(--gold)}
+.hero .gaps{gap:10px}
+.gaps div{display:flex;align-items:baseline;gap:8px}
+.gaps b{font-size:24px;font-weight:650;min-width:62px}
+.gaps span{color:var(--mut);font-size:15px}
+.need{border-left:1px solid color-mix(in srgb,var(--gold) 35%,transparent);padding-left:36px}
+.need-h{font-weight:650;font-size:17px}
+.nb{display:flex;flex-direction:column;gap:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 13px;font-size:15px;color:var(--mut)}
+.opt b{color:var(--ink);font-size:22px;font-weight:650}
+.or{color:var(--faint);font-size:14px}
+.need p{margin:0;color:var(--faint);font-size:13px}
+
+/* toolbar */
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.seg{display:inline-flex;background:var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;padding:5px 13px;border-radius:8px;cursor:pointer;color:var(--mut)}
+.seg button.on{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgb(0 0 0/.08)}
+.seg-l{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px}
+.find{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:7px 12px;width:210px}
+.find::placeholder{color:var(--faint)}
+
+/* table */
+.wrap{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:clip;container-type:inline-size}
+table{border-collapse:collapse;width:100%}
+th{font-weight:500;color:var(--mut);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:13px;position:sticky;top:0;background:var(--surface);z-index:1}
+th small{display:block;color:var(--faint);font-weight:400;font-size:11.5px}
+td{padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .12s}
+tbody tr:hover{background:var(--hover)}
+.r{text-align:right}
+.pos-n{width:44px;color:var(--faint);font-weight:500}
+tr.top3 .pos-n{color:var(--accent);font-weight:700}
+.unit b{font-weight:600}
+.unit span{color:var(--faint);margin-left:8px;font-size:12.5px}
+.cell{display:inline-flex;align-items:center;gap:7px;justify-content:flex-end}
+.cell .v{font-weight:600;min-width:46px;text-align:right}
+.cell .v.pend{opacity:.55;font-style:italic}
+.rk{color:var(--faint);font-size:12px;min-width:26px;text-align:right}
+.chip{font-size:12px;padding:1px 7px;border-radius:99px;background:var(--pos-soft);color:var(--pos);font-weight:500;min-width:44px;text-align:center}
+.chip.nil{background:transparent;color:var(--faint)}
+.chip.neg{background:var(--neg-soft);color:var(--neg)}
+.chip.part{font-style:italic;opacity:.75}
+.est{color:var(--mut)}
+.score{min-width:170px}
+.score b{font-weight:700;font-size:14.5px}
+.track{height:5px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+tr.me td{background:var(--gold-soft)}
+tr.me td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+tr.me .track i{background:var(--gold)}
+tr.me .pos-n{color:var(--gold)}
+a.watch{color:var(--accent);text-decoration:none;font-weight:500}
+a.watch:hover{text-decoration:underline}
+.none{color:var(--faint)}
+
+/* empty */
+#empty{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:64px 24px;text-align:center}
+#empty h2{margin:0 0 6px;font-size:18px;font-weight:600}
+#empty p{margin:0 auto 22px;color:var(--mut);max-width:440px}
+#empty .actions{justify-content:center}
+
+/* notes */
+details{margin-top:18px;color:var(--mut)}
+summary{cursor:pointer;color:var(--ink);font-weight:500}
+details p{margin:8px 0 0;max-width:720px}
+#unm{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+#unm p{color:var(--ink);margin:12px 0 0}
+#unm select{margin-top:4px;padding:6px 8px;border:1px solid var(--line);background:var(--bg);border-radius:8px;max-width:100%}
+#unm a{color:var(--accent)}
+/* comment review */
+.rvp{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.rvh{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.rvh h3{margin:0;font-size:17px;font-weight:650}
+.rvh p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.rvu{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px}
+.rvu select{padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-weight:600}
+.rvsum{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-top:16px}
+.rvsum b{font-size:30px;font-weight:650;letter-spacing:-.02em;line-height:1.2}
+.rvsum span{color:var(--mut)}
+.rvbar{display:flex;gap:2px;height:8px;border-radius:5px;overflow:hidden;background:var(--line);margin:8px 0 14px}
+.rvbar i{display:block;height:100%}
+.d-ok{background:var(--pos)}.d-spam{background:var(--neg)}.d-dup{background:var(--gold)}.d-own{background:var(--faint)}
+.fl{display:flex;flex-wrap:wrap;gap:6px}
+.fl button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:transparent;padding:5px 12px;border-radius:99px;cursor:pointer;color:var(--mut);font-size:13px;transition:background .15s}
+.fl button:hover{background:var(--hover)}
+.fl button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fl button i{width:8px;height:8px;border-radius:50%}
+.fl button em{font-style:normal;opacity:.7}
+.rvlist{margin-top:14px;max-height:540px;overflow:auto;border-top:1px solid var(--line)}
+.rv{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line);align-items:start}
+.rv:last-child{border-bottom:0}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:650;font-size:13px;background:var(--accent-soft);color:var(--accent)}
+.rv.spam .av{background:var(--neg-soft);color:var(--neg)}
+.rv.dup .av{background:var(--gold-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold)}
+.rv.own .av{background:var(--line);color:var(--mut)}
+.rvt{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.rvt b{font-weight:600}
+.rv p{margin:3px 0 0;overflow-wrap:anywhere}
+.rv small{display:block;margin-top:4px;color:var(--faint);font-size:12px}
+.tag{font-size:11.5px;padding:1px 8px;border-radius:99px;font-weight:500}
+.tag.sp{background:var(--neg-soft);color:var(--neg)}
+.tag.ok{background:var(--pos-soft);color:var(--pos)}
+.tag.du{background:var(--gold-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold)}
+.tag.ow{background:var(--line);color:var(--mut)}
+.rvact{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.rvact .btn{padding:5px 11px;font-size:12.5px}
+.rvmsg{color:var(--mut);margin:16px 0 0}
+.rvnote{color:var(--faint);font-size:12px;margin:12px 0 0;max-width:760px}
+.rvmore{display:block;margin:12px auto 0}
+@media (max-width:820px){.rvp{padding:16px 14px}.rv{grid-template-columns:auto minmax(0,1fr)}.rvact{grid-column:2;justify-content:flex-start}}
+
+/* settings */
+dialog{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:0;width:min(560px,94vw);box-shadow:0 20px 60px rgb(0 0 0/.25)}
+dialog::backdrop{background:rgb(10 15 26/.45);backdrop-filter:blur(3px)}
+.dh{padding:20px 24px 4px}
+.dh h3{margin:0;font-size:18px}
+.db{padding:6px 24px 4px;max-height:68vh;overflow:auto}
+.db h4{margin:18px 0 2px;font-size:13px;font-weight:600;color:var(--mut)}
+.db label{display:block;margin:10px 0 4px;font-size:13px;font-weight:500}
+.db input,.db select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:12px;color:var(--faint);margin:4px 0 0}
+.df{display:flex;justify-content:flex-end;gap:8px;padding:16px 24px 20px}
+
+/* responsive */
+@container (max-width:1500px){.h-est{display:none}}
+@container (max-width:1180px){.h-likes{display:none}}
+@media (max-width:1180px){.wrap{overflow-x:auto}}
+@media (max-width:1100px){.hero{grid-template-columns:1fr;gap:16px}.need{border-left:0;padding-left:0;border-top:1px solid color-mix(in srgb,var(--gold) 35%,transparent);padding-top:14px}}
+@media (min-width:821px) and (max-width:1100px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat.wide{grid-column:span 2}}
+@media (max-width:820px){
+  .page{padding:20px 14px 40px}
+  .h-likes{display:none}
+  .wrap{overflow-x:auto}
+  table{min-width:600px}
+  .stats{grid-template-columns:1fr 1fr;gap:10px}
+  .stat.wide{grid-column:span 2}
+  .hero{padding:18px 16px}
+  .hero em{font-size:46px}
+  .hero-score b{font-size:32px}
+  .mini b{font-size:26px}
+  .gaps b{font-size:20px}
+  .opt b{font-size:19px}
+  .stat{padding:12px 14px}
+  .stat b{font-size:22px}
+  .find{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <div>
+      <h1>Online Christmas Carol 2026</h1>
+      <p>Engagement standings from the PNP TV channel</p>
+    </div>
+    <div class="actions">
+      <span class="live" id="live"><i></i><span id="liveT">Not connected</span></span>
+      <button class="btn primary" id="bRefresh">Refresh</button>
+      <button class="btn" id="bCsv">Export CSV</button>
+      <button class="btn ghost" id="bTheme" aria-label="Switch light or dark theme">Theme</button>
+      <button class="btn ghost" id="bSet">Settings</button>
+    </div>
+  </div>
+
+  <p id="status"></p>
+
+  <div id="empty" hidden>
+    <h2>No standings yet</h2>
+    <p>Add your YouTube API key to load the carol entries from PNP TV, or preview the layout with sample numbers.</p>
+    <div class="actions">
+      <button class="btn primary" id="eKey">Add API key</button>
+      <button class="btn" id="bDemo">Preview sample</button>
+    </div>
+  </div>
+
+  <div id="content" hidden>
+    <div class="stats" id="stats"></div>
+    <div class="bar">
+      <div class="seg-l">Sort by
+        <div class="seg" id="seg">
+          <button data-k="et" class="on">Score</button><button data-k="v">Views</button><button data-k="l">Likes</button><button data-k="c">Comments</button>
+        </div>
+      </div>
+      <input class="find" id="find" type="search" placeholder="Find a unit" aria-label="Find a unit">
+    </div>
+    <div class="wrap"><table>
+      <thead><tr>
+        <th>#</th><th>Unit</th>
+        <th class="r" id="hViews"></th><th class="r h-likes" id="hLikes"></th><th class="r" id="hComm"></th>
+        <th class="r h-est" id="hEV"></th><th class="r h-est" id="hEC"></th><th id="hET"></th><th></th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <details id="unm" hidden><summary id="unmT"></summary><div id="unmB"></div></details>
+    <section id="rev" class="rvp" hidden aria-label="Comment review"></section>
+    <details><summary>How the score works</summary>
+      <p id="how"></p>
+    </details>
+  </div>
+</div>
+
+<dialog id="dlg">
+  <div class="dh"><h3>Settings</h3></div>
+  <div class="db">
+    <h4>Connection</h4>
+    <label for="sKey">YouTube Data API key</label>
+    <input id="sKey" type="password" placeholder="AIza..." autocomplete="off">
+    <p class="hint">Stored only in this browser. Each refresh uses about 5 to 10 of your 10,000 daily quota units.</p>
+    <label for="sChan">Channel ID</label>
+    <input id="sChan">
+    <h4>Which videos to track</h4>
+    <div class="row">
+      <div><label for="sFilter">Title contains (any, comma-separated)</label><input id="sFilter"></div>
+      <div><label for="sSince">Published on or after</label><input id="sSince" type="date"></div>
+    </div>
+    <p class="hint">The date keeps last year's contest videos out of the standings.</p>
+    <h4>Score weights</h4>
+    <div class="row">
+      <div><label for="sWV">Views (%)</label><input id="sWV" type="number" step="any"></div>
+      <div><label for="sWC">Comments (%)</label><input id="sWC" type="number" step="any"></div>
+    </div>
+    <h4>Comment counting</h4>
+    <label for="sCm">Count comments as</label>
+    <select id="sCm">
+      <option value="account">Contest rule: one comment per account, spam counts once</option>
+      <option value="unique">Identical comments count once, spam counts once</option>
+      <option value="raw">Raw total, no filtering</option>
+    </select>
+    <p class="hint">YouTube does not show whether a commenter follows the channel. Organic comments are estimated by counting each account once (the same text from different accounts counts separately), counting all spam (promo links and promo phrases) once, and skipping comments by PNP TV itself. A link on its own is not spam; only a promo link is. Check the Comment review panel under the table.</p>
+    <div class="row">
+      <div><label for="sOwn">Ignore comments by PNP TV itself</label><select id="sOwn"><option value="yes">Yes</option><option value="no">No</option></select></div>
+      <div style="align-self:end"><button class="btn" id="sRecount" type="button" style="width:100%">Recount all comments</button></div>
+    </div>
+    <h4>Tracking</h4>
+    <div class="row">
+      <div><label for="sHV">Views and likes change window (hours)</label><input id="sHV" type="number" min="1"></div>
+      <div><label for="sHC">Comments change window (hours)</label><input id="sHC" type="number" min="1"></div>
+    </div>
+    <div class="row">
+      <div><label for="sHi">Highlight unit</label><select id="sHi"></select></div>
+      <div><label for="sAuto">Auto-refresh (minutes, 0 is off)</label><input id="sAuto" type="number" min="0"></div>
+    </div>
+  </div>
+  <div class="df"><button class="btn" id="sCancel">Cancel</button><button class="btn primary" id="sSave">Save settings</button></div>
+</dialog>
+
+<script>
+"use strict";
+const UNITS=[
+["AKG","PNP Anti-Kidnapping Group"],["PSPG","PNP Police Security & Protection Group"],["FG","PNP Forensic Group"],
+["PDEG","PNP Drug Enforcement Group"],["HS","PNP Health Service"],["DC","Directorate for Comptrollership"],
+["DI","Directorate for Intelligence"],["HPG","PNP Highway Patrol Group"],["CES","PNP Communications & Electronics Service"],
+["FS","PNP Finance Service"],["CIDG","PNP Criminal Investigation & Detection Group"],["DIDM","Directorate for Investigation & Detection Mgmt"],
+["CSG","PNP Civil Security Group"],["HSS","PNP Headquarters Support Service"],["ITMS","PNP Information Technology Management Service"],
+["DO","Directorate for Operations"],["DRD","Directorate for Research & Development"],["ACG","PNP Anti-Cybercrime Group"],
+["IMEG","PNP Integrity Monitoring & Enforcement Group"],["LS","PNP Legal Service"],["DET","Directorate for Education & Training"],
+["DL","Directorate for Logistics"],["LSS","PNP Logistics Support Service"],["CHS","PNP Chaplain Service"],["DPL","Directorate for Plans"],
+["DPRM","Directorate for Personnel & Records Mgmt"],["PRBS","PNP Retirement & Benefits Admin Service"],["ES","PNP Engineering Service"]
+];
+const DEF={apiKey:"",channelId:"UCGmb0S1O095T37VjzDGqdlA",filter:"christmas carol, online carol",since:"2026-11-01",
+ wV:15,wC:10,hV:3,hC:12,hi:"ITMS",auto:0,cmMode:"account",exOwn:"yes"};
+const $=id=>document.getElementById(id);
+const store={
+ get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+ set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+let S=Object.assign({},DEF,store.get("pnpcarol.settings",{}));
+let OVR=store.get("pnpcarol.override",{});
+let CM=store.get("pnpcarol.cm",{});
+let OVC=store.get("pnpcarol.cmo",{});
+const CMV=2; /* bump when the spam rules change, so saved comments are counted again */
+if(store.get("pnpcarol.cmv",0)!==CMV){CM={};store.set("pnpcarol.cm",CM);store.set("pnpcarol.cmv",CMV)}
+let entries=[],demo=null,mode="idle",lastUpdate=null,lastRows=[],timer=null,sortKey="et",query="";
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>n==null?"-":Number(n).toLocaleString("en-US");
+
+/* ---------- unit matching ---------- */
+const norm=s=>s.toLowerCase().replace(/&/g,"and").replace(/\s+/g," ");
+function matchUnit(title){
+  let best=null;
+  for(const [ab] of UNITS){
+    if(new RegExp("(^|[^A-Za-z])"+ab+"([^A-Za-z]|$)").test(title)){ if(!best||ab.length>best.length) best=ab; }
+  }
+  if(best) return best;
+  const t=norm(title);
+  for(const [ab,name] of UNITS){
+    const a=norm(name), b=a.replace(/^pnp /,"");
+    if(t.includes(a)||t.includes(b)) return ab;
+  }
+  return null;
+}
+
+/* ---------- YouTube API ---------- */
+async function api(path,p){
+  const u=new URL("https://www.googleapis.com/youtube/v3/"+path);
+  p.key=S.apiKey; Object.keys(p).forEach(k=>u.searchParams.set(k,p[k]));
+  const r=await fetch(u); const j=await r.json();
+  if(!r.ok) throw new Error((j.error&&j.error.message)||("HTTP "+r.status));
+  return j;
+}
+async function loadVideos(){
+  const uploads="UU"+S.channelId.slice(2);
+  const terms=S.filter.split(",").map(s=>s.trim().toLowerCase()).filter(Boolean);
+  const since=S.since?new Date(S.since+"T00:00:00+08:00"):new Date(0);
+  const ids=[]; let page="",stop=false,n=0;
+  while(!stop&&n<20){
+    const j=await api("playlistItems",{part:"snippet,contentDetails",playlistId:uploads,maxResults:50,pageToken:page});
+    for(const it of j.items){
+      const pub=new Date(it.contentDetails.videoPublishedAt||it.snippet.publishedAt);
+      if(pub<since){stop=true;break}
+      const t=it.snippet.title.toLowerCase();
+      if(!terms.length||terms.some(x=>t.includes(x))) ids.push(it.contentDetails.videoId);
+    }
+    page=j.nextPageToken; n++; if(!page) break;
+  }
+  const out=[];
+  for(let i=0;i<ids.length;i+=50){
+    const j=await api("videos",{part:"snippet,statistics",id:ids.slice(i,i+50).join(",")});
+    for(const v of j.items){
+      const st=v.statistics||{};
+      out.push({id:v.id,title:v.snippet.title,pub:v.snippet.publishedAt,
+        v:+st.viewCount||0,l:+st.likeCount||0,c:+st.commentCount||0});
+    }
+  }
+  return out;
+}
+
+/* ---------- snapshots for change tracking ---------- */
+const snaps=()=>store.get("pnpcarol.snaps",[]);
+function pickBase(list,hours){
+  const cut=Date.now()-hours*3600e3;
+  const old=list.filter(s=>s.t<=cut);
+  if(old.length) return {s:old[old.length-1],partial:false};
+  return list.length?{s:list[0],partial:true}:null;
+}
+function saveSnap(list){
+  const now=Date.now();
+  if(list.length&&now-list[list.length-1].t<5*60e3) return;
+  const d={}; entries.forEach(e=>d[e.id]=[e.v,e.l,cval(e)]);
+  list.push({t:now,d});
+  store.set("pnpcarol.snaps",list.filter(s=>s.t>now-7*86400e3));
+}
+
+/* ---------- comment counting (contest rule: spam and duplicate comments count as one) ---------- */
+const isDemo=e=>String(e.id).startsWith("demo");
+const cval=e=>(isDemo(e)||S.cmMode==="raw"||e.cv===undefined)?e.c:e.cv;
+const pending=e=>!isDemo(e)&&S.cmMode!=="raw"&&e.cv===undefined&&e.c>0;
+function h32(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+/* A link is spam only if it is a promo link: a shortener, a chat or invite link, or a link
+   that comes with a promo phrase. Any other link (YouTube, news, PNP pages) is a normal comment. */
+const PROMO_RE=/sub4sub|sub for sub|subscribe to my|check (out )?my (channel|video|page)|follow me|visit my|free (gcash|money|load)|whatsapp|telegram|promo code/i;
+const URL_RE=/(?:https?:\/\/|www\.)[^\s]+|\b(?:t\.me|bit\.ly|wa\.me|wa\.link|tinyurl\.com|cutt\.ly|rb\.gy|is\.gd|shorturl\.at|ow\.ly|linktr\.ee|discord\.gg)(?:\/[^\s]*)?/gi;
+const PROMO_HOST=/(^|\.)(t\.me|telegram\.(me|org)|bit\.ly|wa\.me|wa\.link|whatsapp\.com|tinyurl\.com|cutt\.ly|rb\.gy|is\.gd|shorturl\.at|ow\.ly|linktr\.ee|discord\.(gg|com)|s\.id|rebrand\.ly)$/;
+const hostOf=u=>u.replace(/^[a-z]+:\/\//i,"").replace(/^www\./i,"").split(/[\/?#:]/)[0].toLowerCase();
+/* 0 = plain, 1 = promo phrase (spam), 2 = promo link (spam), 3 = link that is not promo (valid) */
+function classify(t){
+  const links=t.match(URL_RE), phrase=PROMO_RE.test(t);
+  if(links){
+    if(links.some(u=>PROMO_HOST.test(hostOf(u)))) return 2;
+    return phrase?1:3;
+  }
+  return phrase?1:0;
+}
+const isSpam=t=>{const c=classify(t);return c===1||c===2};
+function toItem(c,id,det){
+  const s=c.snippet, txt=s.textOriginal||s.textDisplay||"";
+  const n=txt.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"")||txt.trim().toLowerCase();
+  const au=(s.authorChannelId&&s.authorChannelId.value)||s.authorDisplayName||"";
+  const code=classify(txt);
+  /* [id, text hash, account hash, spam, own, code, snippet, author] - snippet and author kept for flagged comments, and for every comment of the reviewed unit */
+  return [id,h32(n),h32(au),(code===1||code===2)?1:0,au===S.channelId?1:0,code,
+    (code||det)?txt.replace(/\s+/g," ").trim().slice(0,240):"",(code||det)?(s.authorDisplayName||"").slice(0,40):""];
+}
+/* state of every comment: ok (counted), spam (all spam counts once), dup (repeat account or text), own (PNP TV) */
+function evalItems(items){
+  const byAcct=S.cmMode==="account", skipOwn=S.exOwn!=="no", seen=new Set();
+  return items.map(([cid,t,a,s0,o])=>{
+    if(o&&skipOwn) return "own";
+    const ov=OVC[cid], sp=ov===1?1:ov===0?0:s0;
+    if(sp) return "spam";
+    const k=byAcct?a:t; if(seen.has(k)) return "dup";
+    seen.add(k); return "ok";
+  });
+}
+function validCount(items){const st=evalItems(items);return st.filter(x=>x==="ok").length+(st.includes("spam")?1:0)}
+function recompute(e){
+  if(isDemo(e)) return;
+  if(S.cmMode==="raw"){e.cv=undefined;return}
+  const rec=CM[e.id];
+  e.cv=(rec&&rec.raw===e.c)?validCount(rec.items):undefined;
+}
+let hiVid="",syncing=false,resync=false;
+async function syncComments(e){
+  const old=CM[e.id]||{raw:-1,newest:"",items:[]};
+  const det=!!old.det||e.id===hiVid;
+  const have=new Set(old.items.map(x=>x[0]));
+  const fresh=[]; let page="",stop=false,pages=0,newest=old.newest;
+  while(!stop&&pages<80){
+    const p={part:"snippet,replies",videoId:e.id,maxResults:100,order:"time",textFormat:"plainText"};
+    if(page) p.pageToken=page;
+    const j=await api("commentThreads",p);
+    for(const th of j.items){
+      const top=th.snippet.topLevelComment, ts=top.snippet.publishedAt;
+      if(old.newest&&ts<old.newest){stop=true;break}
+      for(const c of [top].concat((th.replies&&th.replies.comments)||[])){
+        const id=h32(c.id); if(have.has(id)) continue;
+        have.add(id); fresh.push(toItem(c,id,det));
+      }
+      if(ts>newest) newest=ts;
+    }
+    page=j.nextPageToken; pages++; if(!page) break;
+  }
+  CM[e.id]={raw:e.c,newest,items:fresh.concat(old.items),det:det?1:0};
+}
+async function syncAll(){
+  if(syncing){resync=true;return}
+  syncing=true;
+  try{
+    const hr=lastRows.find(r=>r.ab===S.hi); hiVid=hr&&hr.e&&!isDemo(hr.e)?hr.e.id:"";
+    const todo=entries.filter(e=>{
+      if(e.c===0){CM[e.id]={raw:0,newest:"",items:[],det:1};return false}
+      const r=CM[e.id];
+      if(e.id===hiVid&&r&&!r.det){delete CM[e.id];return true} /* the reviewed unit needs every comment saved with its text */
+      return !(r&&r.raw===e.c);
+    }).sort((a,b)=>(b.id===hiVid)-(a.id===hiVid));
+    let n=0;
+    for(const e of todo){
+      n++; setStatus("Counting valid comments, video "+n+" of "+todo.length+"...");
+      try{await syncComments(e)}
+      catch(err){
+        if(/disabled/i.test(err.message)) CM[e.id]={raw:e.c,newest:"",items:[],det:1};
+        else {setStatus("Could not read comments for \""+e.title+"\": "+err.message,true); await new Promise(r=>setTimeout(r,1500))}
+      }
+      if(n%5===0||e.id===hiVid){store.set("pnpcarol.cm",CM); render(entries)}
+    }
+    store.set("pnpcarol.cm",CM); render(entries);
+  }finally{syncing=false}
+  if(resync){resync=false;await syncAll()}
+}
+
+/* ---------- rows ---------- */
+function rank(vals,x){return {r:1+vals.filter(v=>v>x).length,tie:vals.filter(v=>v===x).length>1}}
+function buildRows(src){
+  const list=snaps();
+  const bV=pickBase(list,S.hV), bC=pickBase(list,S.hC);
+  src.forEach(recompute);
+  const byUnit={}, extra=[];
+  src.forEach(e=>{
+    const u=OVR[e.id]||e.unit||matchUnit(e.title);
+    e.unit=u;
+    if(u&&(!byUnit[u]||e.v>byUnit[u].v)){ if(byUnit[u]) extra.push(byUnit[u]); byUnit[u]=e; }
+    else extra.push(e);
+  });
+  const rows=UNITS.map(([ab,name],idx)=>{
+    const e=byUnit[ab]; const r={ab,name,idx,e:e||null,v:e?e.v:0,l:e?e.l:0,c:e?cval(e):0,craw:e?e.c:0,dv:null,dl:null,dc:null,pv:false,pc:false};
+    if(e){
+      if(e.dv!==undefined){r.dv=e.dv;r.dl=e.dl;r.dc=e.dc}
+      else{
+        if(bV&&bV.s.d[e.id]){r.dv=e.v-bV.s.d[e.id][0];r.dl=e.l-bV.s.d[e.id][1];r.pv=bV.partial}
+        if(bC&&bC.s.d[e.id]&&!pending(e)){r.dc=cval(e)-bC.s.d[e.id][2];r.pc=bC.partial}
+      }
+    }
+    return r;
+  });
+  const mv=Math.max(1,...rows.map(r=>r.v)), mc=Math.max(1,...rows.map(r=>r.c));
+  const vs=rows.filter(r=>r.e).map(r=>r.v), cs=rows.filter(r=>r.e).map(r=>r.c);
+  rows.forEach(r=>{
+    r.ev=S.wV*r.v/mv; r.ec=S.wC*r.c/mc; r.et=r.ev+r.ec;
+    if(r.e){r.vr=rank(vs,r.v); r.cr=rank(cs,r.c)}
+  });
+  const byScore=rows.slice().sort((a,b)=>b.et-a.et||b.v-a.v||a.idx-b.idx);
+  byScore.forEach((r,i)=>r.pos=i+1);
+  rows.sort((a,b)=>b[sortKey]-a[sortKey]||b.et-a.et||a.idx-b.idx);
+  return {rows,byScore,extra,bV,bC};
+}
+
+/* ---------- how much is needed to pass the unit above ---------- */
+function needFor(me,above,key,rows){
+  const mvAll=Math.max(1,...rows.map(r=>r.v)), mcAll=Math.max(1,...rows.map(r=>r.c));
+  const gap=x=>{
+    const mvv=me.v+(key==="v"?x:0), mcc=me.c+(key==="c"?x:0);
+    const mv=Math.max(mvAll,mvv), mc=Math.max(mcAll,mcc);
+    const a=S.wV*above.v/mv+S.wC*above.c/mc, m=S.wV*mvv/mv+S.wC*mcc/mc;
+    return m-a;
+  };
+  if(gap(1e9)<=1e-9) return null;
+  let lo=1,hi=1e9;
+  while(lo<hi){const mid=Math.floor((lo+hi)/2); if(gap(mid)>1e-9) hi=mid; else lo=mid+1}
+  return lo;
+}
+
+/* ---------- render ---------- */
+function chip(d,partial,base){
+  if(d==null) return '<span class="chip nil">-</span>';
+  if(d===0) return '<span class="chip nil">0</span>';
+  const tip=partial&&base?' title="Counted from the first saved snapshot, '+Math.round((Date.now()-base.s.t)/60000)+' min ago"':"";
+  return '<span class="chip'+(d<0?' neg':'')+(partial?' part':'')+'"'+tip+'>'+(d>0?"+":"")+fmt(d)+'</span>';
+}
+function showView(){
+  const has=mode!=="idle";
+  $("empty").hidden=has; $("content").hidden=!has;
+  const L=$("live");
+  L.className="live"+(mode==="live"?" on":mode==="sample"?" sample":"");
+  const t=lastUpdate?new Date(lastUpdate).toLocaleTimeString("en-PH",{hour:"numeric",minute:"2-digit"}):"";
+  $("liveT").textContent=mode==="live"?"Live, updated "+t:mode==="sample"?"Sample data":"Not connected";
+}
+function render(src){
+  showView();
+  if(mode==="idle") return;
+  const {rows,byScore,extra,bV,bC}=buildRows(src);
+  lastRows=rows;
+  $("hViews").innerHTML="Views<small>rank and "+S.hV+"h change</small>";
+  $("hLikes").innerHTML="Likes<small>"+S.hV+"h change</small>";
+  $("hComm").innerHTML=(S.cmMode==="raw"?"Comments":"Valid comments")+"<small>rank and "+S.hC+"h change</small>";
+  $("hEV").innerHTML="Views score<small>"+S.wV+"% max</small>";
+  $("hEC").innerHTML="Comments score<small>"+S.wC+"% max</small>";
+  $("hET").innerHTML="Total score<small>"+(+S.wV + +S.wC)+"% max</small>";
+  const maxEt=Math.max(0.0001,...rows.map(r=>r.et));
+  const rk=x=>x?"#"+x.r+(x.tie?"T":""):"";
+  const q=query.trim().toLowerCase();
+  const shown=rows.map((r,i)=>({r,i})).filter(({r})=>!q||r.name.toLowerCase().includes(q)||r.ab.toLowerCase().includes(q));
+  $("rows").innerHTML=shown.map(({r,i})=>{
+    const cls=(r.ab===S.hi?"me ":"")+(sortKey==="et"&&i<3&&r.e?"top3":"");
+    const link=r.e?'<a class="watch" target="_blank" rel="noopener" href="'+(r.e.id.startsWith("demo")?"#":"https://www.youtube.com/watch?v="+r.e.id)+'">Watch</a>':'<span class="none">No video yet</span>';
+    const cV=r.e?'<span class="cell"><span class="v">'+fmt(r.v)+'</span><span class="rk">'+rk(r.vr)+'</span>'+chip(r.dv,r.pv,bV)+'</span>':'<span class="none">-</span>';
+    const cL=r.e?'<span class="cell"><span class="v">'+fmt(r.l)+'</span>'+chip(r.dl,r.pv,bV)+'</span>':'<span class="none">-</span>';
+    const ctip=(!r.e||isDemo(r.e)||S.cmMode==="raw")?"":("Raw "+fmt(r.craw)+", counted "+(pending(r.e)?"still loading":fmt(r.c)));
+    const cC=r.e?'<span class="cell"><span class="v'+(pending(r.e)?' pend':'')+'" title="'+ctip+'">'+fmt(r.c)+'</span><span class="rk">'+rk(r.cr)+'</span>'+chip(r.dc,r.pc,bC)+'</span>':'<span class="none">-</span>';
+    return '<tr class="'+cls.trim()+'"><td class="pos-n">'+(i+1)+'</td>'+
+      '<td class="unit"><b>'+esc(r.name.replace(/^PNP /,""))+'</b><span>'+r.ab+'</span></td>'+
+      '<td class="r">'+cV+'</td><td class="r h-likes">'+cL+'</td><td class="r">'+cC+'</td>'+
+      '<td class="r est h-est">'+r.ev.toFixed(2)+'%</td><td class="r est h-est">'+r.ec.toFixed(2)+'%</td>'+
+      '<td class="score" title="Views '+r.ev.toFixed(2)+'% + comments '+r.ec.toFixed(2)+'%"><b>'+r.et.toFixed(2)+'%</b><div class="track"><i style="width:'+(r.et/maxEt*100).toFixed(1)+'%"></i></div></td>'+
+      '<td>'+link+'</td></tr>';
+  }).join("")||'<tr><td colspan="9" class="none" style="text-align:center;padding:28px">No unit matches "'+esc(query)+'".</td></tr>';
+
+  // stats
+  const withV=rows.filter(r=>r.e);
+  const sum=k=>withV.reduce((a,r)=>a+r[k],0);
+  const sumD=k=>{const a=withV.filter(r=>r[k]!=null); return a.length?a.reduce((x,r)=>x+r[k],0):null};
+  const lead=byScore[0], second=byScore[1], me=byScore.find(r=>r.ab===S.hi);
+  const cw=S.cmMode==="raw"?"comments":"valid comments";
+  const trend=(d,hrs)=>(d==null||d===0)?"":'<small class="up">'+(d>0?"+":"")+fmt(d)+' in '+hrs+'h</small>';
+  const tile=(label,val,sub,cls)=>'<div class="stat'+(cls?" "+cls:"")+'"><span>'+label+'</span><b>'+val+'</b>'+(sub||"")+'</div>';
+  let hero="";
+  if(me&&withV.length){
+    const above=byScore[me.pos-2];
+    let gaps="",need="";
+    if(!above){
+      gaps='<div class="gaps"><div><b>'+(second?(me.et-second.et).toFixed(2):"-")+'</b><span>points ahead of '+(second?esc(second.ab):"the next unit")+'</span></div></div>';
+    }else{
+      const g=[[(above.et-me.et).toFixed(2),"points behind "+esc(above.ab)+" (#"+above.pos+")"]];
+      if(above!==lead) g.push([(lead.et-me.et).toFixed(2),"points behind the leader, "+esc(lead.ab)]);
+      gaps='<div class="gaps">'+g.map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("")+'</div>';
+      const block=(t,tag)=>{
+        const nv=needFor(me,t,"v",rows), nc=needFor(me,t,"c",rows), opts=[];
+        if(nv!=null) opts.push('<span class="opt"><b>+'+fmt(nv)+'</b> views</span>');
+        if(nc!=null) opts.push('<span class="opt"><b>+'+fmt(nc)+'</b> '+cw+'</span>');
+        return '<div class="nb"><div class="need-h">To pass '+esc(t.ab)+tag+'</div>'+
+          (opts.length?'<div class="opts">'+opts.join('<span class="or">or</span>')+'</div>':'<p>It takes a mix of more views and more '+cw+'.</p>')+'</div>';
+      };
+      need='<div class="need">'+block(above,above===lead?" (leader)":" (#"+above.pos+")")+(above!==lead?block(lead," (leader)"):"")+
+        '<p>Estimates, if the other units stay as they are.</p></div>';
+    }
+    const showRaw=me.e&&!isDemo(me.e)&&S.cmMode!=="raw";
+    const mini=me.e?'<div class="mini"><div><span>Views</span><b>'+fmt(me.v)+'</b></div>'+
+      '<div><span>'+(S.cmMode==="raw"?"Comments":"Valid comments")+'</span><b>'+fmt(me.c)+'</b>'+
+      (showRaw?'<small>'+(pending(me.e)?"counting valid comments...":fmt(me.craw)+" raw")+'</small>':'')+'</div></div>'
+      :'<div class="mini"><div><span>Status</span><b>No video yet</b></div></div>';
+    hero='<div class="hero"><div><div class="hero-top"><span>'+esc(S.hi)+' standing<small>'+esc(me.name.replace(/^PNP /,""))+'</small></span><em>#'+me.pos+'<i> of '+UNITS.length+'</i></em></div>'+
+      '<div class="hero-score"><b>'+me.et.toFixed(2)+'%</b><span>total score</span></div>'+
+      '<div class="track"><i style="width:'+(me.et/Math.max(lead.et,0.0001)*100).toFixed(1)+'%"></i></div></div>'+'<div>'+mini+gaps+'</div>'+need+'</div>';
+  }
+  $("stats").className="stats"+(hero?"":" nohero");
+  $("stats").innerHTML=hero+
+    tile("Units with an entry",withV.length+'<i> of '+UNITS.length+'</i>','<small>Videos found on the channel</small>')+
+    tile("Total views",fmt(sum("v")),trend(sumD("dv"),S.hV))+
+    tile("Total likes",fmt(sum("l")),trend(sumD("dl"),S.hV))+
+    tile(S.cmMode==="raw"?"Total comments":"Valid comments",fmt(sum("c")),trend(sumD("dc"),S.hC))+
+    (withV.length?tile("Leading the contest",esc(lead.ab)+'<i> '+lead.et.toFixed(2)+'%</i>','<small>'+esc(lead.name.replace(/^PNP /,""))+(second?", "+(lead.et-second.et).toFixed(2)+" points ahead of "+esc(second.ab):"")+'</small>',"wide"):"");
+
+  // unassigned
+  $("unm").hidden=!extra.length;
+  if(extra.length){
+    $("unmT").textContent=extra.length+" video"+(extra.length>1?"s":"")+" not assigned to a unit";
+    const opts='<option value="">Ignore this video</option>'+UNITS.map(u=>'<option value="'+u[0]+'">'+u[0]+" - "+esc(u[1])+"</option>").join("");
+    $("unmB").innerHTML=extra.map(e=>'<p><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+e.id+'">'+esc(e.title)+'</a> <span class="none">('+fmt(e.v)+' views)</span><br><select data-id="'+e.id+'" aria-label="Assign to unit">'+opts+'</select></p>').join("");
+    $("unmB").querySelectorAll("select").forEach(s=>s.onchange=()=>{OVR[s.dataset.id]=s.value||"__none";store.set("pnpcarol.override",OVR);render(mode==="sample"?demo:entries)});
+  }
+  $("how").textContent="Views score is "+S.wV+"% times a unit's views divided by the highest views. Comments score is "+S.wC+"% times a unit's "+(S.cmMode==="raw"?"comments":"valid comments")+" divided by the highest. "+(S.cmMode==="raw"?"Comments are the raw YouTube total.":S.cmMode==="account"?"Following the contest rule, each account counts once however many times it comments, the same text from different accounts counts separately, and all spam (promo links and promo phrases) counts once.":"Identical comments count once and all spam (promo links and promo phrases) counts once.")+" YouTube does not reveal who follows the channel, so followers cannot be checked directly. Likes are shown but not scored. Changes shown in italics are partial: not enough history has been saved yet, so they count from the first snapshot stored in this browser.";
+  renderReview();
+}
+
+/* ---------- comment review panel (follows the highlighted unit) ---------- */
+let revFilter="bad",revLimit=60;
+const WHY={1:"promo phrase",2:"promo link",3:"link, not promo"};
+const ST={ok:["Counted","ok"],spam:["Spam","sp"],dup:["Repeat","du"],own:["PNP TV","ow"]};
+const DEMO_REV=[
+[-1,1,11,1,0,2,"Subscribe to my channel! bit.ly/free-load-now","Promo Pinoy"],
+[-2,2,12,1,0,1,"sub4sub po, check my channel for free gcash","Load Master 88"],
+[-3,3,13,0,0,3,"Watch the full rehearsal here: youtube.com/watch?v=abc123","Ana Reyes"],
+[-4,4,14,0,0,0,"Maligayang Pasko po, ITMS! Ang galing ng carol!","Mark Santos"],
+[-5,5,14,0,0,0,"Listening again, so good!","Mark Santos"],
+[-6,6,15,0,0,0,"Proud of our unit, God bless!","Liza Cruz"],
+[-7,7,16,0,1,0,"Thank you for watching, everyone!","PNP TV"],
+[-8,8,17,0,0,0,"Merry Christmas po sa lahat","Jun Dela Cruz"],
+[-9,9,18,0,0,3,"Photos of the practice: www.example.com/itms-practice","Carla Mendoza"]];
+function reviewBody(items,e){
+  if(!items.length) return '<p class="rvmsg">No comments on this video yet.</p>';
+  const st=evalItems(items), by=S.cmMode==="account";
+  const n={ok:0,spam:0,dup:0,own:0}; st.forEach(x=>n[x]++);
+  const counted=n.ok+(n.spam?1:0), nO=items.filter(it=>OVC[it[0]]!==undefined).length;
+  const F=[["bad","Not counted",n.spam+n.dup+n.own,""],["ok","Counted",n.ok,"ok"],["spam","Spam",n.spam,"spam"],
+    ["dup",by?"Same account":"Same text",n.dup,"dup"],["own","PNP TV",n.own,"own"],["ov","Changed by you",nO,""],["all","All",items.length,""]]
+    .filter(f=>f[2]||/^(bad|ok|all)$/.test(f[0]));
+  const chips=F.map(f=>'<button data-f="'+f[0]+'"'+(revFilter===f[0]?' class="on"':'')+'>'+(f[3]?'<i class="d-'+f[3]+'"></i>':'')+f[1]+' <em>'+fmt(f[2])+'</em></button>').join("");
+  const bar=["ok","spam","dup","own"].map(k=>n[k]?'<i class="d-'+k+'" style="width:'+(n[k]/items.length*100).toFixed(2)+'%" title="'+ST[k][0]+': '+fmt(n[k])+'"></i>':"").join("");
+  const keep=(x,it)=>revFilter==="all"||(revFilter==="bad"?x!=="ok":revFilter==="ov"?OVC[it[0]]!==undefined:x===revFilter);
+  const list=items.map((it,i)=>({it,x:st[i]})).filter(o=>keep(o.x,o.it));
+  const rows=list.slice(0,revLimit).map(({it,x})=>{
+    const ov=OVC[it[0]]!==undefined, code=it[5], name=it[7]||"Unknown account";
+    const why=x==="spam"?(ov?"Marked as spam by you":WHY[code]+", counted once with all spam"):
+      x==="dup"?(by?"This account already has a counted comment":"The same text is already counted"):
+      x==="own"?"Posted by PNP TV, skipped":(ov?"Marked valid by you":code?"Has a link that is not promo":"Counts as valid");
+    const act=x==="own"?"":'<button class="btn" data-act="'+(x==="spam"?"valid":"spam")+'" data-id="'+it[0]+'">'+(x==="spam"?"Mark valid":"Mark spam")+'</button>';
+    return '<div class="rv '+x+'"><span class="av" aria-hidden="true">'+esc(name.trim().charAt(0).toUpperCase()||"?")+'</span>'+
+      '<div><div class="rvt"><b>'+esc(name)+'</b><span class="tag '+ST[x][1]+'">'+ST[x][0]+'</span></div>'+
+      '<p>'+(it[6]?esc(it[6]):'<span class="none">Text not saved</span>')+'</p><small>'+why+'</small></div>'+
+      '<div class="rvact">'+act+(ov?'<button class="btn ghost" data-act="reset" data-id="'+it[0]+'">Reset</button>':'')+'</div></div>';
+  }).join("");
+  const empty=revFilter==="bad"?"Every comment on this video counts. Nothing was filtered out.":"Nothing in this view.";
+  return '<div class="rvsum"><b>'+fmt(counted)+'</b><span>valid of '+fmt(items.length)+' comments'+(n.spam?', and all '+fmt(n.spam)+' spam together count as 1':'')+(mode==="sample"?' (sample comments)':'')+'</span></div>'+
+    '<div class="rvbar" role="img" aria-label="Share of counted, spam, repeat and PNP TV comments">'+bar+'</div>'+
+    '<div class="fl">'+chips+'</div>'+
+    '<div class="rvlist">'+(rows||'<p class="rvmsg">'+empty+'</p>')+'</div>'+
+    (list.length>revLimit?'<button class="btn rvmore" data-more>Show '+Math.min(60,list.length-revLimit)+' more of '+fmt(list.length-revLimit)+' left</button>':'')+
+    '<p class="rvnote">Marking a comment as spam removes it from the valid count. Marking spam as valid adds it back, but only if its account has no counted comment yet. A repeat comment cannot be made valid. Links are shown as plain text.</p>';
+}
+function renderReview(){
+  const box=$("rev"); if(!box) return;
+  if(mode==="idle"||S.cmMode==="raw"){box.hidden=true;return}
+  box.hidden=false;
+  const row=lastRows.find(r=>r.ab===S.hi), e=row&&row.e;
+  const rec=e&&!isDemo(e)?CM[e.id]:null;
+  const items=!e?null:mode==="sample"?DEMO_REV:(rec&&rec.det?rec.items:null);
+  const old=box.querySelector(".rvlist"), top=old?old.scrollTop:0;
+  const sel='<select id="revU">'+UNITS.map(u=>'<option value="'+u[0]+'"'+(u[0]===S.hi?' selected':'')+'>'+u[0]+'</option>').join("")+'</select>';
+  const head='<div class="rvh"><div><h3>Comment review: '+esc(S.hi)+'</h3><p>'+(row?esc(row.name.replace(/^PNP /,"")):"")+'</p></div><label class="rvu">Unit '+sel+'</label></div>';
+  box.innerHTML=head+(!e?'<p class="rvmsg">'+esc(S.hi)+' has no video yet, so there are no comments to review.</p>':
+    !items?'<p class="rvmsg">Loading the comments of '+esc(S.hi)+'. This runs once for each unit you review.</p>':reviewBody(items,e));
+  const nl=box.querySelector(".rvlist"); if(nl) nl.scrollTop=top;
+}
+$("rev").onclick=ev=>{
+  const f=ev.target.closest("[data-f]");
+  if(f){revFilter=f.dataset.f;revLimit=60;renderReview();const nb=$("rev").querySelector('[data-f="'+revFilter+'"]');if(nb)nb.focus();return}
+  if(ev.target.closest("[data-more]")){revLimit+=60;renderReview();return}
+  const b=ev.target.closest("[data-act]"); if(!b) return;
+  const id=+b.dataset.id;
+  if(b.dataset.act==="reset") delete OVC[id]; else OVC[id]=b.dataset.act==="spam"?1:0;
+  store.set("pnpcarol.cmo",OVC);
+  render(mode==="sample"?demo:entries);
+};
+$("rev").onchange=ev=>{
+  if(ev.target.id!=="revU") return;
+  S.hi=ev.target.value; store.set("pnpcarol.settings",S); revFilter="bad"; revLimit=60;
+  render(mode==="sample"?demo:entries); if(mode==="live") syncAll();
+};
+
+/* ---------- actions ---------- */
+function setStatus(m,err){const s=$("status");s.textContent=m||"";s.className=err?"err":""}
+async function refresh(){
+  if(!S.apiKey){setStatus("Add your YouTube API key in Settings to load live data.",true);return}
+  demo=null; setStatus("Loading from YouTube...");
+  try{
+    const list=snaps();
+    entries=(await loadVideos()).filter(e=>OVR[e.id]!=="__none");
+    entries.forEach(e=>{ if(OVR[e.id]&&OVR[e.id]!=="__none") e.unit=OVR[e.id]; });
+    lastUpdate=Date.now(); mode="live";
+    render(entries);
+    if(S.cmMode!=="raw") await syncAll();
+    saveSnap(list);
+    setStatus(entries.length?"":"No carol videos found since "+S.since+". Check the title filter and date in Settings.",!entries.length);
+  }catch(e){setStatus("Could not load data: "+e.message,true)}
+}
+function loadDemo(){
+  const D=[["AKG",3721,498,695,88,2600,1838],["PSPG",5341,500,1725,206,1000,440],["FG",5106,374,1269,219,419,236],
+  ["PDEG",3635,402,1294,159,891,514],["HS",3271,919,1528,779,818,814],["DC",3952,0,785,172,274,188],
+  ["DI",3321,353,929,166,218,154],["HPG",3007,236,745,122,292,141],["CES",2849,300,588,123,263,162],
+  ["FS",2585,425,817,297,258,231],["CIDG",2748,296,673,82,124,98],["DIDM",2644,290,643,106,147,113],
+  ["CSG",2622,818,473,166,64,57],["HSS",2262,151,476,42,156,124],["ITMS",1486,98,326,64,156,82],
+  ["DO",1502,157,308,54,21,13],["DRD",1123,105,351,108,34,29],["ACG",1089,82,191,22,30,17],
+  ["IMEG",947,115,198,16,112,81],["LS",955,96,216,33,46,43],["DET",600,34,100,42,17,15],
+  ["DL",583,57,221,99,11,10],["CHS",494,37,68,12,17,11],["DPL",435,34,80,26,28,26],
+  ["DPRM",333,86,64,43,6,5],["PRBS",200,7,4,0,2,1],["ES",161,4,6,0,2,2]];
+  demo=D.map(d=>({id:"demo-"+d[0],title:d[0]+" sample",unit:d[0],v:d[1],dv:d[2],l:d[3],dl:d[4],c:d[5],dc:d[6]}));
+  mode="sample"; lastUpdate=Date.now();
+  setStatus("These are sample numbers copied from your screenshot, not live data.");
+  render(demo);
+}
+function csv(){
+  const h=["Position","Unit","Views","Views change","Likes","Likes change","Valid comments","Valid comments change","Raw comments","Views score %","Comments score %","Total score %","Link"];
+  const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+  const lines=[h.map(q).join(",")].concat(lastRows.map((r,i)=>[i+1,r.name+" ("+r.ab+")",r.v,r.dv,r.l,r.dl,r.c,r.dc,r.craw,r.ev.toFixed(2),r.ec.toFixed(2),r.et.toFixed(2),r.e&&!r.e.id.startsWith("demo")?"https://www.youtube.com/watch?v="+r.e.id:""].map(q).join(",")));
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv"}));
+  a.download="pnp-carol-"+new Date().toISOString().slice(0,16).replace(/[:T]/g,"-")+".csv";a.click();
+}
+function schedule(){clearInterval(timer);if(+S.auto>0) timer=setInterval(refresh,S.auto*60000)}
+
+/* ---------- controls ---------- */
+$("seg").onclick=e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  sortKey=b.dataset.k;
+  $("seg").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+  if(mode!=="idle") render(mode==="sample"?demo:entries);
+};
+$("find").oninput=e=>{query=e.target.value; if(mode!=="idle") render(mode==="sample"?demo:entries)};
+$("bTheme").onclick=()=>{
+  const n=document.documentElement.dataset.theme==="dark"?"light":"dark";
+  document.documentElement.dataset.theme=n;
+  try{localStorage.setItem("pnpcarol.theme",n)}catch(e){}
+};
+
+/* ---------- settings ---------- */
+$("sHi").innerHTML=UNITS.map(u=>'<option value="'+u[0]+'">'+u[0]+" - "+esc(u[1])+"</option>").join("");
+function openSet(){
+  $("sKey").value=S.apiKey;$("sChan").value=S.channelId;$("sFilter").value=S.filter;$("sSince").value=S.since;
+  $("sWV").value=S.wV;$("sWC").value=S.wC;$("sHV").value=S.hV;$("sHC").value=S.hC;$("sHi").value=S.hi;$("sAuto").value=S.auto;$("sCm").value=S.cmMode;$("sOwn").value=S.exOwn;
+  $("dlg").showModal();
+}
+$("bSet").onclick=openSet; $("eKey").onclick=openSet;
+$("sCancel").onclick=e=>{e.preventDefault();$("dlg").close()};
+$("sSave").onclick=e=>{
+  e.preventDefault();
+  S={apiKey:$("sKey").value.trim(),channelId:$("sChan").value.trim()||DEF.channelId,filter:$("sFilter").value,since:$("sSince").value,
+     wV:+$("sWV").value||15,wC:+$("sWC").value||10,hV:+$("sHV").value||3,hC:+$("sHC").value||12,hi:$("sHi").value,auto:+$("sAuto").value||0,cmMode:$("sCm").value,exOwn:$("sOwn").value};
+  store.set("pnpcarol.settings",S);$("dlg").close();schedule();
+  if(mode==="sample") render(demo); else if(mode==="live") render(entries);
+  if(S.apiKey&&mode!=="sample") refresh();
+};
+$("sRecount").onclick=()=>{CM={};store.set("pnpcarol.cm",CM);$("dlg").close();if(S.apiKey) refresh()};
+$("bRefresh").onclick=()=>{ if(!S.apiKey){openSet()} else refresh() };
+$("bDemo").onclick=loadDemo;
+$("bCsv").onclick=()=>{ if(!lastRows.length){setStatus("Nothing to export yet. Load data first.",true);return} csv() };
+
+/* ---------- start ---------- */
+showView();
+if(S.apiKey){refresh();schedule()}
+</script>
+</body>
+</html>
