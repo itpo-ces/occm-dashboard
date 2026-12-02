@@ -57,7 +57,7 @@ YouTube does not show whether a commenter follows the channel, so "organic" is e
 
 ### Comment review panel
 
-The **Comment review** panel sits under the table and always follows the **highlighted unit**. Change the unit with the drop-down in the panel header (or in Settings) and the panel, the standing card and the counts all switch together.
+The **Comment review** panel sits under the table and always follows the **highlighted unit**. Change the unit in **Settings > Highlight unit** and the panel, the standing card and the counts all switch together.
 
 - A summary shows how many comments are valid, with a colored bar for counted, spam, repeat and PNP TV comments.
 - The default view lists **Not counted** comments: spam, repeat comments from an account that already has a counted comment (or repeated text, depending on the counting mode) and comments by PNP TV itself. Each one says why it is not counted.
