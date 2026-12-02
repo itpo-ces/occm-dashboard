@@ -69,6 +69,11 @@ button,input,select{font:inherit;color:inherit}
 .hero-score{display:flex;align-items:baseline;gap:8px}
 .hero-score b{font-size:22px;font-weight:600}
 .hero-score span{color:var(--mut);font-size:13px}
+.mini{display:flex;gap:32px}
+.mini>div{display:flex;flex-direction:column;gap:1px}
+.mini span{color:var(--mut);font-size:13px}
+.mini b{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.mini small{color:var(--faint);font-size:12px}
 .hero .track{margin-top:0}
 .hero .track i{background:var(--gold)}
 .hero .gaps{gap:8px}
@@ -76,12 +81,13 @@ button,input,select{font:inherit;color:inherit}
 .gaps b{font-size:16px;font-weight:600;min-width:44px}
 .gaps span{color:var(--mut);font-size:13px}
 .need{border-left:1px solid color-mix(in srgb,var(--gold) 35%,transparent);padding-left:28px}
-.need-h{font-weight:600;margin-bottom:8px}
+.need-h{font-weight:600}
+.nb{display:flex;flex-direction:column;gap:8px}
 .opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .opt{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;color:var(--mut)}
 .opt b{color:var(--ink);font-size:15px;font-weight:600}
 .or{color:var(--faint);font-size:12.5px}
-.need p{margin:8px 0 0;color:var(--faint);font-size:12px}
+.need p{margin:0;color:var(--faint);font-size:12px}
 
 /* toolbar */
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
@@ -550,16 +556,24 @@ function render(src){
       const g=[[(above.et-me.et).toFixed(2),"points behind "+esc(above.ab)+" (#"+above.pos+")"]];
       if(above!==lead) g.push([(lead.et-me.et).toFixed(2),"points behind the leader, "+esc(lead.ab)]);
       gaps='<div class="gaps">'+g.map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("")+'</div>';
-      const nv=needFor(me,above,"v",rows), nc=needFor(me,above,"c",rows), opts=[];
-      if(nv!=null) opts.push('<span class="opt"><b>+'+fmt(nv)+'</b> views</span>');
-      if(nc!=null) opts.push('<span class="opt"><b>+'+fmt(nc)+'</b> '+cw+'</span>');
-      need='<div class="need"><div class="need-h">To pass '+esc(above.ab)+'</div>'+
-        (opts.length?'<div class="opts">'+opts.join('<span class="or">or</span>')+'</div>':'<p>It takes a mix of more views and more '+cw+'.</p>')+
+      const block=(t,tag)=>{
+        const nv=needFor(me,t,"v",rows), nc=needFor(me,t,"c",rows), opts=[];
+        if(nv!=null) opts.push('<span class="opt"><b>+'+fmt(nv)+'</b> views</span>');
+        if(nc!=null) opts.push('<span class="opt"><b>+'+fmt(nc)+'</b> '+cw+'</span>');
+        return '<div class="nb"><div class="need-h">To pass '+esc(t.ab)+tag+'</div>'+
+          (opts.length?'<div class="opts">'+opts.join('<span class="or">or</span>')+'</div>':'<p>It takes a mix of more views and more '+cw+'.</p>')+'</div>';
+      };
+      need='<div class="need">'+block(above,above===lead?" (leader)":" (#"+above.pos+")")+(above!==lead?block(lead," (leader)"):"")+
         '<p>Estimates, if the other units stay as they are.</p></div>';
     }
+    const showRaw=me.e&&!isDemo(me.e)&&S.cmMode!=="raw";
+    const mini=me.e?'<div class="mini"><div><span>Views</span><b>'+fmt(me.v)+'</b></div>'+
+      '<div><span>'+(S.cmMode==="raw"?"Comments":"Valid comments")+'</span><b>'+fmt(me.c)+'</b>'+
+      (showRaw?'<small>'+(pending(me.e)?"counting valid comments...":fmt(me.craw)+" raw")+'</small>':'')+'</div></div>'
+      :'<div class="mini"><div><span>Status</span><b>No video yet</b></div></div>';
     hero='<div class="hero"><div><div class="hero-top"><span>'+esc(S.hi)+' standing<small>'+esc(me.name.replace(/^PNP /,""))+'</small></span><em>#'+me.pos+'<i> of '+UNITS.length+'</i></em></div>'+
       '<div class="hero-score"><b>'+me.et.toFixed(2)+'%</b><span>total score</span></div>'+
-      '<div class="track"><i style="width:'+(me.et/Math.max(lead.et,0.0001)*100).toFixed(1)+'%"></i></div></div>'+gaps+need+'</div>';
+      '<div class="track"><i style="width:'+(me.et/Math.max(lead.et,0.0001)*100).toFixed(1)+'%"></i></div></div>'+'<div>'+mini+gaps+'</div>'+need+'</div>';
   }
   $("stats").className="stats"+(hero?"":" nohero");
   $("stats").innerHTML=hero+
