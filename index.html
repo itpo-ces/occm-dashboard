@@ -63,7 +63,7 @@ button,input,select{font:inherit;color:inherit}
 .hero{grid-column:1/-1;background:var(--gold-soft);border:1px solid var(--gold);border-radius:14px;padding:26px 30px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1.3fr);gap:36px;align-items:center;min-width:0}
 .hero>div{display:flex;flex-direction:column;gap:12px;min-width:0}
 .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.hero-top span{font-weight:650;font-size:30px}
+.hero-top span{font-weight:650;font-size:19px}
 .hero-top small{display:block;color:var(--mut);font-weight:400;font-size:15px;margin-top:2px}
 .hero em{font-style:normal;font-size:58px;font-weight:650;letter-spacing:-.03em;color:var(--gold);line-height:1;white-space:nowrap}
 .hero em i{font-size:18px}
@@ -144,10 +144,21 @@ a.watch:hover{text-decoration:underline}
 details{margin-top:18px;color:var(--mut)}
 summary{cursor:pointer;color:var(--ink);font-weight:500}
 details p{margin:8px 0 0;max-width:720px}
-#unm{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+#unm,#rev{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
 #unm p{color:var(--ink);margin:12px 0 0}
 #unm select{margin-top:4px;padding:6px 8px;border:1px solid var(--line);background:var(--bg);border-radius:8px;max-width:100%}
 #unm a{color:var(--accent)}
+#rev .rvbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+#rev .rvlist{max-height:420px;overflow:auto;margin-top:8px}
+#rev .rv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+#rev .rv p{margin:0;color:var(--ink);overflow-wrap:anywhere;max-width:none}
+#rev .rv small{display:block;color:var(--faint);font-size:12px;margin-top:2px}
+#rev .tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:99px;margin-right:6px;font-weight:500}
+#rev .tag.sp{background:var(--neg-soft);color:var(--neg)}
+#rev .tag.ok{background:var(--pos-soft);color:var(--pos)}
+#rev .rvact{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#rev .rvact .btn{padding:4px 10px;font-size:12.5px}
+#rev .none{color:var(--faint)}
 
 /* settings */
 dialog{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:0;width:min(560px,94vw);box-shadow:0 20px 60px rgb(0 0 0/.25)}
@@ -233,6 +244,7 @@ dialog::backdrop{background:rgb(10 15 26/.45);backdrop-filter:blur(3px)}
       <tbody id="rows"></tbody>
     </table></div>
     <details id="unm" hidden><summary id="unmT"></summary><div id="unmB"></div></details>
+    <details id="rev" hidden><summary id="revT"></summary><div id="revB"></div></details>
     <details><summary>How the score works</summary>
       <p id="how"></p>
     </details>
@@ -266,7 +278,7 @@ dialog::backdrop{background:rgb(10 15 26/.45);backdrop-filter:blur(3px)}
       <option value="unique">Identical comments count once, spam counts once</option>
       <option value="raw">Raw total, no filtering</option>
     </select>
-    <p class="hint">YouTube does not show whether a commenter follows the channel. Organic comments are estimated by counting each account once (the same text from different accounts counts separately), counting all spam (links and promos) once, and skipping comments by PNP TV itself.</p>
+    <p class="hint">YouTube does not show whether a commenter follows the channel. Organic comments are estimated by counting each account once (the same text from different accounts counts separately), counting all spam (promo links and promo phrases) once, and skipping comments by PNP TV itself. A link on its own is not spam; only a promo link is. Check the Comment review panel under the table.</p>
     <div class="row">
       <div><label for="sOwn">Ignore comments by PNP TV itself</label><select id="sOwn"><option value="yes">Yes</option><option value="no">No</option></select></div>
       <div style="align-self:end"><button class="btn" id="sRecount" type="button" style="width:100%">Recount all comments</button></div>
@@ -307,6 +319,9 @@ const store={
 let S=Object.assign({},DEF,store.get("pnpcarol.settings",{}));
 let OVR=store.get("pnpcarol.override",{});
 let CM=store.get("pnpcarol.cm",{});
+let OVC=store.get("pnpcarol.cmo",{});
+const CMV=2; /* bump when the spam rules change, so saved comments are counted again */
+if(store.get("pnpcarol.cmv",0)!==CMV){CM={};store.set("pnpcarol.cm",CM);store.set("pnpcarol.cmv",CMV)}
 let entries=[],demo=null,mode="idle",lastUpdate=null,lastRows=[],timer=null,sortKey="et",query="";
 
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -384,19 +399,37 @@ const isDemo=e=>String(e.id).startsWith("demo");
 const cval=e=>(isDemo(e)||S.cmMode==="raw"||e.cv===undefined)?e.c:e.cv;
 const pending=e=>!isDemo(e)&&S.cmMode!=="raw"&&e.cv===undefined&&e.c>0;
 function h32(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
-const SPAM_RE=/https?:\/\/|www\.|\bt\.me\/|bit\.ly|wa\.me|sub4sub|sub for sub|subscribe to my|check (out )?my (channel|video|page)|follow me|visit my|free (gcash|money|load)|whatsapp|telegram|promo code/i;
-const isSpam=t=>SPAM_RE.test(t);
+/* A link is spam only if it is a promo link: a shortener, a chat or invite link, or a link
+   that comes with a promo phrase. Any other link (YouTube, news, PNP pages) is a normal comment. */
+const PROMO_RE=/sub4sub|sub for sub|subscribe to my|check (out )?my (channel|video|page)|follow me|visit my|free (gcash|money|load)|whatsapp|telegram|promo code/i;
+const URL_RE=/(?:https?:\/\/|www\.)[^\s]+|\b(?:t\.me|bit\.ly|wa\.me|wa\.link|tinyurl\.com|cutt\.ly|rb\.gy|is\.gd|shorturl\.at|ow\.ly|linktr\.ee|discord\.gg)(?:\/[^\s]*)?/gi;
+const PROMO_HOST=/(^|\.)(t\.me|telegram\.(me|org)|bit\.ly|wa\.me|wa\.link|whatsapp\.com|tinyurl\.com|cutt\.ly|rb\.gy|is\.gd|shorturl\.at|ow\.ly|linktr\.ee|discord\.(gg|com)|s\.id|rebrand\.ly)$/;
+const hostOf=u=>u.replace(/^[a-z]+:\/\//i,"").replace(/^www\./i,"").split(/[\/?#:]/)[0].toLowerCase();
+/* 0 = plain, 1 = promo phrase (spam), 2 = promo link (spam), 3 = link that is not promo (valid) */
+function classify(t){
+  const links=t.match(URL_RE), phrase=PROMO_RE.test(t);
+  if(links){
+    if(links.some(u=>PROMO_HOST.test(hostOf(u)))) return 2;
+    return phrase?1:3;
+  }
+  return phrase?1:0;
+}
+const isSpam=t=>{const c=classify(t);return c===1||c===2};
 function toItem(c,id){
   const s=c.snippet, txt=s.textOriginal||s.textDisplay||"";
   const n=txt.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"")||txt.trim().toLowerCase();
   const au=(s.authorChannelId&&s.authorChannelId.value)||s.authorDisplayName||"";
-  return [id,h32(n),h32(au),isSpam(txt)?1:0,au===S.channelId?1:0];
+  const code=classify(txt);
+  /* [id, text hash, account hash, spam, own, code, snippet, author] - snippet and author only kept for flagged comments */
+  return [id,h32(n),h32(au),(code===1||code===2)?1:0,au===S.channelId?1:0,code,
+    code?txt.replace(/\s+/g," ").trim().slice(0,240):"",code?(s.authorDisplayName||"").slice(0,40):""];
 }
 function validCount(items){
   const byAcct=S.cmMode==="account", skipOwn=S.exOwn!=="no";
   const seenT=new Set(), seenA=new Set(); let n=0, spam=0;
-  for(const [,t,a,s,o] of items){
+  for(const [cid,t,a,s0,o] of items){
     if(o&&skipOwn) continue;
+    const ov=OVC[cid], s=ov===1?1:ov===0?0:s0;
     if(s){spam=1;continue}
     if(byAcct){ if(seenA.has(a)) continue; seenA.add(a); n++; continue }
     if(seenT.has(t)) continue; seenT.add(t); n++;
@@ -597,8 +630,56 @@ function render(src){
     $("unmB").innerHTML=extra.map(e=>'<p><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+e.id+'">'+esc(e.title)+'</a> <span class="none">('+fmt(e.v)+' views)</span><br><select data-id="'+e.id+'" aria-label="Assign to unit">'+opts+'</select></p>').join("");
     $("unmB").querySelectorAll("select").forEach(s=>s.onchange=()=>{OVR[s.dataset.id]=s.value||"__none";store.set("pnpcarol.override",OVR);render(mode==="sample"?demo:entries)});
   }
-  $("how").textContent="Views score is "+S.wV+"% times a unit's views divided by the highest views. Comments score is "+S.wC+"% times a unit's "+(S.cmMode==="raw"?"comments":"valid comments")+" divided by the highest. "+(S.cmMode==="raw"?"Comments are the raw YouTube total.":S.cmMode==="account"?"Following the contest rule, each account counts once however many times it comments, the same text from different accounts counts separately, and all spam (links and promos) counts once.":"Identical comments count once and all spam (links and promos) counts once.")+" YouTube does not reveal who follows the channel, so followers cannot be checked directly. Likes are shown but not scored. Changes shown in italics are partial: not enough history has been saved yet, so they count from the first snapshot stored in this browser.";
+  $("how").textContent="Views score is "+S.wV+"% times a unit's views divided by the highest views. Comments score is "+S.wC+"% times a unit's "+(S.cmMode==="raw"?"comments":"valid comments")+" divided by the highest. "+(S.cmMode==="raw"?"Comments are the raw YouTube total.":S.cmMode==="account"?"Following the contest rule, each account counts once however many times it comments, the same text from different accounts counts separately, and all spam (promo links and promo phrases) counts once.":"Identical comments count once and all spam (promo links and promo phrases) counts once.")+" YouTube does not reveal who follows the channel, so followers cannot be checked directly. Likes are shown but not scored. Changes shown in italics are partial: not enough history has been saved yet, so they count from the first snapshot stored in this browser.";
+  renderReview();
 }
+
+/* ---------- comment review panel ---------- */
+let revFilter="all";
+const WHY={1:"promo phrase",2:"promo link",3:"link, not promo"};
+const effSpam=it=>{const ov=OVC[it[0]];return ov===1?true:ov===0?false:!!it[3]};
+function reviewItems(){
+  const out=[]; if(mode!=="live") return out;
+  entries.forEach(e=>{const rec=CM[e.id]; if(!rec) return; rec.items.forEach(it=>{if(it[5]) out.push({e,it})})});
+  return out;
+}
+function renderReview(){
+  const box=$("rev"); if(!box) return;
+  const all=(S.cmMode==="raw")?[]:reviewItems();
+  if(!all.length){box.hidden=true;return}
+  box.hidden=false;
+  const nS=all.filter(x=>effSpam(x.it)).length;
+  $("revT").textContent="Comment review: "+fmt(nS)+" counted as spam, "+fmt(all.length-nS)+" with a link counted as valid";
+  if(!box.open) return;
+  const nO=all.filter(x=>OVC[x.it[0]]!==undefined).length;
+  const list=all.filter(x=>revFilter==="spam"?effSpam(x.it):revFilter==="valid"?!effSpam(x.it):revFilter==="ov"?OVC[x.it[0]]!==undefined:true)
+    .sort((a,b)=>(effSpam(b.it)-effSpam(a.it))||(a.e.unit||"").localeCompare(b.e.unit||""));
+  const old=box.querySelector(".rvlist"), top=old?old.scrollTop:0;
+  const seg=[["all","All flagged"],["spam","Counted as spam"],["valid","Link, counted valid"],["ov","Changed by you ("+nO+")"]]
+    .map(f=>'<button data-f="'+f[0]+'"'+(revFilter===f[0]?' class="on"':'')+'>'+f[1]+'</button>').join("");
+  const rows=list.slice(0,150).map(({e,it})=>{
+    const sp=effSpam(it), ov=OVC[it[0]]!==undefined, vid=esc(e.id);
+    return '<div class="rv"><div><p><span class="tag '+(sp?'sp':'ok')+'">'+(sp?'Spam':'Valid')+'</span>'+esc(it[6])+'</p>'+
+      '<small>'+esc(e.unit||"?")+' - '+esc(it[7]||"unknown account")+' - '+WHY[it[5]]+(ov?' - set by you':'')+'</small></div>'+
+      '<div class="rvact"><button class="btn" data-act="'+(sp?'valid':'spam')+'" data-id="'+it[0]+'">'+(sp?'Mark valid':'Mark spam')+'</button>'+
+      (ov?'<button class="btn ghost" data-act="reset" data-id="'+it[0]+'">Reset</button>':'')+'</div></div>';
+  }).join("");
+  $("revB").innerHTML='<p>Only comments with a link or a promo phrase are listed. A link counts as spam only when it is a promo link (shortener, chat or invite link) or comes with a promo phrase. All spam together counts as one comment, so marking a comment as spam removes it from the valid count, and marking it valid adds it back under the one-per-account rule. Links are shown as plain text.</p>'+
+    '<div class="rvbar"><div class="seg" id="revSeg">'+seg+'</div></div>'+
+    '<div class="rvlist">'+(rows||'<p class="none">Nothing in this view.</p>')+
+    (list.length>150?'<p class="none">Showing the first 150 of '+fmt(list.length)+'.</p>':'')+'</div>';
+  const nl=box.querySelector(".rvlist"); if(nl) nl.scrollTop=top;
+}
+$("rev").addEventListener("toggle",renderReview);
+$("revB").onclick=ev=>{
+  const f=ev.target.closest("[data-f]");
+  if(f){revFilter=f.dataset.f;renderReview();return}
+  const b=ev.target.closest("[data-act]"); if(!b) return;
+  const id=b.dataset.id;
+  if(b.dataset.act==="reset") delete OVC[id]; else OVC[id]=b.dataset.act==="spam"?1:0;
+  store.set("pnpcarol.cmo",OVC);
+  render(entries);
+};
 
 /* ---------- actions ---------- */
 function setStatus(m,err){const s=$("status");s.textContent=m||"";s.className=err?"err":""}

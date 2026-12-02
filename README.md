@@ -12,6 +12,7 @@ It runs entirely in the browser. There is no server, no build step and no databa
 - Summary tiles for totals and the current leader, with 3-hour and 12-hour trends.
 - Sort by score, views, likes or comments, plus a unit search box.
 - CSV export, light and dark themes, and a layout that works on phones.
+- A **Comment review** panel that lists comments with links or promo phrases, so you can correct the spam filter by hand.
 - Optional auto-refresh.
 - A **Preview sample** mode with made-up numbers, so you can see the layout without an API key.
 
@@ -43,13 +44,28 @@ The criteria say spam and duplicate comments are counted as one. The dashboard a
 
 - **One account counts as one comment**, however many times that account comments.
 - The **same text from different accounts is counted separately**.
-- **Spam is counted once in total.** A comment is treated as spam if it contains a link (`http`, `www.`, `t.me`, `bit.ly`, `wa.me`) or a common promo phrase (for example "sub4sub", "check my channel", "visit my", "follow me", "free gcash", "whatsapp", "telegram", "promo code").
+- **Spam is counted once in total.** A comment is treated as spam if it contains a **promo link** or a common promo phrase.
+  - A **promo link** is a link-shortener, chat or invite link (for example `t.me`, `bit.ly`, `wa.me`, `tinyurl.com`, `linktr.ee`, `discord.gg`), or any link that appears together with a promo phrase.
+  - **A link on its own is not spam.** A comment that links to a YouTube video, a news article or a PNP page is counted as a normal comment.
+  - **Promo phrases** are, for example, "sub4sub", "check my channel", "visit my", "follow me", "free gcash", "whatsapp", "telegram", "promo code".
 - **Comments by PNP TV itself are skipped.**
 - Replies are counted only when YouTube returns them with their parent comment (up to 5 per thread).
 
 Other counting modes are available in Settings: identical comments count once, or raw total with no filtering.
 
 YouTube does not show whether a commenter follows the channel, so "organic" is estimated from the rules above. Followers cannot be checked directly. Subscribed-versus-not-subscribed data exists only in YouTube Studio for the channel owner.
+
+### Comment review panel
+
+Under the table, **Comment review** lists every comment that has a link or a promo phrase, with the unit, the account name, the reason it was flagged (promo link, promo phrase, or link that is not promo) and whether it is counted as spam or valid.
+
+- Use **Mark spam** or **Mark valid** to overrule the filter for one comment, and **Reset** to go back to the automatic result. The scores update straight away.
+- Use the filter buttons to show all flagged comments, only those counted as spam, only links counted as valid, or only the ones you changed.
+- Your choices are saved in this browser and are kept when you use **Recount all comments**.
+- Links are shown as plain text and cannot be clicked from the panel.
+- All spam still counts once in total, so marking a comment as spam removes it from the valid count and marking it valid adds it back under the one-per-account rule.
+- Only the first 240 characters of a flagged comment are saved for the panel. Other comments are saved as small hashes only.
+- The first time you open this version, all comments are counted again once, because the spam rule changed.
 
 ## Setup
 
@@ -120,7 +136,7 @@ YouTube only provides current totals, so the dashboard saves a snapshot of the n
 ## Limitations
 
 - Only public YouTube numbers are used. Paid or boosted views, bots and subscriber status cannot be told apart.
-- Spam detection is a keyword and link check. Unusual spam can slip through.
+- Spam detection is a promo-link and keyword check. Unusual spam can slip through, and an ordinary link can be wrongly kept as valid. Use the Comment review panel to correct these.
 - Deleted comments are not detected automatically. Use **Recount all comments**.
 - YouTube can delay or adjust its public counts, so numbers may differ slightly from YouTube Studio.
 - The "to pass" estimates assume the other units stay as they are, so the real number is usually higher.
