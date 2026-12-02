@@ -60,34 +60,35 @@ button,input,select{font:inherit;color:inherit}
 .stat b i,.hero em i{font-style:normal;font-size:14px;font-weight:500;color:var(--faint);letter-spacing:0}
 .stat small{color:var(--faint);font-size:12px}
 .stat small.up{color:var(--pos);font-weight:500}
-.hero{grid-column:1/-1;background:var(--gold-soft);border:1px solid var(--gold);border-radius:14px;padding:18px 22px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:center;min-width:0}
+.hero{grid-column:1/-1;background:var(--gold-soft);border:1px solid var(--gold);border-radius:14px;padding:26px 30px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1.3fr);gap:36px;align-items:center;min-width:0}
 .hero>div{display:flex;flex-direction:column;gap:12px;min-width:0}
 .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.hero-top span{font-weight:600}
-.hero-top small{display:block;color:var(--mut);font-weight:400;font-size:12.5px}
-.hero em{font-style:normal;font-size:38px;font-weight:650;letter-spacing:-.03em;color:var(--gold);line-height:1;white-space:nowrap}
-.hero-score{display:flex;align-items:baseline;gap:8px}
-.hero-score b{font-size:22px;font-weight:600}
-.hero-score span{color:var(--mut);font-size:13px}
-.mini{display:flex;gap:32px}
+.hero-top span{font-weight:650;font-size:19px}
+.hero-top small{display:block;color:var(--mut);font-weight:400;font-size:15px;margin-top:2px}
+.hero em{font-style:normal;font-size:58px;font-weight:650;letter-spacing:-.03em;color:var(--gold);line-height:1;white-space:nowrap}
+.hero em i{font-size:18px}
+.hero-score{display:flex;align-items:baseline;gap:10px}
+.hero-score b{font-size:38px;font-weight:650;letter-spacing:-.02em}
+.hero-score span{color:var(--mut);font-size:15px}
+.mini{display:flex;gap:40px}
 .mini>div{display:flex;flex-direction:column;gap:1px}
-.mini span{color:var(--mut);font-size:13px}
-.mini b{font-size:20px;font-weight:600;letter-spacing:-.01em}
-.mini small{color:var(--faint);font-size:12px}
+.mini span{color:var(--mut);font-size:14px}
+.mini b{font-size:32px;font-weight:650;letter-spacing:-.02em;line-height:1.15}
+.mini small{color:var(--faint);font-size:13.5px}
 .hero .track{margin-top:0}
 .hero .track i{background:var(--gold)}
-.hero .gaps{gap:8px}
+.hero .gaps{gap:10px}
 .gaps div{display:flex;align-items:baseline;gap:8px}
-.gaps b{font-size:16px;font-weight:600;min-width:44px}
-.gaps span{color:var(--mut);font-size:13px}
-.need{border-left:1px solid color-mix(in srgb,var(--gold) 35%,transparent);padding-left:28px}
-.need-h{font-weight:600}
-.nb{display:flex;flex-direction:column;gap:8px}
+.gaps b{font-size:24px;font-weight:650;min-width:62px}
+.gaps span{color:var(--mut);font-size:15px}
+.need{border-left:1px solid color-mix(in srgb,var(--gold) 35%,transparent);padding-left:36px}
+.need-h{font-weight:650;font-size:17px}
+.nb{display:flex;flex-direction:column;gap:10px}
 .opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.opt{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;color:var(--mut)}
-.opt b{color:var(--ink);font-size:15px;font-weight:600}
-.or{color:var(--faint);font-size:12.5px}
-.need p{margin:0;color:var(--faint);font-size:12px}
+.opt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 13px;font-size:15px;color:var(--mut)}
+.opt b{color:var(--ink);font-size:22px;font-weight:650}
+.or{color:var(--faint);font-size:14px}
+.need p{margin:0;color:var(--faint);font-size:13px}
 
 /* toolbar */
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
@@ -174,7 +175,12 @@ dialog::backdrop{background:rgb(10 15 26/.45);backdrop-filter:blur(3px)}
   table{min-width:600px}
   .stats{grid-template-columns:1fr 1fr;gap:10px}
   .stat.wide{grid-column:span 2}
-  .hero{padding:16px}
+  .hero{padding:18px 16px}
+  .hero em{font-size:46px}
+  .hero-score b{font-size:32px}
+  .mini b{font-size:26px}
+  .gaps b{font-size:20px}
+  .opt b{font-size:19px}
   .stat{padding:12px 14px}
   .stat b{font-size:22px}
   .find{width:100%}
