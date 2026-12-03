@@ -63,7 +63,7 @@ button,input,select{font:inherit;color:inherit}
 .hero{grid-column:1/-1;background:var(--gold-soft);border:1px solid var(--gold);border-radius:14px;padding:26px 30px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1.3fr);gap:36px;align-items:center;min-width:0}
 .hero>div{display:flex;flex-direction:column;gap:12px;min-width:0}
 .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.hero-top span{font-weight:650;font-size:30px}
+.hero-top span{font-weight:650;font-size:19px}
 .hero-top small{display:block;color:var(--mut);font-weight:400;font-size:15px;margin-top:2px}
 .hero em{font-style:normal;font-size:58px;font-weight:650;letter-spacing:-.03em;color:var(--gold);line-height:1;white-space:nowrap}
 .hero em i{font-size:18px}
@@ -75,6 +75,7 @@ button,input,select{font:inherit;color:inherit}
 .mini span{color:var(--mut);font-size:14px}
 .mini b{font-size:32px;font-weight:650;letter-spacing:-.02em;line-height:1.15}
 .mini small{color:var(--faint);font-size:13.5px}
+.mini .mrk{font-style:normal;margin-left:8px;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:650;color:var(--ink);background:color-mix(in srgb,var(--gold) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 55%,transparent);vertical-align:1px}
 .hero .track{margin-top:0}
 .hero .track i{background:var(--gold)}
 .hero .gaps{gap:10px}
@@ -645,8 +646,9 @@ function render(src){
         '<p>Estimates, if the other units stay as they are.</p></div>';
     }
     const showRaw=me.e&&!isDemo(me.e)&&S.cmMode!=="raw";
-    const mini=me.e?'<div class="mini"><div><span>Views</span><b>'+fmt(me.v)+'</b></div>'+
-      '<div><span>'+(S.cmMode==="raw"?"Comments":"Valid comments")+'</span><b>'+fmt(me.c)+'</b>'+
+    const pill=(x,what)=>x?'<i class="mrk" title="Rank by '+what+' among '+withV.length+' units'+(x.tie?', tied':'')+'">'+rk(x)+'</i>':'';
+    const mini=me.e?'<div class="mini"><div><span>Views'+pill(me.vr,"views")+'</span><b>'+fmt(me.v)+'</b></div>'+
+      '<div><span>'+(S.cmMode==="raw"?"Comments":"Valid comments")+(pending(me.e)?'':pill(me.cr,S.cmMode==="raw"?"comments":"valid comments"))+'</span><b>'+fmt(me.c)+'</b>'+
       (showRaw?'<small>'+(pending(me.e)?"counting valid comments...":fmt(me.craw)+" raw")+'</small>':'')+'</div></div>'
       :'<div class="mini"><div><span>Status</span><b>No video yet</b></div></div>';
     hero='<div class="hero"><div><div class="hero-top"><span>'+esc(S.hi)+' standing<small>'+esc(me.name.replace(/^PNP /,""))+'</small></span><em>#'+me.pos+'<i> of '+UNITS.length+'</i></em></div>'+
