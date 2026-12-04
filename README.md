@@ -14,7 +14,7 @@ It runs entirely in the browser. There is no server, no build step and no databa
 - **Ranking**: every unit with views, likes and valid comments (each with rank), the score with a bar, and the recent change. Sort by score, views, likes or comments, search for a unit, and export a CSV.
 - **Changes**: totals and the leader with their trends, and a table of views, likes and comment changes by unit.
 - **Comment review**: lists the comments of the highlighted unit that are not counted (spam, repeats, PNP TV) and the counted ones, so you can correct the spam filter by hand.
-- **Data check**: videos YouTube could not give in full, and videos that are not assigned to a unit.
+- **Data check**: starts with **Units to monitor**, a checklist where you select all units or only some (search, **Select all**, **Clear all**, then **Apply**, with **Undo**). The Dashboard, Ranking, Changes, Comment review and the unit picker then show only the monitored units, and the **Monitoring N of 28 units** button on the Dashboard and Ranking opens the list. Below it are the videos YouTube could not give in full, and videos that are not assigned to a unit.
 - **Settings page**: connection, videos to track, score weights, comment counting, tracking and maintenance, in separate cards. It works before any data loads, so you can add your API key first. A **Test key** button checks the key and channel, fields are checked as you type, a bar at the bottom shows **Unsaved changes** with **Save settings** and **Discard changes**, and leaving with unsaved changes asks first.
 - **Back up data page**: shows when you last backed up (the menu shows **Due** after 7 days without one), what is saved in this browser and how much storage it uses. **Download backup** saves one file. **Restore from a backup** accepts a dropped or chosen file, shows what is inside it, and only restores after you press **Restore backup**.
 - **Notifications**: every action answers with a small message in the corner: refreshing, saving settings, testing the key, picking a unit, marking a comment, assigning or ignoring a video, exporting a CSV, backing up, restoring, switching the theme and errors. Messages with **Undo** (comment decisions, unit assignments, **Stop tracking**) let you take the action back. Auto-refresh stays quiet unless something goes wrong.
@@ -131,6 +131,7 @@ Settings is a page in the side menu (not a pop-up). Nothing changes until you pr
 | Published on or after | Keeps earlier contest years out. Default: 2026-11-01. |
 | Views / Comments weight | Score weights. Default: 15% and 10%. |
 | Change windows | Hours used for the "change" figures. Default: 3 hours for views and likes, 12 hours for comments. |
+| Units to monitor | Chosen on the Data check page, not in Settings. Scores and ranks are worked out among the monitored units only, and comments are counted only for them, which saves YouTube quota. Default: all units. |
 | Highlight unit | The unit shown on the standing card. You can also change it on the Dashboard card. Default: ITMS. |
 | Auto-refresh | Minutes between automatic refreshes. 0 turns it off. |
 | Count comments as | One comment per account (default), identical comments count once, or raw total. |

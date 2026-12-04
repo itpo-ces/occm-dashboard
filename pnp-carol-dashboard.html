@@ -355,6 +355,21 @@ a.watch:hover{text-decoration:underline}
 .meter i{display:block;height:100%;background:var(--accent)}
 .bkerr{margin:0;color:var(--neg);background:var(--neg-soft);padding:9px 13px;border-radius:10px;font-size:13px}
 
+/* units to monitor */
+.monbar,.monft{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.monbar .find{flex:1;min-width:160px;max-width:320px}
+.monl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.mon{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;background:var(--surface);transition:background .15s,border-color .15s;min-width:0}
+.mon:hover{background:var(--hover)}
+.mon.on{border-color:var(--accent);background:var(--accent-soft)}
+.mon:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.mon input{width:18px;height:18px;accent-color:var(--accent);flex:none;margin:0}
+.mon b{font-weight:700}
+.mon span{color:var(--mut);font-size:12.5px;min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mon em{font-style:normal;font-size:11px;padding:1px 8px;border-radius:99px;background:var(--gold-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold);white-space:nowrap}
+.monct{color:var(--mut);font-weight:600}
+.ch .actions{gap:10px}
+
 /* confirm dialog */
 dialog{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:0;width:min(440px,94vw);box-shadow:0 20px 60px rgb(0 0 0/.25)}
 dialog::backdrop{background:rgb(10 15 26/.45);backdrop-filter:blur(3px)}
@@ -527,7 +542,7 @@ body.sb-on #toasts{bottom:92px}
             <div id="heroC"></div>
           </section></div>
           <section class="card tcard" aria-label="Ranking preview">
-            <div class="ch"><h2>Ranking<span id="prevN"></span></h2><span class="sortn">Sorted by score</span></div>
+            <div class="ch"><h2>Ranking<span id="prevN"></span></h2><div class="actions"><button class="btn" data-go="chk" data-mon type="button"></button><span class="sortn">Sorted by score</span></div></div>
             <div class="tw" id="prevT"></div>
             <div class="cf"><button class="btn ghost" data-go="rank" id="prevAll"></button></div>
           </section>
@@ -536,7 +551,7 @@ body.sb-on #toasts{bottom:92px}
         <!-- Ranking -->
         <section class="pg" id="pg-rank">
           <section class="card tcard" aria-label="Full ranking">
-            <div class="ch"><h2>Ranking<span id="rankN"></span></h2></div>
+            <div class="ch"><h2>Ranking<span id="rankN"></span></h2><button class="btn" data-go="chk" data-mon type="button"></button></div>
             <div class="tb">
               <div class="seg-l">Sort by
                 <div class="seg" id="seg">
@@ -571,6 +586,22 @@ body.sb-on #toasts{bottom:92px}
 
         <!-- Data check -->
         <section class="pg" id="pg-chk">
+          <section class="card fc" id="monCard" aria-labelledby="h-mon">
+            <header class="fh"><span class="fi"><svg class="i"><use href="#i-grid"/></svg></span><div><h2 id="h-mon">Units to monitor</h2><p>The Dashboard, Ranking, Changes and Comment review show only the units you select.</p></div></header>
+            <div class="ff">
+              <div class="monbar">
+                <input class="find" id="monQ" type="search" placeholder="Find a unit" aria-label="Find a unit">
+                <div class="actions"><button class="btn" id="monAll" type="button">Select all</button><button class="btn" id="monNone" type="button">Clear all</button></div>
+              </div>
+              <div class="monl" id="monL" role="group" aria-label="Units to monitor"></div>
+              <p class="ferr" id="monErr" hidden>Select at least one unit to monitor.</p>
+              <p class="hint" style="margin:0">Scores and ranks are worked out among the monitored units only, and comments are counted only for them, which also saves YouTube quota. Videos of other units are left out of the Data check.</p>
+              <div class="monft">
+                <span class="monct" id="monCount" role="status"></span>
+                <div class="actions"><button class="btn" id="monReset" type="button" disabled>Undo changes</button><button class="btn primary" id="monApply" type="button" disabled>Apply</button></div>
+              </div>
+            </div>
+          </section>
           <section class="card hp" id="hp" hidden aria-label="Videos YouTube could not give in full"></section>
           <section class="card" id="unm" hidden><h3 id="unmT"></h3><div id="unmB"></div></section>
           <section class="card okbox" id="chkOk" hidden><b>No problems found</b>Every video was read in full and is assigned to a unit.</section>
@@ -729,7 +760,7 @@ const UNITS=[
 ["DPRM","Directorate for Personnel & Records Mgmt"],["PRBS","PNP Retirement & Benefits Admin Service"],["ES","PNP Engineering Service"]
 ];
 const DEF={apiKey:"",channelId:"UCGmb0S1O095T37VjzDGqdlA",filter:"christmas carol, online carol",since:"2026-11-01",
- wV:15,wC:10,hV:3,hC:12,hi:"ITMS",auto:0,cmMode:"account",exOwn:"yes"};
+ wV:15,wC:10,hV:3,hC:12,hi:"ITMS",auto:0,cmMode:"account",exOwn:"yes",mon:null};
 const $=id=>document.getElementById(id);
 const store={
  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
@@ -960,6 +991,7 @@ async function syncAll(){
   try{
     const hr=lastRows.find(r=>r.ab===S.hi); hiVid=hr&&hr.e&&!isDemo(hr.e)?hr.e.id:"";
     const todo=entries.filter(e=>{
+      if(e.unit&&!isMon(e.unit)) return false; /* units that are not monitored cost no quota */
       if(e.gone||e.cOff||e.hold) return false; /* nothing readable, keep the saved comments */
       if(e.c===0){CM[e.id]={raw:0,newest:"",items:[],det:1};return false}
       const r=CM[e.id];
@@ -1000,7 +1032,7 @@ function buildRows(src){
     if(u&&(!byUnit[u]||(!!e.gone===!!byUnit[u].gone?e.v>byUnit[u].v:!e.gone))){ if(byUnit[u]) extra.push(byUnit[u]); byUnit[u]=e; }
     else extra.push(e);
   });
-  const rows=UNITS.map(([ab,name],idx)=>{
+  const rows=UNITS.map(([ab,name],idx)=>({ab,name,idx})).filter(x=>isMon(x.ab)).map(({ab,name,idx})=>{
     const e=byUnit[ab]; const r={ab,name,idx,e:e||null,v:e?e.v:0,l:e?e.l:0,c:e?cval(e):0,craw:e?e.c:0,dv:null,dl:null,dc:null,pv:false,pc:false};
     if(e){
       if(e.dv!==undefined){r.dv=e.dv;r.dl=e.dl;r.dc=e.dc}
@@ -1065,6 +1097,7 @@ function go(p,keepScroll,fromHash,force){
   }catch(e){ if(!fromHash){try{location.hash=p}catch(e2){}} }
   if(p==="set") fillForm();
   if(p==="bak") renderBackup();
+  if(p==="chk"){monDraft=null;renderMon()}
   showView();
   if(!keepScroll){window.scrollTo(0,0);try{$("ttl").focus({preventScroll:true})}catch(e){}}
 }
@@ -1081,7 +1114,7 @@ function chip(d,partial,base){
 const dtx=(d,part)=>d==null?'<span class="d nil">-</span>':'<span class="d '+(d>0?"up":d<0?"dn":"nil")+(part?" part":"")+'">'+(d>0?"+":"")+fmt(d)+'</span>';
 function renderHealth(src){
   const box=$("hp"), al=$("alert");
-  const bad=src.filter(e=>!isDemo(e)&&(e.gone||e.cOff||e.err));
+  const bad=src.filter(e=>!isDemo(e)&&(e.gone||e.cOff||e.err)&&(!e.unit||isMon(e.unit)));
   box.hidden=!bad.length;
   if(!bad.length){box.innerHTML="";al.hidden=true;return 0}
   const d=t=>t?new Date(t).toLocaleDateString("en-PH",{month:"short",day:"numeric"}):"";
@@ -1154,14 +1187,14 @@ function fillPick(){
   const q=$("pickQ").value.trim().toLowerCase();
   const by={}; lastBy.forEach(r=>by[r.ab]=r);
   const list=UNITS.map(([ab,name],idx)=>({ab,name,r:by[ab],idx}))
-    .filter(u=>!q||u.ab.toLowerCase().includes(q)||u.name.toLowerCase().includes(q))
+    .filter(u=>isMon(u.ab)).filter(u=>!q||u.ab.toLowerCase().includes(q)||u.name.toLowerCase().includes(q))
     .sort((a,b)=>((a.r&&a.r.e?a.r.pos:1000+a.idx)-(b.r&&b.r.e?b.r.pos:1000+b.idx)));
   $("pickL").innerHTML=list.map(u=>'<li role="presentation"><button type="button" role="option" aria-selected="'+(u.ab===S.hi)+'" data-ab="'+u.ab+'">'+
     (u.ab===S.hi?'<svg class="i ck"><use href="#i-check"/></svg>':'<span class="ck"></span>')+'<b>'+u.ab+'</b><span class="nm">'+esc(u.name.replace(/^PNP /,""))+'</span><em>'+(u.r&&u.r.e?"#"+u.r.pos:"No video")+'</em></button></li>').join("")||'<li class="nomatch">No unit matches.</li>';
 }
 function openPick(){
   $("pop").hidden=false; $("pickB").setAttribute("aria-expanded","true");
-  $("pickQ").value=""; $("pickQ").placeholder="Search "+UNITS.length+" units"; fillPick();
+  $("pickQ").value=""; $("pickQ").placeholder="Search "+nMon()+" units"; fillPick();
   const s=$("pickL").querySelector('[aria-selected="true"]'); if(s) s.scrollIntoView({block:"nearest"});
   $("pickQ").focus();
 }
@@ -1176,7 +1209,7 @@ function pickUnit(ab){
   else if(mode==="live") render(entries);
   const row=lastBy.find(x=>x.ab===ab), rec=row&&row.e&&CM[row.e.id];
   const need=mode==="live"&&row&&row.e&&!row.e.gone&&!row.e.cOff&&!row.e.hold&&S.cmMode!=="raw"&&!(rec&&rec.det);
-  toast(ab+" is now highlighted",{type:"ok",text:row&&row.e?"Rank #"+row.pos+" of "+UNITS.length+(need?". Loading its comments for review.":"."):"No video found for this unit yet.",id:"pick"});
+  toast(ab+" is now highlighted",{type:"ok",text:row&&row.e?"Rank #"+row.pos+" of "+nMon()+(need?". Loading its comments for review.":"."):"No video found for this unit yet.",id:"pick"});
   if(mode==="live"&&S.cmMode!=="raw"){ if(need) syncWithToast("Loading comments for "+ab); else syncAll() } /* loads the full comment list of the newly highlighted unit */
 }
 $("pickB").onclick=()=>{ $("pop").hidden?openPick():closePick() };
@@ -1194,6 +1227,7 @@ document.addEventListener("click",ev=>{ if(!$("pop").hidden&&!ev.target.closest(
 function render(src){
   showView();
   if(mode==="idle") return;
+  if(!isMon(S.hi)){S.hi=monList()[0][0];store.set("pnpcarol.settings",S)}
   const {rows,byScore,extra,bV,bC}=buildRows(src);
   lastRows=rows; lastBy=byScore;
   const nBad=renderHealth(src);
@@ -1210,13 +1244,14 @@ function render(src){
   const q=query.trim().toLowerCase();
   const shown=rows.map((r,i)=>({r,pos:i+1})).filter(({r})=>!q||r.name.toLowerCase().includes(q)||r.ab.toLowerCase().includes(q));
   $("rankT").innerHTML=tableHtml(shown,x,'No unit matches "'+esc(query)+'".');
-  $("rankN").textContent=UNITS.length+" units";
+  $("rankN").textContent=nMon()+" units";
+  document.querySelectorAll("[data-mon]").forEach(b=>{b.textContent="Monitoring "+nMon()+" of "+UNITS.length+" units"});
 
   /* dashboard preview: the top two and the units around the highlighted one */
   const want=new Set([1,2]); if(me){[me.pos-1,me.pos,me.pos+1].forEach(p=>want.add(p))}
   $("prevT").innerHTML=tableHtml(byScore.filter(r=>want.has(r.pos)).map(r=>({r,pos:r.pos})),x,"No units yet.");
-  $("prevN").textContent=UNITS.length+" units";
-  $("prevAll").textContent="Show all "+UNITS.length+" units";
+  $("prevN").textContent=nMon()+" units";
+  $("prevAll").textContent="Show all "+nMon()+" units";
 
   /* highlighted unit */
   $("pickAb").textContent=S.hi;
@@ -1224,7 +1259,7 @@ function render(src){
   fillPick();
   if(me&&withV.length){
     const above=byScore[me.pos-2];
-    $("heroA").innerHTML='<div class="hs"><div class="bigrank">#'+me.pos+'<i>of '+UNITS.length+'</i></div><div class="sc"><b>'+me.et.toFixed(2)+'%</b><span>total score</span></div></div>'+
+    $("heroA").innerHTML='<div class="hs"><div class="bigrank">#'+me.pos+'<i>of '+nMon()+'</i></div><div class="sc"><b>'+me.et.toFixed(2)+'%</b><span>total score</span></div></div>'+
       '<div class="track"><i style="width:'+(me.et/Math.max(lead.et,0.0001)*100).toFixed(1)+'%"></i></div>';
     const showRaw=me.e&&!isDemo(me.e)&&S.cmMode!=="raw";
     const pill=(r,what)=>r?'<i class="pill" title="Rank by '+what+' among '+withV.length+' units'+(r.tie?', tied':'')+'">'+rkf(r)+'</i>':'';
@@ -1255,7 +1290,7 @@ function render(src){
   const tile=(label,val,sub)=>'<div class="stat card"><span>'+label+'</span><b>'+val+'</b>'+(sub||"")+'</div>';
   const trend=(d,hrs)=>(d==null||d===0)?"":'<small class="up">'+(d>0?"+":"")+fmt(d)+' in '+hrs+'h</small>';
   $("stats").innerHTML=
-    tile("Units with an entry",withV.length+'<i> of '+UNITS.length+'</i>','<small>Videos found on the channel</small>')+
+    tile("Units with an entry",withV.length+'<i> of '+nMon()+'</i>','<small>Videos found on the channel</small>')+
     tile("Total views",fmt(sum("v")),trend(sumD("dv"),S.hV))+
     tile("Total likes",fmt(sum("l")),trend(sumD("dl"),S.hV))+
     tile(S.cmMode==="raw"?"Total comments":"Valid comments",fmt(sum("c")),trend(sumD("dc"),S.hC))+
@@ -1519,6 +1554,7 @@ function syncBar(){
   $("sSave").disabled=!d; $("sDiscard").disabled=!d;
 }
 function fillForm(){
+  $("sHi").innerHTML=monList().map(u=>'<option value="'+u[0]+'">'+u[0]+" - "+esc(u[1])+"</option>").join("");
   $("sKey").value=S.apiKey;$("sChan").value=S.channelId;$("sFilter").value=S.filter;$("sSince").value=S.since;
   $("sWV").value=S.wV;$("sWC").value=S.wC;$("sHV").value=S.hV;$("sHC").value=S.hC;$("sHi").value=S.hi;$("sAuto").value=S.auto;$("sCm").value=S.cmMode;$("sOwn").value=S.exOwn;
   $("sKey").type="password";$("sKeyShow").textContent="Show";$("sKeyShow").setAttribute("aria-pressed","false");
@@ -1536,7 +1572,7 @@ function validate(){
   v.hV=num("sHV","Enter whole hours from 1 to 168. History is kept for 7 days.",1,168,true);
   v.hC=num("sHC","Enter whole hours from 1 to 168. History is kept for 7 days.",1,168,true);
   v.auto=num("sAuto","Enter whole minutes from 0 to 1440. 0 turns auto-refresh off.",0,1440,true);
-  v.cmMode=r.sCm; v.exOwn=r.sOwn; v.hi=r.sHi;
+  v.cmMode=r.sCm; v.exOwn=r.sOwn; v.hi=r.sHi; v.mon=S.mon;
   return {err,v};
 }
 /* puts new settings to work and returns what happened, so the caller can say it */
@@ -1612,9 +1648,48 @@ $("sRecount").onclick=async()=>{
 $("sReset").onclick=async()=>{
   const ok=await confirmBox({title:"Reset settings to defaults?",text:"Channel, filters, weights, change windows and counting rules go back to their defaults. Your API key and saved data are kept.",ok:"Reset settings",danger:true});
   if(!ok) return;
-  const res=applySettings(Object.assign({},DEF,{apiKey:S.apiKey})); fillForm();
+  const res=applySettings(Object.assign({},DEF,{apiKey:S.apiKey,mon:S.mon})); fillForm();
   toast("Settings reset to defaults",{type:"ok",text:res.reloading?"Reloading data from YouTube.":"Your API key and saved data were kept.",id:"setsave"});
 };
+
+/* ---------- units to monitor ---------- */
+let monDraft=null,monQ="";
+const monList=()=>{const l=Array.isArray(S.mon)?UNITS.filter(u=>S.mon.includes(u[0])):UNITS;return l.length?l:UNITS};
+const isMon=ab=>monList().some(u=>u[0]===ab);
+const nMon=()=>monList().length;
+const monCur=()=>new Set(monList().map(u=>u[0]));
+function monFoot(){
+  const cur=monCur(), same=cur.size===monDraft.size&&[...cur].every(x=>monDraft.has(x));
+  $("monCount").textContent=monDraft.size+" of "+UNITS.length+" units selected";
+  $("monApply").disabled=same||!monDraft.size; $("monReset").disabled=same; $("monErr").hidden=!!monDraft.size;
+}
+function renderMon(){
+  if(!monDraft) monDraft=monCur();
+  const has=new Set((mode==="sample"?demo:entries).map(e=>e.unit).filter(Boolean)), q=monQ.trim().toLowerCase();
+  $("monL").innerHTML=UNITS.filter(([ab,n])=>!q||ab.toLowerCase().includes(q)||n.toLowerCase().includes(q)).map(([ab,n])=>
+    '<label class="mon'+(monDraft.has(ab)?' on':'')+'"><input type="checkbox" data-u="'+ab+'"'+(monDraft.has(ab)?' checked':'')+'><b>'+ab+'</b><span title="'+esc(n)+'">'+esc(n.replace(/^PNP /,""))+'</span>'+(has.has(ab)?'':'<em>No video</em>')+'</label>').join("")||'<p class="none">No unit matches.</p>';
+  monFoot();
+}
+function applyMon(){
+  const prevMon=S.mon, prevHi=S.hi, prevN=nMon();
+  S.mon=monDraft.size===UNITS.length?null:UNITS.map(u=>u[0]).filter(a=>monDraft.has(a));
+  let hiNote="";
+  if(!isMon(S.hi)){S.hi=monList()[0][0];hiNote=" The highlighted unit is now "+S.hi+".";revFilter="bad";revLimit=60}
+  store.set("pnpcarol.settings",S); monDraft=null; rerender(); renderMon();
+  if(mode==="live"&&S.cmMode!=="raw") syncWithToast("Counting valid comments");
+  toast("Monitoring "+nMon()+" of "+UNITS.length+" units",{type:"ok",text:(nMon()===UNITS.length?"All units are shown.":"Other units are hidden from the dashboard.")+hiNote,id:"mon",
+    action:{label:"Undo",fn:()=>{S.mon=prevMon;S.hi=prevHi;store.set("pnpcarol.settings",S);monDraft=null;rerender();renderMon();toast("Back to "+prevN+" monitored units",{type:"info",id:"mon"})}}});
+}
+$("monL").addEventListener("change",e=>{
+  const c=e.target.closest("[data-u]"); if(!c) return;
+  if(c.checked) monDraft.add(c.dataset.u); else monDraft.delete(c.dataset.u);
+  c.closest(".mon").classList.toggle("on",c.checked); monFoot();
+});
+$("monQ").oninput=e=>{monQ=e.target.value;renderMon()};
+$("monAll").onclick=()=>{monDraft=new Set(UNITS.map(u=>u[0]));renderMon()};
+$("monNone").onclick=()=>{monDraft=new Set();renderMon()};
+$("monReset").onclick=()=>{monDraft=null;renderMon()};
+$("monApply").onclick=applyMon;
 
 /* ---------- back up data page ---------- */
 const LB="pnpcarol.lastbackup";
