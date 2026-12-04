@@ -70,6 +70,14 @@ button,input,select{font:inherit;color:inherit}
 .hero-score{display:flex;align-items:baseline;gap:10px}
 .hero-score b{font-size:38px;font-weight:650;letter-spacing:-.02em}
 .hero-score span{color:var(--mut);font-size:15px}
+.hp{margin:0 0 16px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;background:var(--surface);padding:12px 16px}
+.hph{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin-bottom:4px}
+.hph span{color:var(--mut);font-size:13px}
+.hpi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.hpi b{font-weight:600}
+.hpi small{display:block;color:var(--mut);font-size:12.5px;overflow-wrap:anywhere}
+.flag{font-style:normal;margin-left:6px;font-size:11px;padding:1px 7px;border-radius:99px;background:var(--gold-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold);vertical-align:1px;white-space:nowrap}
+@media (max-width:820px){.hpi{grid-template-columns:auto minmax(0,1fr)}.hpi .btn{grid-column:2;justify-self:start}}
 .mini{display:flex;gap:40px}
 .mini>div{display:flex;flex-direction:column;gap:1px}
 .mini span{color:var(--mut);font-size:14px}
@@ -256,6 +264,7 @@ dialog::backdrop{background:rgb(10 15 26/.45);backdrop-filter:blur(3px)}
   </div>
 
   <div id="content" hidden>
+    <section class="hp" id="hp" hidden aria-label="Data check"></section>
     <div class="stats" id="stats"></div>
     <div class="bar">
       <div class="seg-l">Sort by
@@ -322,6 +331,13 @@ dialog::backdrop{background:rgb(10 15 26/.45);backdrop-filter:blur(3px)}
       <div><label for="sHi">Highlight unit</label><select id="sHi"></select></div>
       <div><label for="sAuto">Auto-refresh (minutes, 0 is off)</label><input id="sAuto" type="number" min="0"></div>
     </div>
+    <h4>Saved data</h4>
+    <p class="hint">The last good numbers, change history and your comment decisions are saved in this browser. Back them up to keep them safe or to move them to another device. The API key is not included.</p>
+    <div class="row">
+      <div><button class="btn" id="sExport" type="button" style="width:100%">Back up saved data</button></div>
+      <div><button class="btn" id="sImportB" type="button" style="width:100%">Restore from backup</button><input id="sImport" type="file" accept="application/json" hidden></div>
+    </div>
+    <p class="hint" id="sBkMsg"></p>
   </div>
   <div class="df"><button class="btn" id="sCancel">Cancel</button><button class="btn primary" id="sSave">Save settings</button></div>
 </dialog>
@@ -344,12 +360,32 @@ const DEF={apiKey:"",channelId:"UCGmb0S1O095T37VjzDGqdlA",filter:"christmas caro
 const $=id=>document.getElementById(id);
 const store={
  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
- set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+ set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 };
 let S=Object.assign({},DEF,store.get("pnpcarol.settings",{}));
 let OVR=store.get("pnpcarol.override",{});
 let CM=store.get("pnpcarol.cm",{});
 let OVC=store.get("pnpcarol.cmo",{});
+/* last good numbers of every video, kept when YouTube hides or removes it. A second copy guards against a damaged save */
+function loadKnown(){
+  const ok=k=>k&&typeof k==="object"&&k.v&&typeof k.v==="object";
+  const a=store.get("pnpcarol.known",null); if(ok(a)) return a;
+  const b=store.get("pnpcarol.known.bak",null); if(ok(b)) return b;
+  return {sig:"",v:{}};
+}
+let KN=loadKnown(), warn="";
+function saveKnown(){
+  try{const prev=localStorage.getItem("pnpcarol.known"); if(prev){JSON.parse(prev);localStorage.setItem("pnpcarol.known.bak",prev)}}catch(e){}
+  return store.set("pnpcarol.known",KN);
+}
+/* when browser storage is full, drop the saved comment text of every video except the reviewed one; counts stay correct */
+function saveCM(){
+  if(store.set("pnpcarol.cm",CM)) return true;
+  Object.keys(CM).forEach(id=>{if(id!==hiVid){CM[id].det=0;CM[id].items.forEach(it=>{if(!it[5]){it[6]="";it[7]=""}})}});
+  if(store.set("pnpcarol.cm",CM)) return true;
+  warn="Browser storage is full, so comment counts may not be saved. Back up your data in Settings and clear old site data.";
+  return false;
+}
 const CMV=2; /* bump when the spam rules change, so saved comments are counted again */
 if(store.get("pnpcarol.cmv",0)!==CMV){CM={};store.set("pnpcarol.cm",CM);store.set("pnpcarol.cmv",CMV)}
 let entries=[],demo=null,mode="idle",lastUpdate=null,lastRows=[],timer=null,sortKey="et",query="";
@@ -378,7 +414,7 @@ async function api(path,p){
   const u=new URL("https://www.googleapis.com/youtube/v3/"+path);
   p.key=S.apiKey; Object.keys(p).forEach(k=>u.searchParams.set(k,p[k]));
   const r=await fetch(u); const j=await r.json();
-  if(!r.ok) throw new Error((j.error&&j.error.message)||("HTTP "+r.status));
+  if(!r.ok){const er=new Error((j.error&&j.error.message)||("HTTP "+r.status)); er.reason=(j.error&&j.error.errors&&j.error.errors[0]&&j.error.errors[0].reason)||""; throw er}
   return j;
 }
 async function loadVideos(){
@@ -402,7 +438,7 @@ async function loadVideos(){
     for(const v of j.items){
       const st=v.statistics||{};
       out.push({id:v.id,title:v.snippet.title,pub:v.snippet.publishedAt,
-        v:+st.viewCount||0,l:+st.likeCount||0,c:+st.commentCount||0});
+        v:st.viewCount===undefined?null:+st.viewCount,l:st.likeCount===undefined?null:+st.likeCount,c:+st.commentCount||0,off:st.commentCount===undefined});
     }
   }
   return out;
@@ -427,7 +463,7 @@ function saveSnap(list){
 /* ---------- comment counting (contest rule: spam and duplicate comments count as one) ---------- */
 const isDemo=e=>String(e.id).startsWith("demo");
 const cval=e=>(isDemo(e)||S.cmMode==="raw"||e.cv===undefined)?e.c:e.cv;
-const pending=e=>!isDemo(e)&&S.cmMode!=="raw"&&e.cv===undefined&&e.c>0;
+const pending=e=>!isDemo(e)&&!e.hold&&S.cmMode!=="raw"&&e.cv===undefined&&e.c>0;
 function h32(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 /* A link is spam only if it is a promo link: a shortener, a chat or invite link, or a link
    that comes with a promo phrase. Any other link (YouTube, news, PNP pages) is a normal comment. */
@@ -470,11 +506,19 @@ function recompute(e){
   if(isDemo(e)) return;
   if(S.cmMode==="raw"){e.cv=undefined;return}
   const rec=CM[e.id];
-  e.cv=(rec&&rec.raw===e.c)?validCount(rec.items):undefined;
+  e.cv=(rec&&(rec.raw===e.c||e.hold))?validCount(rec.items):undefined;
 }
-let hiVid="",syncing=false,resync=false;
+let hiVid="",syncing=false,resync=false,syncNote="";
+/* videos YouTube no longer returns keep their last saved numbers (gone=true), or all saved numbers when offline (gone=false) */
+function fromKnown(seen,gone){
+  const now=Date.now();
+  return Object.values(KN.v).filter(k=>!seen.has(k.id)&&OVR[k.id]!=="__none").map(k=>{
+    if(gone&&!k.gone) k.gone=now;
+    return {id:k.id,title:k.title,pub:k.pub,v:k.v,l:k.l,c:k.c,hold:true,gone:gone?k.gone:0};
+  });
+}
 async function syncComments(e){
-  const old=CM[e.id]||{raw:-1,newest:"",items:[]};
+  const old=e.full?{raw:-1,newest:"",items:[]}:(CM[e.id]||{raw:-1,newest:"",items:[]});
   const det=!!old.det||e.id===hiVid;
   const have=new Set(old.items.map(x=>x[0]));
   const fresh=[]; let page="",stop=false,pages=0,newest=old.newest;
@@ -497,26 +541,33 @@ async function syncComments(e){
 }
 async function syncAll(){
   if(syncing){resync=true;return}
-  syncing=true;
+  syncing=true; syncNote="";
   try{
     const hr=lastRows.find(r=>r.ab===S.hi); hiVid=hr&&hr.e&&!isDemo(hr.e)?hr.e.id:"";
     const todo=entries.filter(e=>{
+      if(e.gone||e.cOff||e.hold) return false; /* nothing readable, keep the saved comments */
       if(e.c===0){CM[e.id]={raw:0,newest:"",items:[],det:1};return false}
       const r=CM[e.id];
-      if(e.id===hiVid&&r&&!r.det){delete CM[e.id];return true} /* the reviewed unit needs every comment saved with its text */
+      if(e.id===hiVid&&r&&!r.det){e.full=true;return true} /* the reviewed unit needs every comment saved with its text */
       return !(r&&r.raw===e.c);
     }).sort((a,b)=>(b.id===hiVid)-(a.id===hiVid));
-    let n=0;
+    const bad=[]; let n=0;
     for(const e of todo){
       n++; setStatus("Counting valid comments, video "+n+" of "+todo.length+"...");
       try{await syncComments(e)}
       catch(err){
-        if(/disabled/i.test(err.message)) CM[e.id]={raw:e.c,newest:"",items:[],det:1};
-        else {setStatus("Could not read comments for \""+e.title+"\": "+err.message,true); await new Promise(r=>setTimeout(r,1500))}
+        const why=err.reason||"";
+        if(why==="commentsDisabled"||/disabled comments/i.test(err.message)){e.cOff=true;e.hold=true} /* saved comments stay as they are */
+        else{
+          e.hold=true; e.err=/quota|dailyLimit/i.test(why)?"the daily YouTube quota is used up":err.message; bad.push(e);
+          if(/quota|dailyLimit/i.test(why)){todo.slice(n).forEach(x=>{x.hold=true;x.err=e.err;bad.push(x)});break}
+          await new Promise(r=>setTimeout(r,1500));
+        }
       }
-      if(n%5===0||e.id===hiVid){store.set("pnpcarol.cm",CM); render(entries)}
+      if(n%5===0||e.id===hiVid){saveCM(); render(entries)}
     }
-    store.set("pnpcarol.cm",CM); render(entries);
+    if(bad.length) syncNote="Could not refresh the comments of "+bad.length+" video"+(bad.length>1?"s":"")+": "+bad[0].err+". Their last saved counts are used.";
+    saveCM(); render(entries);
   }finally{syncing=false}
   if(resync){resync=false;await syncAll()}
 }
@@ -531,7 +582,7 @@ function buildRows(src){
   src.forEach(e=>{
     const u=OVR[e.id]||e.unit||matchUnit(e.title);
     e.unit=u;
-    if(u&&(!byUnit[u]||e.v>byUnit[u].v)){ if(byUnit[u]) extra.push(byUnit[u]); byUnit[u]=e; }
+    if(u&&(!byUnit[u]||(!!e.gone===!!byUnit[u].gone?e.v>byUnit[u].v:!e.gone))){ if(byUnit[u]) extra.push(byUnit[u]); byUnit[u]=e; }
     else extra.push(e);
   });
   const rows=UNITS.map(([ab,name],idx)=>{
@@ -579,6 +630,25 @@ function chip(d,partial,base){
   const tip=partial&&base?' title="Counted from the first saved snapshot, '+Math.round((Date.now()-base.s.t)/60000)+' min ago"':"";
   return '<span class="chip'+(d<0?' neg':'')+(partial?' part':'')+'"'+tip+'>'+(d>0?"+":"")+fmt(d)+'</span>';
 }
+function renderHealth(src){
+  const box=$("hp"); if(!box) return;
+  const bad=src.filter(e=>!isDemo(e)&&(e.gone||e.cOff||e.err));
+  box.hidden=!bad.length; if(!bad.length){box.innerHTML="";return}
+  const d=t=>t?new Date(t).toLocaleDateString("en-PH",{month:"short",day:"numeric"}):"";
+  box.innerHTML='<div class="hph"><b>Data check</b><span>YouTube could not give some videos in full. Their last saved numbers stay in the ranking, so nothing drops to zero.</span></div>'+
+    bad.map(e=>{
+      const k=KN.v[e.id]||{};
+      const what=e.gone?"Removed, private or deleted on YouTube"+(e.gone?" ("+d(e.gone)+")":""):e.cOff?"Comments are turned off":"Comments could not be refreshed: "+esc(e.err);
+      const keep="Keeping "+fmt(e.v)+" views and "+fmt(cval(e))+" "+(S.cmMode==="raw"?"comments":"valid comments")+(e.cOff&&k.ct?", last counted "+d(k.ct):k.t?", last seen "+d(k.t):"");
+      return '<div class="hpi"><span class="tag '+(e.gone?"sp":"du")+'">'+esc(e.unit||"?")+'</span><div><b>'+what+'</b><small>'+esc(e.title)+'. '+keep+'.</small></div>'+
+        (e.gone?'<button class="btn ghost" data-forget="'+esc(e.id)+'" title="Remove it from the ranking">Stop tracking</button>':'')+'</div>';
+    }).join("");
+}
+$("hp").onclick=ev=>{
+  const b=ev.target.closest("[data-forget]"); if(!b) return;
+  delete KN.v[b.dataset.forget]; saveKnown();
+  entries=entries.filter(e=>e.id!==b.dataset.forget); render(entries);
+};
 function showView(){
   const has=mode!=="idle";
   $("empty").hidden=has; $("content").hidden=!has;
@@ -591,7 +661,7 @@ function render(src){
   showView();
   if(mode==="idle") return;
   const {rows,byScore,extra,bV,bC}=buildRows(src);
-  lastRows=rows;
+  lastRows=rows; renderHealth(src);
   $("hViews").innerHTML="Views<small>rank and "+S.hV+"h change</small>";
   $("hLikes").innerHTML="Likes<small>"+S.hV+"h change</small>";
   $("hComm").innerHTML=(S.cmMode==="raw"?"Comments":"Valid comments")+"<small>rank and "+S.hC+"h change</small>";
@@ -610,7 +680,7 @@ function render(src){
     const ctip=(!r.e||isDemo(r.e)||S.cmMode==="raw")?"":("Raw "+fmt(r.craw)+", counted "+(pending(r.e)?"still loading":fmt(r.c)));
     const cC=r.e?'<span class="cell"><span class="v'+(pending(r.e)?' pend':'')+'" title="'+ctip+'">'+fmt(r.c)+'</span><span class="rk">'+rk(r.cr)+'</span>'+chip(r.dc,r.pc,bC)+'</span>':'<span class="none">-</span>';
     return '<tr class="'+cls.trim()+'"><td class="pos-n">'+(i+1)+'</td>'+
-      '<td class="unit"><b>'+esc(r.name.replace(/^PNP /,""))+'</b><span>'+r.ab+'</span></td>'+
+      '<td class="unit"><b>'+esc(r.name.replace(/^PNP /,""))+'</b><span>'+r.ab+'</span>'+(r.e&&r.e.gone?'<i class="flag">Removed</i>':r.e&&r.e.cOff?'<i class="flag">Comments off</i>':r.e&&r.e.err?'<i class="flag">Not refreshed</i>':'')+'</td>'+
       '<td class="r">'+cV+'</td><td class="r h-likes">'+cL+'</td><td class="r">'+cC+'</td>'+
       '<td class="r est h-est">'+r.ev.toFixed(2)+'%</td><td class="r est h-est">'+r.ec.toFixed(2)+'%</td>'+
       '<td class="score" title="Views '+r.ev.toFixed(2)+'% + comments '+r.ec.toFixed(2)+'%"><b>'+r.et.toFixed(2)+'%</b><div class="track"><i style="width:'+(r.et/maxEt*100).toFixed(1)+'%"></i></div></td>'+
@@ -649,7 +719,7 @@ function render(src){
     const pill=(x,what)=>x?'<i class="mrk" title="Rank by '+what+' among '+withV.length+' units'+(x.tie?', tied':'')+'">'+rk(x)+'</i>':'';
     const mini=me.e?'<div class="mini"><div><span>Views'+pill(me.vr,"views")+'</span><b>'+fmt(me.v)+'</b></div>'+
       '<div><span>'+(S.cmMode==="raw"?"Comments":"Valid comments")+(pending(me.e)?'':pill(me.cr,S.cmMode==="raw"?"comments":"valid comments"))+'</span><b>'+fmt(me.c)+'</b>'+
-      (showRaw?'<small>'+(pending(me.e)?"counting valid comments...":fmt(me.craw)+" raw")+'</small>':'')+'</div></div>'
+      (me.e.gone||me.e.cOff?'<small>'+(me.e.gone?'video unavailable':'comments off')+', last saved</small>':showRaw?'<small>'+(pending(me.e)?"counting valid comments...":fmt(me.craw)+" raw")+'</small>':'')+'</div></div>'
       :'<div class="mini"><div><span>Status</span><b>No video yet</b></div></div>';
     hero='<div class="hero"><div><div class="hero-top"><span>'+esc(S.hi)+' standing<small>'+esc(me.name.replace(/^PNP /,""))+'</small></span><em>#'+me.pos+'<i> of '+UNITS.length+'</i></em></div>'+
       '<div class="hero-score"><b>'+me.et.toFixed(2)+'%</b><span>total score</span></div>'+
@@ -730,7 +800,8 @@ function renderReview(){
   const old=box.querySelector(".rvlist"), top=old?old.scrollTop:0;
   const head='<div class="rvh"><div><h3>Comment review: '+esc(S.hi)+'</h3><p>'+(row?esc(row.name.replace(/^PNP /,"")):"")+'</p></div><small class="rvhint">Follows the highlighted unit in Settings</small></div>';
   box.innerHTML=head+(!e?'<p class="rvmsg">'+esc(S.hi)+' has no video yet, so there are no comments to review.</p>':
-    !items?'<p class="rvmsg">Loading the comments of '+esc(S.hi)+'. This runs once for each unit you review.</p>':reviewBody(items,e));
+    !items?(e.hold?'<p class="rvmsg">YouTube is not giving the comments of this video right now, and none were saved earlier.</p>':'<p class="rvmsg">Loading the comments of '+esc(S.hi)+'. This runs once for each unit you review.</p>'):
+      (e.cOff||e.gone?'<p class="rvmsg">Comments are off or the video is gone, so this is the last saved list. You can still review it.</p>':'')+reviewBody(items,e));
   const nl=box.querySelector(".rvlist"); if(nl) nl.scrollTop=top;
 }
 $("rev").onclick=ev=>{
@@ -747,17 +818,33 @@ $("rev").onclick=ev=>{
 function setStatus(m,err){const s=$("status");s.textContent=m||"";s.className=err?"err":""}
 async function refresh(){
   if(!S.apiKey){setStatus("Add your YouTube API key in Settings to load live data.",true);return}
-  demo=null; setStatus("Loading from YouTube...");
+  demo=null; warn=""; setStatus("Loading from YouTube...");
   try{
     const list=snaps();
-    entries=(await loadVideos()).filter(e=>OVR[e.id]!=="__none");
+    const got=(await loadVideos()).filter(e=>OVR[e.id]!=="__none");
+    const sig=[S.channelId,S.filter,S.since].join("|"), now=Date.now();
+    if(KN.sig!==sig) KN={sig,v:{}};
+    const seen=new Set(got.map(e=>e.id));
+    got.forEach(e=>{
+      const k=KN.v[e.id];
+      if(e.v===null) e.v=k?k.v:0;
+      if(e.l===null) e.l=k?k.l:0;
+      if(e.off){e.c=k?k.c:0;e.cOff=true;e.hold=true} /* comments are off: keep the last count we saw */
+      KN.v[e.id]={id:e.id,title:e.title,pub:e.pub,v:e.v,l:e.l,c:e.c,t:now,ct:e.off?(k&&k.ct)||0:now,gone:0};
+    });
+    entries=got.concat(fromKnown(seen,true)); KN.at=now;
+    if(!saveKnown()) warn="Browser storage is full, so the last saved results may not be kept. Back up your data in Settings.";
     entries.forEach(e=>{ if(OVR[e.id]&&OVR[e.id]!=="__none") e.unit=OVR[e.id]; });
-    lastUpdate=Date.now(); mode="live";
+    lastUpdate=now; mode="live";
     render(entries);
     if(S.cmMode!=="raw") await syncAll();
     saveSnap(list);
-    setStatus(entries.length?"":"No carol videos found since "+S.since+". Check the title filter and date in Settings.",!entries.length);
-  }catch(e){setStatus("Could not load data: "+e.message,true)}
+    const note=[syncNote,warn].filter(Boolean).join(" ");
+    setStatus(note||(entries.length?"":"No carol videos found since "+S.since+". Check the title filter and date in Settings."),!!note||!entries.length);
+  }catch(e){
+    if(!entries.length&&Object.keys(KN.v).length){entries=fromKnown(new Set(),false);mode="live";lastUpdate=KN.at||Date.now();render(entries)}
+    setStatus("Could not load data: "+e.message+(entries.length?". Showing the last saved results.":""),true);
+  }
 }
 function loadDemo(){
   const D=[["AKG",3721,498,695,88,2600,1838],["PSPG",5341,500,1725,206,1000,440],["FG",5106,374,1269,219,419,236],
@@ -814,6 +901,26 @@ $("sSave").onclick=e=>{
   store.set("pnpcarol.settings",S);$("dlg").close();schedule();
   if(mode==="sample") render(demo); else if(mode==="live") render(entries);
   if(S.apiKey&&mode!=="sample") refresh();
+};
+$("sExport").onclick=()=>{
+  const {apiKey,...rest}=S;
+  const d={app:"pnp-carol",v:1,at:new Date().toISOString(),settings:rest,known:KN,snaps:snaps(),override:OVR,cmo:OVC};
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:"application/json"}));
+  a.download="pnp-carol-backup-"+d.at.slice(0,10)+".json"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  $("sBkMsg").textContent="Backup saved to your downloads.";
+};
+$("sImportB").onclick=()=>$("sImport").click();
+$("sImport").onchange=async ev=>{
+  const f=ev.target.files[0]; if(!f) return;
+  try{
+    const d=JSON.parse(await f.text());
+    if(d.app!=="pnp-carol"||!d.known||typeof d.known.v!=="object") throw new Error("this is not a PNP Carol backup file");
+    store.set("pnpcarol.known",d.known); store.set("pnpcarol.snaps",d.snaps||[]);
+    store.set("pnpcarol.override",d.override||{}); store.set("pnpcarol.cmo",d.cmo||{});
+    store.set("pnpcarol.settings",Object.assign({},DEF,d.settings,{apiKey:S.apiKey}));
+    $("sBkMsg").textContent="Restored. Reloading..."; setTimeout(()=>location.reload(),600);
+  }catch(err){$("sBkMsg").textContent="Could not restore: "+err.message+"."}
+  ev.target.value="";
 };
 $("sRecount").onclick=()=>{CM={};store.set("pnpcarol.cm",CM);$("dlg").close();if(S.apiKey) refresh()};
 $("bRefresh").onclick=()=>{ if(!S.apiKey){openSet()} else refresh() };

@@ -67,6 +67,19 @@ The **Comment review** panel sits under the table and always follows the **highl
 - Links are shown as plain text and cannot be clicked from the panel.
 - To show every comment of the reviewed unit, its comments are saved with their text (first 240 characters) and author name. The first time you review a unit, that video's comments are loaded once more. Other videos keep only flagged comments as text; the rest are small hashes.
 
+### When YouTube hides or removes a video
+
+The dashboard saves the last good numbers (views, likes, comment count and valid comments) of every video in this browser, so a result never disappears.
+
+- **Comments turned off:** YouTube stops sending a comment count. The unit keeps its last count and valid comments, and its saved comments stay in the review panel. It is marked **Comments off**. When comments are turned on again, counting resumes by itself.
+- **Video removed, made private or deleted:** the unit keeps its last saved numbers and is marked **Removed**. If the same unit has another live video, the live video is used. Use **Stop tracking** in the **Data check** box to drop a video from the ranking for good.
+- **YouTube cannot be reached, or the daily quota is used up:** the last saved results are shown with a message that says so, and comments that could not be refreshed use their last saved count.
+- Change tracking keeps working, because the saved numbers are written into every snapshot instead of falling to zero.
+- **Hidden views or likes:** if YouTube hides a count, the last saved number is kept instead of 0.
+- **Safe saving:** the saved numbers have a second copy, and if the main copy is damaged the dashboard recovers from it. If browser storage fills up, saved comment text of units you are not reviewing is dropped first, and counts stay correct. A message appears if anything still cannot be saved.
+- **Backup:** Settings > Saved data > **Back up saved data** downloads a file with the saved numbers, change history and your spam decisions (not the API key). **Restore from backup** loads it on this or another device.
+- Saved numbers are tied to the channel, title filter and start date in Settings. If you change one of them, the saved list starts again.
+
 ## Setup
 
 ### 1. Get a YouTube Data API key (free)
