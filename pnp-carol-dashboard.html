@@ -33,7 +33,7 @@ button,input,select{font:inherit;color:inherit}
 
 /* shell */
 .app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
-.side{position:sticky;top:0;height:100vh;min-width:0;background:var(--side);border-right:1px solid var(--line);padding:20px 12px 14px;display:flex;flex-direction:column;overflow-y:auto;z-index:40}
+.side{position:sticky;top:0;align-self:start;height:100vh;height:100dvh;overscroll-behavior:contain;min-width:0;background:var(--side);border-right:1px solid var(--line);padding:20px 12px 14px;display:flex;flex-direction:column;overflow-y:auto;z-index:40}
 .brand{display:flex;align-items:center;gap:10px;padding:2px 10px 14px}
 .bt{display:flex;flex-direction:column;min-width:0;line-height:1.2}
 .bt b{font-size:17px;letter-spacing:.02em}
@@ -48,7 +48,7 @@ button,input,select{font:inherit;color:inherit}
 .bd{margin-left:auto;font-style:normal;font-size:12px;font-weight:600;padding:1px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
 .ni.on .bd{background:var(--surface)}
 .bd.warn,.ni.on .bd.warn{background:var(--gold-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold)}
-.sf{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
+.sf{margin-top:auto;border-top:1px solid var(--line);padding-top:10px;display:none}
 .sth{display:none}
 .scrim{display:none}
 html.nav-closed .app{grid-template-columns:0 minmax(0,1fr)}
@@ -194,7 +194,8 @@ tr.me .c-pos{color:var(--accent)}
 .nm{color:var(--faint);margin-left:10px;font-size:12.5px;display:inline-block;max-width:250px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
 .hl{font-style:normal;margin-left:8px;font-size:11.5px;font-weight:600;padding:1px 9px;border-radius:99px;color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 55%,transparent);background:var(--surface)}
 .flag{font-style:normal;margin-left:8px;font-size:11px;padding:1px 7px;border-radius:99px;background:var(--gold-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold);white-space:nowrap}
-.msub{display:none;color:var(--mut);font-size:13px;margin-top:2px}
+.msub{display:none;color:var(--mut);font-size:13px;margin-top:3px}
+.mwatch{display:none}
 .cell{display:inline-flex;align-items:baseline;gap:8px}
 .cell .v{font-weight:600}
 .cell .v.pend{opacity:.55;font-style:italic}
@@ -414,6 +415,7 @@ body.sb-on #toasts{bottom:92px}
   body.nav-open .scrim{opacity:1;pointer-events:auto}
   .navx{display:grid}
   .brand{padding-top:34px}
+  .sf{display:block}
   .sth{display:block;padding:0 4px 8px}
   .sth .nl{padding-left:8px}
   .tseg.sm{display:none}
@@ -443,7 +445,15 @@ body.sb-on #toasts{bottom:92px}
   .c-pos{width:auto}
   .c-unit{white-space:normal}
   .c-unit .nm,.c-unit .hl{display:none}
-  .msub{display:block}
+  .msub{display:flex;flex-wrap:wrap;gap:0 10px;white-space:normal}
+  .msub span+span::before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--faint);vertical-align:middle;margin-right:10px}
+  .tbl.rk tr{grid-template-columns:40px minmax(0,1fr) auto;column-gap:8px;padding:14px 16px}
+  .tbl.rk td.c-unit{min-width:0;white-space:normal}
+  .c-unit b{font-size:16px}
+  .c-unit .hl,.c-unit .flag{margin-left:6px;vertical-align:1px}
+  .tbl.rk td.c-score{display:flex;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap}
+  .c-score b{font-size:17px;line-height:1.2}
+  .mwatch{display:inline-flex;align-items:center;min-height:28px;padding:0 2px;font-size:13px}
   .c-score{min-width:0;text-align:right;font-size:16px}
   .c-score .track{display:none}
   .tbl.rk td.c-unit,.tbl.rk td.c-score{padding:0}
@@ -493,11 +503,12 @@ body.sb-on #toasts{bottom:92px}
       <div class="nl">Review</div>
       <button class="ni" data-go="rev"><svg class="i"><use href="#i-msg"/></svg>Comment review<em class="bd" id="bdRev" hidden></em></button>
       <button class="ni" data-go="chk"><svg class="i"><use href="#i-alert"/></svg>Data check<em class="bd" id="bdChk" hidden></em></button>
+      <div class="nl">Manage</div>
+      <button class="ni" data-go="bak"><svg class="i"><use href="#i-down"/></svg>Back up data<em class="bd warn" id="bdBak" hidden>Due</em></button>
+      <button class="ni" data-go="set"><svg class="i"><use href="#i-sliders"/></svg>Settings</button>
     </nav>
     <div class="sf">
       <div class="sth"><div class="nl">Theme</div><div class="tseg lg" data-tseg></div></div>
-      <button class="ni" data-go="bak"><svg class="i"><use href="#i-down"/></svg>Back up data<em class="bd warn" id="bdBak" hidden>Due</em></button>
-      <button class="ni" data-go="set"><svg class="i"><use href="#i-sliders"/></svg>Settings</button>
     </div>
   </aside>
 
@@ -1163,12 +1174,12 @@ function trow(r,pos,x){
   const ctip=(!e||isDemo(e)||S.cmMode==="raw")?"":("Raw "+fmt(r.craw)+", counted "+(pending(e)?"still loading":fmt(r.c)));
   return '<tr'+(me?' class="me"':'')+'><td class="c-pos">#'+pos+'</td>'+
     '<td class="c-unit"><b>'+r.ab+'</b>'+(me?'<i class="hl">Highlighted</i>':'')+flag+'<span class="nm">'+esc(r.name.replace(/^PNP /,""))+'</span>'+
-      '<small class="msub">'+(e?fmt(r.v)+' views · '+fmt(r.c)+' comments'+(isDemo(e)?'':' · <a class="watch" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+e.id+'">Watch</a>'):'No video yet')+'</small></td>'+
+      '<small class="msub">'+(e?'<span>'+fmt(r.v)+' views</span><span>'+fmt(r.c)+' comments</span>':'No video yet')+'</small></td>'+
     '<td>'+(e?'<span class="cell"><span class="v">'+fmt(r.v)+'</span><span class="rk2">'+x.rk(r.vr)+'</span></span>':dash)+'</td>'+
     '<td class="h-likes">'+(e?'<span class="cell"><span class="v">'+fmt(r.l)+'</span>'+(r.dl?'<span class="rk2">'+dtx(r.dl,r.pv)+'</span>':'')+'</span>':dash)+'</td>'+
     '<td>'+(e?'<span class="cell"><span class="v'+(pending(e)?' pend':'')+'" title="'+ctip+'">'+fmt(r.c)+'</span><span class="rk2">'+x.rk(r.cr)+'</span></span>':dash)+'</td>'+
     '<td class="h-est est">'+r.ev.toFixed(2)+'%</td><td class="h-est est">'+r.ec.toFixed(2)+'%</td>'+
-    '<td class="c-score" title="Views '+r.ev.toFixed(2)+'% + comments '+r.ec.toFixed(2)+'%"><b>'+r.et.toFixed(2)+'%</b><div class="track"><i style="width:'+(r.et/x.maxEt*100).toFixed(1)+'%"></i></div></td>'+
+    '<td class="c-score" title="Views '+r.ev.toFixed(2)+'% + comments '+r.ec.toFixed(2)+'%"><b>'+r.et.toFixed(2)+'%</b>'+(e&&!isDemo(e)?'<a class="watch mwatch" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+e.id+'">Watch</a>':'')+'<div class="track"><i style="width:'+(r.et/x.maxEt*100).toFixed(1)+'%"></i></div></td>'+
     '<td>'+(e&&(r.dv!=null||r.dc!=null)?dtx(r.dv,r.pv)+' <span class="chg-c">·</span> '+dtx(r.dc,r.pc):dash)+'</td>'+
     '<td>'+link+'</td></tr>';
 }
