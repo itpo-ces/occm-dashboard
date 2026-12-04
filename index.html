@@ -5,158 +5,247 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PNP Online Christmas Carol 2026 - Engagement Standings</title>
 <script>
-try{var t=localStorage.getItem("pnpcarol.theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}
+try{var p=localStorage.getItem("pnpcarol.theme")||"auto";var t=p==="auto"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):p;document.documentElement.dataset.theme=t;document.documentElement.dataset.pref=p;if(localStorage.getItem("pnpcarol.nav")==="0")document.documentElement.classList.add("nav-closed")}catch(e){document.documentElement.dataset.theme="light"}
 </script>
 <style>
 :root{
-  --bg:#f7f8fa;--surface:#fff;--ink:#0f1b33;--mut:#5f6b80;--faint:#97a0b0;--line:#e9ecf1;
-  --accent:#1e4fd6;--accent-soft:#e8eefc;--gold:#c8991f;--gold-soft:#fdf6e3;
-  --pos:#12794a;--pos-soft:#e6f5ee;--neg:#b42318;--neg-soft:#fdecea;--hover:#f4f6fa;
-  --font:"Segoe UI Variable Text","Segoe UI",Inter,"SF Pro Text",system-ui,-apple-system,Roboto,sans-serif;
+  --bg:#eef4f3;--surface:#fff;--ink:#10272a;--mut:#546a6e;--faint:#7f9194;--line:#dbe6e5;--hover:#f2f7f6;
+  --accent:#0f766e;--accent-soft:#d5ece8;--on-accent:#fff;
+  --gold:#b98a10;--gold-soft:#fdf4d9;--amber-line:#ead9a0;--amber-ink:#5a4710;
+  --pos:#12794a;--pos-soft:#e3f4ec;--neg:#b42318;--neg-soft:#fdecea;--on-neg:#fff;--side:#f6faf9;
+  --font:Inter,"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
 }
 :root[data-theme="dark"]{
-  --bg:#0a0f1a;--surface:#0f1626;--ink:#e7ecf6;--mut:#98a3b8;--faint:#5f6b82;--line:#1b2438;
-  --accent:#7ea2ff;--accent-soft:#16224a;--gold:#e2b23e;--gold-soft:#241d0c;
-  --pos:#4cd694;--pos-soft:#0f2a20;--neg:#ff8a80;--neg-soft:#2d1514;--hover:#131b2e;
+  --bg:#0a1315;--surface:#0f1b1e;--ink:#e7f2f1;--mut:#93a8ab;--faint:#62777b;--line:#1c2d30;--hover:#132326;
+  --accent:#2dd4bf;--accent-soft:#0f3a38;--on-accent:#04201d;
+  --gold:#e2b23e;--gold-soft:#231d0b;--amber-line:#57481a;--amber-ink:#f0dfa2;
+  --pos:#4cd694;--pos-soft:#0f2a20;--neg:#ff8a80;--neg-soft:#2d1514;--on-neg:#2d1514;--side:#0b1719;
 }
 *{box-sizing:border-box}
-html{color-scheme:light dark}
+[hidden]{display:none!important}
 :root[data-theme="light"]{color-scheme:light}
 :root[data-theme="dark"]{color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--font);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
-.page{max-width:1600px;margin:0 auto;padding:28px 24px 56px}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
-
-/* top */
-.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:space-between;margin-bottom:28px}
-.top h1{margin:0;font-size:22px;font-weight:650;letter-spacing:-.01em}
-.top p{margin:3px 0 0;color:var(--mut)}
-.actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.btn{border:1px solid var(--line);background:var(--surface);padding:7px 13px;border-radius:9px;cursor:pointer;transition:background .15s,border-color .15s}
-.btn:hover{background:var(--hover)}
-.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn.primary:hover{opacity:.88;background:var(--ink)}
-.btn.ghost{border-color:transparent;background:transparent;color:var(--mut)}
-.btn.ghost:hover{background:var(--hover);color:var(--ink)}
-.live{display:inline-flex;align-items:center;gap:7px;color:var(--mut);margin-right:8px;font-size:13px}
-.live i{width:8px;height:8px;border-radius:50%;background:var(--faint)}
-.live.on i{background:var(--pos);box-shadow:0 0 0 0 var(--pos);animation:pulse 2.4s ease-out infinite}
-.live.sample i{background:var(--gold)}
-@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pos) 55%,transparent)}80%,100%{box-shadow:0 0 0 7px transparent}}
-@media (prefers-reduced-motion:reduce){.live.on i{animation:none}}
-
-/* notice */
-#status{margin:0 0 18px;font-size:13px;color:var(--mut)}
-#status:empty{display:none}
-#status.err{color:var(--neg);background:var(--neg-soft);padding:9px 13px;border-radius:9px}
-
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:26px}
-.stats.nohero{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px}
-.stat span{color:var(--mut);font-size:13px}
-.stat b{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
-.stat b i,.hero em i{font-style:normal;font-size:14px;font-weight:500;color:var(--faint);letter-spacing:0}
-.stat small{color:var(--faint);font-size:12px}
-.stat small.up{color:var(--pos);font-weight:500}
-.hero{grid-column:1/-1;background:var(--gold-soft);border:1px solid var(--gold);border-radius:14px;padding:26px 30px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1.3fr);gap:36px;align-items:center;min-width:0}
-.hero>div{display:flex;flex-direction:column;gap:12px;min-width:0}
-.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.hero-top span{font-weight:650;font-size:30px}
-.hero-top small{display:block;color:var(--mut);font-weight:400;font-size:15px;margin-top:2px}
-.hero em{font-style:normal;font-size:58px;font-weight:650;letter-spacing:-.03em;color:var(--gold);line-height:1;white-space:nowrap}
-.hero em i{font-size:18px}
-.hero-score{display:flex;align-items:baseline;gap:10px}
-.hero-score b{font-size:38px;font-weight:650;letter-spacing:-.02em}
-.hero-score span{color:var(--mut);font-size:15px}
-.hp{margin:0 0 16px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;background:var(--surface);padding:12px 16px}
-.hph{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin-bottom:4px}
-.hph span{color:var(--mut);font-size:13px}
-.hpi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
-.hpi b{font-weight:600}
-.hpi small{display:block;color:var(--mut);font-size:12.5px;overflow-wrap:anywhere}
-.flag{font-style:normal;margin-left:6px;font-size:11px;padding:1px 7px;border-radius:99px;background:var(--gold-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold);vertical-align:1px;white-space:nowrap}
-@media (max-width:820px){.hpi{grid-template-columns:auto minmax(0,1fr)}.hpi .btn{grid-column:2;justify-self:start}}
-.mini{display:flex;gap:40px}
-.mini>div{display:flex;flex-direction:column;gap:1px}
-.mini span{color:var(--mut);font-size:14px}
-.mini b{font-size:32px;font-weight:650;letter-spacing:-.02em;line-height:1.15}
-.mini small{color:var(--faint);font-size:13.5px}
-.mini .mrk{font-style:normal;margin-left:8px;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:650;color:var(--ink);background:color-mix(in srgb,var(--gold) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 55%,transparent);vertical-align:1px}
-.hero .track{margin-top:0}
-.hero .track i{background:var(--gold)}
-.hero .gaps{gap:10px}
-.gaps div{display:flex;align-items:baseline;gap:8px}
-.gaps b{font-size:24px;font-weight:650;min-width:62px}
-.gaps span{color:var(--mut);font-size:15px}
-.need{border-left:1px solid color-mix(in srgb,var(--gold) 35%,transparent);padding-left:36px}
-.need-h{font-weight:650;font-size:17px}
-.nb{display:flex;flex-direction:column;gap:10px}
-.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.opt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 13px;font-size:15px;color:var(--mut)}
-.opt b{color:var(--ink);font-size:22px;font-weight:650}
-.or{color:var(--faint);font-size:14px}
-.need p{margin:0;color:var(--faint);font-size:13px}
-
-/* toolbar */
-.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
-.seg{display:inline-flex;background:var(--line);border-radius:10px;padding:3px}
-.seg button{border:0;background:transparent;padding:5px 13px;border-radius:8px;cursor:pointer;color:var(--mut)}
-.seg button.on{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgb(0 0 0/.08)}
-.seg-l{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px}
-.find{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:7px 12px;width:210px}
-.find::placeholder{color:var(--faint)}
-
-/* table */
-.wrap{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:clip;container-type:inline-size}
-table{border-collapse:collapse;width:100%}
-th{font-weight:500;color:var(--mut);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:13px;position:sticky;top:0;background:var(--surface);z-index:1}
-th small{display:block;color:var(--faint);font-weight:400;font-size:11.5px}
-td{padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:middle}
-tr:last-child td{border-bottom:0}
-tbody tr{transition:background .12s}
-tbody tr:hover{background:var(--hover)}
-.r{text-align:right}
-.pos-n{width:44px;color:var(--faint);font-weight:500}
-tr.top3 .pos-n{color:var(--accent);font-weight:700}
-.unit b{font-weight:600}
-.unit span{color:var(--faint);margin-left:8px;font-size:12.5px}
-.cell{display:inline-flex;align-items:center;gap:7px;justify-content:flex-end}
-.cell .v{font-weight:600;min-width:46px;text-align:right}
-.cell .v.pend{opacity:.55;font-style:italic}
-.rk{color:var(--faint);font-size:12px;min-width:26px;text-align:right}
-.chip{font-size:12px;padding:1px 7px;border-radius:99px;background:var(--pos-soft);color:var(--pos);font-weight:500;min-width:44px;text-align:center}
-.chip.nil{background:transparent;color:var(--faint)}
-.chip.neg{background:var(--neg-soft);color:var(--neg)}
-.chip.part{font-style:italic;opacity:.75}
-.est{color:var(--mut)}
-.score{min-width:170px}
-.score b{font-weight:700;font-size:14.5px}
-.track{height:5px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
-.track i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
-tr.me td{background:var(--gold-soft)}
-tr.me td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
-tr.me .track i{background:var(--gold)}
-tr.me .pos-n{color:var(--gold)}
-a.watch{color:var(--accent);text-decoration:none;font-weight:500}
-a.watch:hover{text-decoration:underline}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .none{color:var(--faint)}
 
-/* empty */
-#empty{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:64px 24px;text-align:center}
-#empty h2{margin:0 0 6px;font-size:18px;font-weight:600}
-#empty p{margin:0 auto 22px;color:var(--mut);max-width:440px}
-#empty .actions{justify-content:center}
+/* shell */
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;min-width:0;background:var(--side);border-right:1px solid var(--line);padding:20px 12px 14px;display:flex;flex-direction:column;overflow-y:auto;z-index:40}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 10px 14px}
+.bt{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.bt b{font-size:17px;letter-spacing:.02em}
+.bt small{font-size:11.5px;color:var(--mut);font-weight:500;margin-top:2px}
+.logo{flex:none;width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+.navx{display:none;position:absolute;right:12px;top:12px}
+.nl{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:600;padding:14px 12px 6px}
+.ni{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;border-radius:11px;padding:10px 12px;cursor:pointer;color:var(--mut);font-weight:500;text-align:left;transition:background .15s}
+.ni:hover{background:var(--hover);color:var(--ink)}
+.ni.on{background:var(--accent-soft);color:var(--ink)}
+.ni.on .i{color:var(--accent)}
+.bd{margin-left:auto;font-style:normal;font-size:12px;font-weight:600;padding:1px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.ni.on .bd{background:var(--surface)}
+.bd.warn,.ni.on .bd.warn{background:var(--gold-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold)}
+.sf{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
+.sth{display:none}
+.scrim{display:none}
+html.nav-closed .app{grid-template-columns:0 minmax(0,1fr)}
+html.nav-closed .side{visibility:hidden;overflow:hidden;padding:0;border:0}
+.main{min-width:0}
+.bar-t{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px 24px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-t h1{margin:0;font-size:20px;font-weight:650;letter-spacing:-.01em;flex:1;min-width:0}
+.ib{width:40px;height:40px;border:1px solid var(--line);background:var(--surface);border-radius:11px;display:grid;place-items:center;cursor:pointer;color:var(--ink);flex:none}
+.ib:hover{background:var(--hover)}
+.ic-menu{display:none}
+.live{display:inline-flex;align-items:center;gap:8px;color:var(--mut);font-size:13px;white-space:nowrap}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+.live.on i{background:var(--pos);animation:pulse 2.4s ease-out infinite}
+.live.sample i{background:var(--gold)}
+.lt-s{display:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pos) 55%,transparent)}80%,100%{box-shadow:0 0 0 7px transparent}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn{border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:10px;cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--hover)}
+.btn.pri{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.btn.pri:hover{filter:brightness(1.08);background:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+.btn.primary:hover{filter:brightness(1.08);background:var(--accent)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--mut)}
+.btn.ghost:hover{background:var(--hover);color:var(--ink)}
+.busy .i{animation:spin 1s linear infinite}
+.tseg{display:inline-flex;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:3px;gap:2px}
+.tseg button{border:0;background:transparent;min-width:34px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--mut);cursor:pointer;padding:0 8px}
+.tseg button:hover{color:var(--ink)}
+.tseg button.on{background:var(--accent-soft);color:var(--accent)}
+.tseg .tl{display:none}
+.tseg.lg{display:flex;width:100%}
+.tseg.lg button{flex:1;height:40px;font-weight:500}
+.tseg.lg .tl{display:inline}
+.body{padding:22px 24px 56px;max-width:1500px;margin:0 auto;width:100%}
+.pg{display:none}.pg.on{display:block}
+#status{margin:0 0 16px;font-size:13px;color:var(--mut)}
+#status:empty{display:none}
+#status.err{color:var(--neg);background:var(--neg-soft);padding:9px 13px;border-radius:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px}
 
-/* notes */
-details{margin-top:18px;color:var(--mut)}
-summary{cursor:pointer;color:var(--ink);font-weight:500}
-details p{margin:8px 0 0;max-width:720px}
-#unm{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
-#unm p{color:var(--ink);margin:12px 0 0}
-#unm select{margin-top:4px;padding:6px 8px;border:1px solid var(--line);background:var(--bg);border-radius:8px;max-width:100%}
+/* alert */
+.alert{display:flex;gap:12px;align-items:center;background:var(--gold-soft);border:1px solid var(--amber-line);color:var(--amber-ink);border-radius:12px;padding:10px 14px;margin-bottom:16px}
+.alert .i{color:var(--gold)}
+.alert p{margin:0;flex:1;min-width:0}
+.alert .btn{background:var(--surface);color:var(--ink);padding:6px 14px}
+.alert .short{display:none}
+
+/* hero */
+.heroc{container-type:inline-size;margin-bottom:18px;position:relative;z-index:5}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1.15fr)}
+.hero>div{padding:24px 26px;min-width:0}
+.hero>div+div{border-left:1px solid var(--line)}
+.lab{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:600;margin-bottom:10px}
+.pick{position:relative}
+.pickb{width:100%;display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left}
+.pickb:hover,.pickb[aria-expanded="true"]{border-color:var(--accent)}
+.pickb b{font-size:17px;font-weight:700}
+.pickb span{color:var(--mut);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pop{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:var(--surface);border:1px solid var(--accent);border-radius:12px;box-shadow:0 18px 40px rgb(0 0 0/.22);overflow:hidden}
+.ps{display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--line);color:var(--faint)}
+.ps input{flex:1;border:0;background:transparent;padding:12px 0;outline:0;min-width:0}
+.pl{list-style:none;margin:0;padding:6px;max-height:300px;overflow:auto}
+.pl button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;border-radius:8px;padding:10px;cursor:pointer;text-align:left}
+.pl button:hover,.pl button:focus-visible{background:var(--hover)}
+.pl button[aria-selected="true"]{background:var(--accent-soft)}
+.pl .ck{width:16px;height:16px;color:var(--accent);flex:none}
+.pl b{min-width:48px}
+.pl .nm{color:var(--faint);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px}
+.pl em{font-style:normal;color:var(--mut);font-size:12.5px}
+.pl .nomatch{padding:14px;color:var(--faint)}
+.hs{display:flex;flex-direction:column;gap:12px;margin:26px 0 14px}
+.bigrank{font-size:64px;font-weight:700;color:var(--accent);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.bigrank i{font-style:normal;font-size:17px;color:var(--mut);font-weight:500;margin-left:8px;letter-spacing:0}
+.sc{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sc b{font-size:34px;font-weight:650;letter-spacing:-.02em}
+.sc span{color:var(--mut);font-size:15px}
+.track{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.vc{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.vc>div{min-width:0}
+.vc .lb{color:var(--mut);font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vc b{display:block;font-size:42px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:4px}
+.vc .sub{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;min-height:24px}
+.vc small{color:var(--mut);font-size:14px}
+.pill{font-style:normal;font-size:12.5px;font-weight:650;padding:1px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent)}
+.gaps{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:6px}
+.gaps b{font-size:19px;font-weight:650}
+.gaps span{color:var(--mut);font-size:15px}
+.nbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.need-h{font-weight:650;font-size:17px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.opt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:15px;color:var(--mut)}
+.opt b{color:var(--ink);font-size:23px;font-weight:700}
+.note{margin:16px 0 0;color:var(--faint);font-size:13px}
+.nb p{margin:8px 0 0;color:var(--faint);font-size:13px}
+@container (max-width:1020px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .hero>div:nth-child(3){grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}
+}
+@container (max-width:660px){
+  .opts{display:grid;grid-template-columns:1fr;gap:8px}
+  .opt{display:flex;align-items:baseline;justify-content:space-between;gap:10px;width:100%;padding:12px 16px;font-size:14px}
+  .opt b{font-size:21px}
+  .need-h{font-size:16px}
+  .nbs{gap:22px}
+  .hero{grid-template-columns:1fr}
+  .hero>div{padding:18px 18px}
+  .hero>div+div{border-left:0}
+  .hero>div:nth-child(2){padding-top:0;border-top:0}
+  .hs{flex-direction:row;justify-content:space-between;align-items:flex-end;margin:20px 0 8px}
+  .hs .sc{order:-1}
+  .bigrank{font-size:52px}
+  .vc b{font-size:34px}
+}
+
+/* tables */
+.tcard{container-type:inline-size;margin-bottom:18px}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 22px}
+.ch h2{margin:0;font-size:18px;font-weight:650}
+.ch h2 span{color:var(--mut);font-size:14px;font-weight:400;margin-left:8px}
+.ch .sortn{color:var(--mut);font-size:13px;border:1px solid var(--line);border-radius:10px;padding:5px 12px}
+.tb{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:0 22px 16px}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;padding:5px 13px;border-radius:8px;cursor:pointer;color:var(--mut)}
+.seg button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.seg-l{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;flex-wrap:wrap}
+.tb-r{display:flex;gap:8px;flex-wrap:wrap}
+.find{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 12px;width:210px}
+.find::placeholder{color:var(--faint)}
+.tw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-weight:500;color:var(--mut);text-align:left;padding:12px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap;font-size:13px}
+.tbl th small{display:block;color:var(--faint);font-weight:400;font-size:11.5px}
+.tbl td{padding:13px 16px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover{background:var(--hover)}
+.tbl tr.me td{background:var(--accent-soft)}
+.tbl tr.me td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.c-pos{width:64px;font-weight:650;color:var(--mut)}
+tr.me .c-pos{color:var(--accent)}
+.c-unit b{font-weight:700}
+.nm{color:var(--faint);margin-left:10px;font-size:12.5px;display:inline-block;max-width:250px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+.hl{font-style:normal;margin-left:8px;font-size:11.5px;font-weight:600;padding:1px 9px;border-radius:99px;color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 55%,transparent);background:var(--surface)}
+.flag{font-style:normal;margin-left:8px;font-size:11px;padding:1px 7px;border-radius:99px;background:var(--gold-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold);white-space:nowrap}
+.msub{display:none;color:var(--mut);font-size:13px;margin-top:2px}
+.cell{display:inline-flex;align-items:baseline;gap:8px}
+.cell .v{font-weight:600}
+.cell .v.pend{opacity:.55;font-style:italic}
+.rk2{color:var(--faint);font-size:12px}
+.c-score b{font-weight:700}
+.c-score{min-width:150px}
+.d{font-weight:600}.d.up{color:var(--pos)}.d.dn{color:var(--neg)}.d.nil{color:var(--faint);font-weight:500}.d.part{font-style:italic;opacity:.8}
+.chg-c{color:var(--faint)}
+.est{color:var(--mut)}
+a.watch{color:var(--accent);text-decoration:none;font-weight:600}
+a.watch:hover{text-decoration:underline}
+.chip{font-size:12px;padding:1px 8px;border-radius:99px;background:var(--pos-soft);color:var(--pos);font-weight:600}
+.chip.nil{background:transparent;color:var(--faint);font-weight:400}
+.chip.neg{background:var(--neg-soft);color:var(--neg)}
+.chip.part{font-style:italic;opacity:.75}
+.cf{padding:12px 22px 16px;border-top:1px solid var(--line);display:flex;justify-content:center}
+.fine{margin:0;padding:14px 22px 18px;color:var(--faint);font-size:12.5px;border-top:1px solid var(--line)}
+.tcard details{padding:4px 22px 16px;color:var(--mut)}
+.tcard summary{cursor:pointer;color:var(--ink);font-weight:500}
+.tcard details p{margin:8px 0 0;max-width:760px}
+@container (max-width:1060px){.h-likes{display:none}}
+@container (max-width:1420px){.h-est{display:none}}
+
+/* tiles */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:18px}
+.stat{padding:16px 18px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.stat span{color:var(--mut);font-size:13px}
+.stat b{font-size:28px;font-weight:650;letter-spacing:-.02em;line-height:1.2}
+.stat b i{font-style:normal;font-size:14px;font-weight:500;color:var(--faint);letter-spacing:0}
+.stat small{color:var(--faint);font-size:12.5px}
+.stat small.up{color:var(--pos);font-weight:500}
+
+/* empty, data check */
+#empty{background:var(--surface);border:1px dashed var(--line);border-radius:16px;padding:64px 24px;text-align:center}
+#empty h2{margin:0 0 6px;font-size:19px;font-weight:650}
+#empty p{margin:0 auto 22px;color:var(--mut);max-width:440px}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#empty .actions{justify-content:center}
+.hp,#unm{margin:0 0 16px;padding:18px 22px}
+.hph{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin-bottom:6px}
+.hph b,#unm h3{font-size:17px;font-weight:650}
+#unm h3{margin:0 0 4px}
+.hph span{color:var(--mut);font-size:13px}
+.hpi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.hpi b{font-weight:600}
+.hpi small{display:block;color:var(--mut);font-size:12.5px;overflow-wrap:anywhere}
+#unm p{margin:12px 0 0}
+#unm select{margin-top:4px;padding:7px 9px;border:1px solid var(--line);background:var(--bg);border-radius:9px;max-width:100%}
 #unm a{color:var(--accent)}
+.okbox{padding:28px 22px;text-align:center;color:var(--mut)}
+.okbox b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
 /* comment review */
 .rvp{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
 .rvh{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
@@ -198,149 +287,433 @@ details p{margin:8px 0 0;max-width:720px}
 .rvmore{display:block;margin:12px auto 0}
 @media (max-width:820px){.rvp{padding:16px 14px}.rv{grid-template-columns:auto minmax(0,1fr)}.rvact{grid-column:2;justify-content:flex-start}}
 
-/* settings */
-dialog{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:0;width:min(560px,94vw);box-shadow:0 20px 60px rgb(0 0 0/.25)}
+/* forms and pages */
+.pgw{max-width:860px;margin:0 auto}
+.pintro{margin:0 0 16px;color:var(--mut);max-width:680px}
+.fc{margin-bottom:16px}
+.fh{display:flex;gap:14px;align-items:flex-start;padding:18px 22px 6px}
+.fi{flex:none;width:36px;height:36px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.fh h2{margin:0;font-size:17px;font-weight:650}
+.fh p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.ff{padding:10px 22px 22px;display:grid;gap:16px}
+.ff.mx{gap:0}
+.fld{min-width:0}
+.fld label{display:block;margin:0 0 6px;font-size:13px;font-weight:600}
+.fld input,.fld select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);transition:border-color .15s,box-shadow .15s}
+.fld input:hover,.fld select:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.fld input:focus,.fld select:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.fld [aria-invalid="true"]{border-color:var(--neg)}
+.fld [aria-invalid="true"]:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--neg) 22%,transparent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.inl{display:flex;gap:8px;flex-wrap:wrap}
+.inl input{flex:1;min-width:170px;width:auto}
+.hint{font-size:12.5px;color:var(--faint);margin:6px 0 0}
+.hint.ok{color:var(--pos)}.hint.bad{color:var(--neg)}.hint.warn{color:var(--amber-ink)}
+.ferr{margin:6px 0 0;color:var(--neg);font-size:12.5px}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 0;border-top:1px solid var(--line)}
+.mrow:first-child{border-top:0;padding-top:4px}
+.mrow:last-child{padding-bottom:0}
+.mrow b{display:block;font-weight:600}
+.mrow .hint{margin:2px 0 0;max-width:500px}
+.savebar{position:sticky;bottom:14px;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.14)}
+.sbs{display:flex;align-items:center;gap:10px;color:var(--mut)}
+.sbs i{width:9px;height:9px;border-radius:50%;background:var(--pos);flex:none}
+.savebar.dirty .sbs{color:var(--ink);font-weight:600}
+.savebar.dirty .sbs i{background:var(--gold)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:disabled:hover{background:var(--surface)}
+.btn.primary:disabled:hover,.btn.pri:disabled:hover{background:var(--accent);filter:none}
+.btn.danger{background:var(--neg);border-color:var(--neg);color:var(--on-neg);font-weight:600}
+.btn.danger:hover{background:var(--neg);filter:brightness(1.08)}
+.btn.busy .i{animation:spin 1s linear infinite}
+
+/* backup page */
+.bkh{display:flex;gap:16px;align-items:center;padding:18px 22px;margin-bottom:16px}
+.bkh .fi{width:44px;height:44px}
+.bkh b{display:block;font-size:17px;font-weight:650}
+.bkh span.s{color:var(--mut)}
+.bkh.warn{background:var(--gold-soft);border-color:var(--amber-line);color:var(--amber-ink)}
+.bkh.warn .fi{background:var(--surface);color:var(--gold)}
+.bkh.warn span.s{color:var(--amber-ink)}
+.bkh.good .fi{background:var(--pos-soft);color:var(--pos)}
+.inc{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.inc li{display:flex;gap:10px;align-items:flex-start;color:var(--mut)}
+.inc .i{width:16px;height:16px;margin-top:2px;color:var(--pos)}
+.inc li.no .i{color:var(--faint)}
+.drop{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:30px 18px;border:2px dashed var(--line);border-radius:14px;cursor:pointer;color:var(--mut);transition:border-color .15s,background .15s}
+.drop:hover,.drop.over,.drop:focus-visible{border-color:var(--accent);background:var(--accent-soft)}
+.drop b{color:var(--ink);font-weight:600}
+.drop .i{width:28px;height:28px;color:var(--accent)}
+.rp{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg)}
+.rp h3{margin:0 0 2px;font-size:16px;overflow-wrap:anywhere}
+.rp dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
+.rp dt{color:var(--faint);font-size:12px}
+.rp dd{margin:0;font-weight:650;font-size:18px}
+.warnline{display:flex;gap:10px;align-items:flex-start;background:var(--gold-soft);border:1px solid var(--amber-line);color:var(--amber-ink);border-radius:10px;padding:10px 12px;font-size:13px}
+.warnline .i{color:var(--gold);margin-top:1px}
+.meter{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:6px 0 2px}
+.meter i{display:block;height:100%;background:var(--accent)}
+.bkerr{margin:0;color:var(--neg);background:var(--neg-soft);padding:9px 13px;border-radius:10px;font-size:13px}
+
+/* confirm dialog */
+dialog{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:0;width:min(440px,94vw);box-shadow:0 20px 60px rgb(0 0 0/.25)}
 dialog::backdrop{background:rgb(10 15 26/.45);backdrop-filter:blur(3px)}
 .dh{padding:20px 24px 4px}
 .dh h3{margin:0;font-size:18px}
-.db{padding:6px 24px 4px;max-height:68vh;overflow:auto}
-.db h4{margin:18px 0 2px;font-size:13px;font-weight:600;color:var(--mut)}
-.db label{display:block;margin:10px 0 4px;font-size:13px;font-weight:500}
-.db input,.db select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.hint{font-size:12px;color:var(--faint);margin:4px 0 0}
+.db{padding:6px 24px 4px;color:var(--mut)}
+.db p{margin:6px 0 0}
 .df{display:flex;justify-content:flex-end;gap:8px;padding:16px 24px 20px}
+#rev{margin-top:0}
+.how-note{margin:0}
+.bar-t h1:focus{outline:0}
+body.sys #status{display:none}
 
-/* responsive */
-@container (max-width:1500px){.h-est{display:none}}
-@container (max-width:1180px){.h-likes{display:none}}
-@media (max-width:1180px){.wrap{overflow-x:auto}}
-@media (max-width:1100px){.hero{grid-template-columns:1fr;gap:16px}.need{border-left:0;padding-left:0;border-top:1px solid color-mix(in srgb,var(--gold) 35%,transparent);padding-top:14px}}
-@media (min-width:821px) and (max-width:1100px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat.wide{grid-column:span 2}}
-@media (max-width:820px){
-  .page{padding:20px 14px 40px}
-  .h-likes{display:none}
-  .wrap{overflow-x:auto}
-  table{min-width:600px}
-  .stats{grid-template-columns:1fr 1fr;gap:10px}
-  .stat.wide{grid-column:span 2}
-  .hero{padding:18px 16px}
-  .hero em{font-size:46px}
-  .hero-score b{font-size:32px}
-  .mini b{font-size:26px}
-  .gaps b{font-size:20px}
-  .opt b{font-size:19px}
-  .stat{padding:12px 14px}
-  .stat b{font-size:22px}
+/* toasts */
+#toasts{position:fixed;right:20px;bottom:20px;z-index:200;display:flex;flex-direction:column;gap:10px;width:min(390px,calc(100vw - 32px));pointer-events:none}
+body.sb-on #toasts{bottom:92px}
+.toast{--tc:var(--accent);pointer-events:auto;display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:12px;align-items:start;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--tc);border-radius:12px;padding:12px 10px 12px 14px;box-shadow:0 14px 34px rgb(0 0 0/.24);animation:tin .22s cubic-bezier(.2,.7,.2,1)}
+.toast.ok{--tc:var(--pos)}.toast.err{--tc:var(--neg)}.toast.warn{--tc:var(--gold)}
+.toast>.i{color:var(--tc);margin-top:1px}
+.toast.load>.i{animation:spin 1s linear infinite}
+.tm b{display:block;font-weight:650;line-height:1.3}
+.tm p{margin:2px 0 0;color:var(--mut);font-size:13px;overflow-wrap:anywhere}
+.tr{display:flex;align-items:center;gap:2px}
+.tact{border:0;background:transparent;color:var(--accent);font-weight:650;cursor:pointer;padding:4px 8px;border-radius:8px}
+.tact:hover{background:var(--accent-soft)}
+.tx{border:0;background:transparent;color:var(--faint);cursor:pointer;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;padding:0}
+.tx:hover{background:var(--hover);color:var(--ink)}
+.tx .i{width:16px;height:16px}
+.toast.out{animation:tout .18s ease forwards}
+@keyframes tin{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes tout{to{opacity:0;transform:translateY(6px) scale(.98)}}
+@media (max-width:900px){#toasts{left:50%;right:auto;transform:translateX(-50%);bottom:16px}body.sb-on #toasts{bottom:88px}}
+@media (max-width:560px){.row{grid-template-columns:1fr}.fh{padding:16px 16px 4px}.ff{padding:10px 16px 18px}.bkh{padding:16px}.savebar .actions{width:100%}.savebar .actions .btn{flex:1}}
+
+/* tablets and phones */
+@media (min-width:901px){.navx{display:none!important}}
+@media (max-width:900px){
+  .app,html.nav-closed .app{grid-template-columns:minmax(0,1fr)}
+  .side,html.nav-closed .side{position:fixed;left:0;top:0;bottom:0;height:auto;width:min(320px,86vw);visibility:visible;padding:20px 12px 14px;border-right:1px solid var(--line);transform:translateX(-104%);transition:transform .22s ease;overflow-y:auto}
+  body.nav-open .side{transform:none;box-shadow:0 0 60px rgb(0 0 0/.35)}
+  .scrim{display:block;position:fixed;inset:0;background:rgb(5 12 14/.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:35}
+  body.nav-open .scrim{opacity:1;pointer-events:auto}
+  .navx{display:grid}
+  .brand{padding-top:34px}
+  .sth{display:block;padding:0 4px 8px}
+  .sth .nl{padding-left:8px}
+  .tseg.sm{display:none}
+  .ic-panel{display:none}.ic-menu{display:block}
+  .bar-t{padding:10px 14px}
+  .bar-t h1{font-size:19px}
+  .body{padding:16px 14px 40px}
+  #bRefresh{width:40px;height:40px;padding:0;justify-content:center;border-radius:11px}
+  #bRefresh span{display:none}
+  .lt-l{display:none}.lt-s{display:inline}
+  .alert .long{display:none}.alert .short{display:inline}
+  .ch,.tb{padding-left:16px;padding-right:16px}
   .find{width:100%}
+  .tb-r{width:100%}
+  .tb-r .btn{flex:none}
+  .tb-r .find{flex:1;min-width:0;width:auto}
 }
+@container (max-width:760px){
+  .tbl.rk thead{display:none}
+  .tbl.rk,.tbl.rk tbody{display:block}
+  .tbl.rk tr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .tbl.rk tbody tr:last-child{border-bottom:0}
+  .tbl.rk td{display:none;border:0;padding:0}
+  .tbl.rk td.c-pos,.tbl.rk td.c-unit,.tbl.rk td.c-score{display:block;background:transparent!important;box-shadow:none!important}
+  .tbl.rk tr.me{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+  .tbl.rk tr.me td{background:transparent}
+  .c-pos{width:auto}
+  .c-unit{white-space:normal}
+  .c-unit .nm,.c-unit .hl{display:none}
+  .msub{display:block}
+  .c-score{min-width:0;text-align:right;font-size:16px}
+  .c-score .track{display:none}
+  .tbl.rk td.c-unit,.tbl.rk td.c-score{padding:0}
+  .tbl th,.tbl td{padding-left:12px;padding-right:12px}
+}
+@media (prefers-reduced-motion:reduce){.live.on i,.busy .i,.btn.busy .i,.toast.load>.i{animation:none}.side,.scrim{transition:none}.track i{transition:none}.toast,.toast.out{animation:none}}
 </style>
 </head>
 <body>
-<div class="page">
-  <div class="top">
-    <div>
-      <h1>Online Christmas Carol 2026</h1>
-      <p>Engagement standings from the PNP TV channel</p>
-    </div>
-    <div class="actions">
-      <span class="live" id="live"><i></i><span id="liveT">Not connected</span></span>
-      <button class="btn primary" id="bRefresh">Refresh</button>
-      <button class="btn" id="bCsv">Export CSV</button>
-      <button class="btn ghost" id="bTheme" aria-label="Switch light or dark theme">Theme</button>
-      <button class="btn ghost" id="bSet">Settings</button>
-    </div>
-  </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+<symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h10M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></symbol>
+<symbol id="i-xc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></symbol>
+<symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+</defs></svg>
 
-  <p id="status"></p>
-
-  <div id="empty" hidden>
-    <h2>No standings yet</h2>
-    <p>Add your YouTube API key to load the carol entries from PNP TV, or preview the layout with sample numbers.</p>
-    <div class="actions">
-      <button class="btn primary" id="eKey">Add API key</button>
-      <button class="btn" id="bDemo">Preview sample</button>
+<div class="app" id="app">
+  <div class="scrim" id="scrim"></div>
+  <aside class="side" id="side" aria-label="Main menu">
+    <button class="ib navx" id="navX" aria-label="Close menu"><svg class="i"><use href="#i-x"/></svg></button>
+    <div class="brand"><span class="logo">OC</span><span class="bt"><b>OCCMS</b><small>Online Christmas Carol Monitoring System</small></span></div>
+    <nav>
+      <div class="nl">Overview</div>
+      <button class="ni on" data-go="dash"><svg class="i"><use href="#i-grid"/></svg>Dashboard</button>
+      <button class="ni" data-go="rank"><svg class="i"><use href="#i-trophy"/></svg>Ranking</button>
+      <button class="ni" data-go="chg"><svg class="i"><use href="#i-trend"/></svg>Changes</button>
+      <div class="nl">Review</div>
+      <button class="ni" data-go="rev"><svg class="i"><use href="#i-msg"/></svg>Comment review<em class="bd" id="bdRev" hidden></em></button>
+      <button class="ni" data-go="chk"><svg class="i"><use href="#i-alert"/></svg>Data check<em class="bd" id="bdChk" hidden></em></button>
+    </nav>
+    <div class="sf">
+      <div class="sth"><div class="nl">Theme</div><div class="tseg lg" data-tseg></div></div>
+      <button class="ni" data-go="bak"><svg class="i"><use href="#i-down"/></svg>Back up data<em class="bd warn" id="bdBak" hidden>Due</em></button>
+      <button class="ni" data-go="set"><svg class="i"><use href="#i-sliders"/></svg>Settings</button>
     </div>
-  </div>
+  </aside>
 
-  <div id="content" hidden>
-    <section class="hp" id="hp" hidden aria-label="Data check"></section>
-    <div class="stats" id="stats"></div>
-    <div class="bar">
-      <div class="seg-l">Sort by
-        <div class="seg" id="seg">
-          <button data-k="et" class="on">Score</button><button data-k="v">Views</button><button data-k="l">Likes</button><button data-k="c">Comments</button>
+  <div class="main">
+    <header class="bar-t">
+      <button class="ib" id="bNav" aria-label="Show or hide the menu"><svg class="i ic-panel"><use href="#i-panel"/></svg><svg class="i ic-menu"><use href="#i-menu"/></svg></button>
+      <h1 id="ttl" tabindex="-1">Dashboard</h1>
+      <span class="live" id="live"><i></i><span class="lt-l" id="liveT">Not connected</span><span class="lt-s" id="liveS"></span></span>
+      <button class="btn pri" id="bRefresh" aria-label="Refresh"><svg class="i"><use href="#i-refresh"/></svg><span>Refresh</span></button>
+      <div class="tseg sm" data-tseg></div>
+    </header>
+
+    <div class="body">
+      <p id="status" role="status"></p>
+
+      <div id="empty" hidden>
+        <h2>No standings yet</h2>
+        <p>Add your YouTube API key to load the carol entries from PNP TV, or preview the layout with sample numbers.</p>
+        <div class="actions">
+          <button class="btn primary" id="eKey">Add API key</button>
+          <button class="btn" id="bDemo">Preview sample</button>
         </div>
       </div>
-      <input class="find" id="find" type="search" placeholder="Find a unit" aria-label="Find a unit">
+
+      <div id="content" hidden>
+        <!-- Dashboard -->
+        <section class="pg on" id="pg-dash">
+          <div class="alert" id="alert" role="alert" hidden></div>
+          <div class="heroc"><section class="hero card" aria-label="Highlighted unit">
+            <div>
+              <div class="lab" id="pickLab">Highlighted unit</div>
+              <div class="pick">
+                <button class="pickb" id="pickB" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="pickLab pickB"><b id="pickAb"></b><span id="pickNm"></span><svg class="i"><use href="#i-chev"/></svg></button>
+                <div class="pop" id="pop" hidden>
+                  <div class="ps"><svg class="i"><use href="#i-search"/></svg><input id="pickQ" type="search" autocomplete="off" aria-label="Search units"></div>
+                  <ul class="pl" id="pickL" role="listbox" aria-label="Units"></ul>
+                </div>
+              </div>
+              <div id="heroA"></div>
+            </div>
+            <div id="heroB"></div>
+            <div id="heroC"></div>
+          </section></div>
+          <section class="card tcard" aria-label="Ranking preview">
+            <div class="ch"><h2>Ranking<span id="prevN"></span></h2><span class="sortn">Sorted by score</span></div>
+            <div class="tw" id="prevT"></div>
+            <div class="cf"><button class="btn ghost" data-go="rank" id="prevAll"></button></div>
+          </section>
+        </section>
+
+        <!-- Ranking -->
+        <section class="pg" id="pg-rank">
+          <section class="card tcard" aria-label="Full ranking">
+            <div class="ch"><h2>Ranking<span id="rankN"></span></h2></div>
+            <div class="tb">
+              <div class="seg-l">Sort by
+                <div class="seg" id="seg">
+                  <button data-k="et" class="on">Score</button><button data-k="v">Views</button><button data-k="l">Likes</button><button data-k="c">Comments</button>
+                </div>
+              </div>
+              <div class="tb-r">
+                <input class="find" id="find" type="search" placeholder="Find a unit" aria-label="Find a unit">
+                <button class="btn" id="bCsv">Export CSV</button>
+              </div>
+            </div>
+            <div class="tw" id="rankT"></div>
+            <details><summary>How the score works</summary><p id="how"></p></details>
+          </section>
+        </section>
+
+        <!-- Changes -->
+        <section class="pg" id="pg-chg">
+          <div class="stats" id="stats"></div>
+          <section class="card tcard" aria-label="Changes by unit">
+            <div class="ch"><h2>Changes<span id="chgN"></span></h2></div>
+            <div class="tw" id="chgT"></div>
+            <p class="fine" id="chgF"></p>
+          </section>
+        </section>
+
+        <!-- Comment review -->
+        <section class="pg" id="pg-rev">
+          <section id="rev" class="rvp" hidden aria-label="Comment review"></section>
+          <section class="card okbox" id="revOff" hidden><b>Comment review is off</b>Comments are counted as a raw total, so nothing is filtered. Choose another counting mode in Settings to review spam and repeats.</section>
+        </section>
+
+        <!-- Data check -->
+        <section class="pg" id="pg-chk">
+          <section class="card hp" id="hp" hidden aria-label="Videos YouTube could not give in full"></section>
+          <section class="card" id="unm" hidden><h3 id="unmT"></h3><div id="unmB"></div></section>
+          <section class="card okbox" id="chkOk" hidden><b>No problems found</b>Every video was read in full and is assigned to a unit.</section>
+        </section>
+      </div>
+
+      <!-- Settings page (reachable before any data loads) -->
+      <section class="pg" id="pg-set" aria-label="Settings">
+        <form class="pgw" id="setForm" novalidate autocomplete="off">
+          <p class="pintro">Changes apply when you press <b>Save settings</b>. Everything is stored only in this browser.</p>
+
+          <section class="card fc" aria-labelledby="h-conn">
+            <header class="fh"><span class="fi"><svg class="i"><use href="#i-key"/></svg></span><div><h2 id="h-conn">Connection</h2><p>Where the numbers come from.</p></div></header>
+            <div class="ff">
+              <div class="fld">
+                <label for="sKey">YouTube Data API key</label>
+                <div class="inl">
+                  <input id="sKey" type="password" placeholder="AIza..." autocomplete="off" spellcheck="false">
+                  <button type="button" class="btn" id="sKeyShow" aria-pressed="false">Show</button>
+                  <button type="button" class="btn" id="sTest">Test key</button>
+                </div>
+                <p class="hint" id="keyMsg" role="status">Stored only in this browser. Each refresh uses about 5 to 10 of your 10,000 daily quota units.</p>
+              </div>
+              <div class="fld">
+                <label for="sChan">Channel ID</label>
+                <input id="sChan" spellcheck="false" aria-describedby="e-sChan">
+                <p class="ferr" id="e-sChan" data-for="sChan" hidden></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="card fc" aria-labelledby="h-vid">
+            <header class="fh"><span class="fi"><svg class="i"><use href="#i-film"/></svg></span><div><h2 id="h-vid">Which videos to track</h2><p>Only matching videos from the channel are ranked.</p></div></header>
+            <div class="ff">
+              <div class="row">
+                <div class="fld"><label for="sFilter">Title contains (any, comma-separated)</label><input id="sFilter"></div>
+                <div class="fld"><label for="sSince">Published on or after</label><input id="sSince" type="date"></div>
+              </div>
+              <p class="hint" style="margin:-6px 0 0">The date keeps last year's contest videos out of the standings.</p>
+            </div>
+          </section>
+
+          <section class="card fc" aria-labelledby="h-wt">
+            <header class="fh"><span class="fi"><svg class="i"><use href="#i-scale"/></svg></span><div><h2 id="h-wt">Score weights</h2><p>How much each part of the score is worth.</p></div></header>
+            <div class="ff">
+              <div class="row">
+                <div class="fld"><label for="sWV">Views (%)</label><input id="sWV" type="number" step="any" inputmode="decimal" aria-describedby="e-sWV"><p class="ferr" id="e-sWV" data-for="sWV" hidden></p></div>
+                <div class="fld"><label for="sWC">Comments (%)</label><input id="sWC" type="number" step="any" inputmode="decimal" aria-describedby="e-sWC"><p class="ferr" id="e-sWC" data-for="sWC" hidden></p></div>
+              </div>
+              <p class="hint" id="wTot" style="margin:-6px 0 0"></p>
+            </div>
+          </section>
+
+          <section class="card fc" aria-labelledby="h-cm">
+            <header class="fh"><span class="fi"><svg class="i"><use href="#i-msg"/></svg></span><div><h2 id="h-cm">Comment counting</h2><p>How spam and repeat comments are handled.</p></div></header>
+            <div class="ff">
+              <div class="fld">
+                <label for="sCm">Count comments as</label>
+                <select id="sCm">
+                  <option value="account">Contest rule: one comment per account, spam counts once</option>
+                  <option value="unique">Identical comments count once, spam counts once</option>
+                  <option value="raw">Raw total, no filtering</option>
+                </select>
+                <p class="hint">YouTube does not show whether a commenter follows the channel. Organic comments are estimated by counting each account once (the same text from different accounts counts separately), counting all spam (promo links and promo phrases) once, and skipping comments by PNP TV itself. A link on its own is not spam; only a promo link is. Check the Comment review page.</p>
+              </div>
+              <div class="fld" style="max-width:340px"><label for="sOwn">Ignore comments by PNP TV itself</label><select id="sOwn"><option value="yes">Yes</option><option value="no">No</option></select></div>
+            </div>
+          </section>
+
+          <section class="card fc" aria-labelledby="h-tr">
+            <header class="fh"><span class="fi"><svg class="i"><use href="#i-trend"/></svg></span><div><h2 id="h-tr">Tracking and display</h2><p>Change windows, highlighted unit and automatic refresh.</p></div></header>
+            <div class="ff">
+              <div class="row">
+                <div class="fld"><label for="sHV">Views and likes change window (hours)</label><input id="sHV" type="number" min="1" max="168" inputmode="numeric" aria-describedby="e-sHV"><p class="ferr" id="e-sHV" data-for="sHV" hidden></p></div>
+                <div class="fld"><label for="sHC">Comments change window (hours)</label><input id="sHC" type="number" min="1" max="168" inputmode="numeric" aria-describedby="e-sHC"><p class="ferr" id="e-sHC" data-for="sHC" hidden></p></div>
+              </div>
+              <div class="row">
+                <div class="fld"><label for="sHi">Highlight unit</label><select id="sHi"></select></div>
+                <div class="fld"><label for="sAuto">Auto-refresh (minutes, 0 is off)</label><input id="sAuto" type="number" min="0" inputmode="numeric" aria-describedby="e-sAuto autoH"><p class="ferr" id="e-sAuto" data-for="sAuto" hidden></p><p class="hint" id="autoH"></p></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card fc" aria-labelledby="h-mn">
+            <header class="fh"><span class="fi"><svg class="i"><use href="#i-refresh"/></svg></span><div><h2 id="h-mn">Maintenance</h2><p>These actions ask you to confirm first.</p></div></header>
+            <div class="ff mx">
+              <div class="mrow"><div><b>Recount all comments</b><p class="hint">Clears the saved comment lists and reads every comment again. Use it if comments were deleted. Your spam decisions are kept.</p></div><button class="btn" id="sRecount" type="button">Recount comments</button></div>
+              <div class="mrow"><div><b>Reset settings to defaults</b><p class="hint">Puts every setting back to its default. Your API key and saved data are kept.</p></div><button class="btn" id="sReset" type="button">Reset settings</button></div>
+              <div class="mrow"><div><b>Back up or restore your data</b><p class="hint">Saved numbers, change history and your comment decisions.</p></div><button class="btn" data-go="bak" type="button">Open Back up data</button></div>
+            </div>
+          </section>
+
+          <div class="savebar" id="saveBar">
+            <span class="sbs" role="status"><i></i><span id="sbT">All changes saved</span></span>
+            <div class="actions"><button type="button" class="btn" id="sDiscard" disabled>Discard changes</button><button type="submit" class="btn primary" id="sSave" disabled>Save settings</button></div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Back up data page -->
+      <section class="pg" id="pg-bak" aria-label="Back up data">
+        <div class="pgw">
+          <p class="pintro">Your saved numbers, change history and decisions live only in this browser. Download a backup to keep them safe or to move them to another device.</p>
+          <section class="card bkh" id="bkHead"></section>
+          <div class="stats" id="bkTiles"></div>
+
+          <section class="card fc" aria-labelledby="h-bd">
+            <header class="fh"><span class="fi"><svg class="i"><use href="#i-down"/></svg></span><div><h2 id="h-bd">Download a backup</h2><p>One file you can keep anywhere.</p></div></header>
+            <div class="ff">
+              <ul class="inc">
+                <li><svg class="i"><use href="#i-check"/></svg><span>The last good numbers of every video (views, likes, comments)</span></li>
+                <li><svg class="i"><use href="#i-check"/></svg><span>Change history from the last 7 days</span></li>
+                <li><svg class="i"><use href="#i-check"/></svg><span>Your spam and valid decisions, and the units you assigned to videos</span></li>
+                <li><svg class="i"><use href="#i-check"/></svg><span>Your settings</span></li>
+                <li class="no"><svg class="i"><use href="#i-x"/></svg><span>Not included: your API key, and the saved comment lists (they are read again from YouTube when needed)</span></li>
+              </ul>
+              <div class="actions"><button class="btn pri" id="bkDown" type="button"><svg class="i"><use href="#i-down"/></svg><span>Download backup</span></button></div>
+              <p class="hint" id="bkMsg" role="status" style="margin:-6px 0 0"></p>
+            </div>
+          </section>
+
+          <section class="card fc" aria-labelledby="h-br">
+            <header class="fh"><span class="fi"><svg class="i"><use href="#i-upload"/></svg></span><div><h2 id="h-br">Restore from a backup</h2><p>Load a backup made on this or another device.</p></div></header>
+            <div class="ff">
+              <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a backup file"><svg class="i"><use href="#i-upload"/></svg><b>Drop a backup file here</b><span>or press to choose a .json file</span></div>
+              <input id="bkFile" type="file" accept="application/json,.json" hidden>
+              <p class="bkerr" id="bkErr" role="alert" hidden></p>
+              <div id="bkPrev" hidden></div>
+            </div>
+          </section>
+        </div>
+      </section>
     </div>
-    <div class="wrap"><table>
-      <thead><tr>
-        <th>#</th><th>Unit</th>
-        <th class="r" id="hViews"></th><th class="r h-likes" id="hLikes"></th><th class="r" id="hComm"></th>
-        <th class="r h-est" id="hEV"></th><th class="r h-est" id="hEC"></th><th id="hET"></th><th></th>
-      </tr></thead>
-      <tbody id="rows"></tbody>
-    </table></div>
-    <details id="unm" hidden><summary id="unmT"></summary><div id="unmB"></div></details>
-    <section id="rev" class="rvp" hidden aria-label="Comment review"></section>
-    <details><summary>How the score works</summary>
-      <p id="how"></p>
-    </details>
   </div>
 </div>
 
-<dialog id="dlg">
-  <div class="dh"><h3>Settings</h3></div>
-  <div class="db">
-    <h4>Connection</h4>
-    <label for="sKey">YouTube Data API key</label>
-    <input id="sKey" type="password" placeholder="AIza..." autocomplete="off">
-    <p class="hint">Stored only in this browser. Each refresh uses about 5 to 10 of your 10,000 daily quota units.</p>
-    <label for="sChan">Channel ID</label>
-    <input id="sChan">
-    <h4>Which videos to track</h4>
-    <div class="row">
-      <div><label for="sFilter">Title contains (any, comma-separated)</label><input id="sFilter"></div>
-      <div><label for="sSince">Published on or after</label><input id="sSince" type="date"></div>
-    </div>
-    <p class="hint">The date keeps last year's contest videos out of the standings.</p>
-    <h4>Score weights</h4>
-    <div class="row">
-      <div><label for="sWV">Views (%)</label><input id="sWV" type="number" step="any"></div>
-      <div><label for="sWC">Comments (%)</label><input id="sWC" type="number" step="any"></div>
-    </div>
-    <h4>Comment counting</h4>
-    <label for="sCm">Count comments as</label>
-    <select id="sCm">
-      <option value="account">Contest rule: one comment per account, spam counts once</option>
-      <option value="unique">Identical comments count once, spam counts once</option>
-      <option value="raw">Raw total, no filtering</option>
-    </select>
-    <p class="hint">YouTube does not show whether a commenter follows the channel. Organic comments are estimated by counting each account once (the same text from different accounts counts separately), counting all spam (promo links and promo phrases) once, and skipping comments by PNP TV itself. A link on its own is not spam; only a promo link is. Check the Comment review panel under the table.</p>
-    <div class="row">
-      <div><label for="sOwn">Ignore comments by PNP TV itself</label><select id="sOwn"><option value="yes">Yes</option><option value="no">No</option></select></div>
-      <div style="align-self:end"><button class="btn" id="sRecount" type="button" style="width:100%">Recount all comments</button></div>
-    </div>
-    <h4>Tracking</h4>
-    <div class="row">
-      <div><label for="sHV">Views and likes change window (hours)</label><input id="sHV" type="number" min="1"></div>
-      <div><label for="sHC">Comments change window (hours)</label><input id="sHC" type="number" min="1"></div>
-    </div>
-    <div class="row">
-      <div><label for="sHi">Highlight unit</label><select id="sHi"></select></div>
-      <div><label for="sAuto">Auto-refresh (minutes, 0 is off)</label><input id="sAuto" type="number" min="0"></div>
-    </div>
-    <h4>Saved data</h4>
-    <p class="hint">The last good numbers, change history and your comment decisions are saved in this browser. Back them up to keep them safe or to move them to another device. The API key is not included.</p>
-    <div class="row">
-      <div><button class="btn" id="sExport" type="button" style="width:100%">Back up saved data</button></div>
-      <div><button class="btn" id="sImportB" type="button" style="width:100%">Restore from backup</button><input id="sImport" type="file" accept="application/json" hidden></div>
-    </div>
-    <p class="hint" id="sBkMsg"></p>
-  </div>
-  <div class="df"><button class="btn" id="sCancel">Cancel</button><button class="btn primary" id="sSave">Save settings</button></div>
+<dialog id="cfm" aria-labelledby="cfmT">
+  <div class="dh"><h3 id="cfmT"></h3></div>
+  <div class="db"><p id="cfmM"></p></div>
+  <div class="df"><button class="btn" id="cfmNo" type="button">Cancel</button><button class="btn primary" id="cfmYes" type="button">Confirm</button></div>
 </dialog>
+
+<div id="toasts" aria-live="polite" aria-relevant="additions text"></div>
 
 <script>
 "use strict";
@@ -362,6 +735,47 @@ const store={
  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 };
+/* ---------- notifications: every action reports back here ---------- */
+const toastBox=$("toasts"); let tseq=0;
+const TI={ok:"ok",err:"xc",warn:"alert",info:"info",load:"refresh"};
+function toast(title,o){
+  o=Object.assign({},o); const type=o.type||"info"; o.id=o.id||"t"+(++tseq);
+  let el=toastBox.querySelector('[data-tid="'+o.id+'"]');
+  if(!el){el=document.createElement("div");el.dataset.tid=o.id;toastBox.appendChild(el)}
+  clearTimeout(el._t); const tok=el._k=(el._k||0)+1;
+  el.className="toast "+type; el.setAttribute("role",type==="err"?"alert":"status");
+  el.innerHTML=I(TI[type]||"info")+'<div class="tm"><b></b><p></p></div><div class="tr"></div>';
+  el.querySelector("b").textContent=title;
+  const p=el.querySelector("p"); if(o.text) p.textContent=o.text; else p.remove();
+  const tr=el.querySelector(".tr");
+  const close=()=>{clearTimeout(el._t);if(!el.isConnected||el._k!==tok||el.classList.contains("out"))return;el.classList.add("out");setTimeout(()=>{if(el._k===tok)el.remove()},180)};
+  if(o.action){const a=document.createElement("button");a.type="button";a.className="tact";a.textContent=o.action.label;a.onclick=()=>{close();o.action.fn()};tr.appendChild(a)}
+  const x=document.createElement("button");x.type="button";x.className="tx";x.setAttribute("aria-label","Dismiss");x.innerHTML=I("x");x.onclick=close;tr.appendChild(x);
+  const ms=o.ms!=null?o.ms:type==="load"?0:type==="err"?9000:type==="warn"?7000:o.action?7000:3800;
+  const arm=()=>{clearTimeout(el._t);if(ms)el._t=setTimeout(close,ms)};
+  el.onmouseenter=()=>clearTimeout(el._t); el.onmouseleave=arm; arm();
+  const live=[...toastBox.children].filter(c=>!c.classList.contains("load")&&c!==el);
+  while(live.length>3) live.shift().remove();
+  return {close,update:(t,o2)=>toast(t==null?title:t,Object.assign({},o,o2))};
+}
+/* a long task keeps one "working" toast that is updated, then replaced by the result */
+let busyT=null;
+function busyOn(title,text){busyT=toast(title,{type:"load",id:"busy",text})}
+function busyOff(){if(busyT){busyT.close();busyT=null}}
+/* confirm box for actions that cannot be undone */
+function confirmBox(o){
+  return new Promise(res=>{
+    const d=$("cfm"); let val=false;
+    $("cfmT").textContent=o.title; $("cfmM").textContent=o.text;
+    $("cfmYes").textContent=o.ok||"Confirm"; $("cfmNo").textContent=o.cancel||"Cancel";
+    $("cfmYes").classList.toggle("danger",!!o.danger); $("cfmYes").classList.toggle("primary",!o.danger);
+    const fin=()=>{d.removeEventListener("close",fin);res(val)};
+    d.addEventListener("close",fin);
+    $("cfmYes").onclick=()=>{val=true;d.close()};
+    $("cfmNo").onclick=()=>{val=false;d.close()};
+    d.showModal(); $("cfmNo").focus();
+  });
+}
 let S=Object.assign({},DEF,store.get("pnpcarol.settings",{}));
 let OVR=store.get("pnpcarol.override",{});
 let CM=store.get("pnpcarol.cm",{});
@@ -383,7 +797,8 @@ function saveCM(){
   if(store.set("pnpcarol.cm",CM)) return true;
   Object.keys(CM).forEach(id=>{if(id!==hiVid){CM[id].det=0;CM[id].items.forEach(it=>{if(!it[5]){it[6]="";it[7]=""}})}});
   if(store.set("pnpcarol.cm",CM)) return true;
-  warn="Browser storage is full, so comment counts may not be saved. Back up your data in Settings and clear old site data.";
+  warn="Browser storage is full, so comment counts may not be saved. Use Back up data in the menu, then clear old site data.";
+  toast("Browser storage is full",{type:"warn",text:"Comment counts may not be saved. Back up your data, then clear old site data.",id:"storefull",ms:10000,action:{label:"Back up now",fn:()=>go("bak")}});
   return false;
 }
 const CMV=2; /* bump when the spam rules change, so saved comments are counted again */
@@ -623,6 +1038,39 @@ function needFor(me,above,key,rows){
   return lo;
 }
 
+/* ---------- navigation ---------- */
+const PAGES={dash:"Dashboard",rank:"Ranking",chg:"Changes",rev:"Comment review",chk:"Data check",set:"Settings",bak:"Back up data"};
+const SYS={set:1,bak:1}; /* pages that work before any data has loaded */
+let page="dash",lastBy=[];
+/* p = page, keepScroll = do not jump to top, fromHash = came from the address bar or first load, force = skip the unsaved-changes check */
+function go(p,keepScroll,fromHash,force){
+  if(!PAGES[p]) p="dash";
+  if(!force&&page==="set"&&p!=="set"&&setDirty){
+    confirmBox({title:"Leave without saving?",text:"You have unsaved changes in Settings. If you leave now they will be lost.",ok:"Discard changes",cancel:"Keep editing",danger:true}).then(ok=>{
+      if(ok) go(p,keepScroll,fromHash,true);
+      else if(fromHash){try{history.pushState(null,"","#set")}catch(e){}}
+    });
+    return;
+  }
+  page=p;
+  document.querySelectorAll(".pg").forEach(s=>s.classList.toggle("on",s.id==="pg-"+p));
+  document.querySelectorAll(".ni[data-go]").forEach(b=>{const on=b.dataset.go===p;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  $("ttl").textContent=PAGES[p];
+  document.title=PAGES[p]+" - PNP Online Christmas Carol 2026";
+  document.body.classList.remove("nav-open");
+  document.body.classList.toggle("sys",!!SYS[p]); document.body.classList.toggle("sb-on",p==="set");
+  try{
+    if(fromHash){if(location.hash!=="#"+p) history.replaceState(null,"","#"+p)}
+    else if(location.hash!=="#"+p) history.pushState(null,"","#"+p);
+  }catch(e){ if(!fromHash){try{location.hash=p}catch(e2){}} }
+  if(p==="set") fillForm();
+  if(p==="bak") renderBackup();
+  showView();
+  if(!keepScroll){window.scrollTo(0,0);try{$("ttl").focus({preventScroll:true})}catch(e){}}
+}
+window.addEventListener("hashchange",()=>{const h=(location.hash||"").slice(1); if(h!==page) go(h,true,true)});
+const I=n=>'<svg class="i"><use href="#i-'+n+'"/></svg>';
+
 /* ---------- render ---------- */
 function chip(d,partial,base){
   if(d==null) return '<span class="chip nil">-</span>';
@@ -630,12 +1078,14 @@ function chip(d,partial,base){
   const tip=partial&&base?' title="Counted from the first saved snapshot, '+Math.round((Date.now()-base.s.t)/60000)+' min ago"':"";
   return '<span class="chip'+(d<0?' neg':'')+(partial?' part':'')+'"'+tip+'>'+(d>0?"+":"")+fmt(d)+'</span>';
 }
+const dtx=(d,part)=>d==null?'<span class="d nil">-</span>':'<span class="d '+(d>0?"up":d<0?"dn":"nil")+(part?" part":"")+'">'+(d>0?"+":"")+fmt(d)+'</span>';
 function renderHealth(src){
-  const box=$("hp"); if(!box) return;
+  const box=$("hp"), al=$("alert");
   const bad=src.filter(e=>!isDemo(e)&&(e.gone||e.cOff||e.err));
-  box.hidden=!bad.length; if(!bad.length){box.innerHTML="";return}
+  box.hidden=!bad.length;
+  if(!bad.length){box.innerHTML="";al.hidden=true;return 0}
   const d=t=>t?new Date(t).toLocaleDateString("en-PH",{month:"short",day:"numeric"}):"";
-  box.innerHTML='<div class="hph"><b>Data check</b><span>YouTube could not give some videos in full. Their last saved numbers stay in the ranking, so nothing drops to zero.</span></div>'+
+  box.innerHTML='<div class="hph"><b>Videos YouTube could not give in full</b><span>Their last saved numbers stay in the ranking, so nothing drops to zero.</span></div>'+
     bad.map(e=>{
       const k=KN.v[e.id]||{};
       const what=e.gone?"Removed, private or deleted on YouTube"+(e.gone?" ("+d(e.gone)+")":""):e.cOff?"Comments are turned off":"Comments could not be refreshed: "+esc(e.err);
@@ -643,107 +1093,200 @@ function renderHealth(src){
       return '<div class="hpi"><span class="tag '+(e.gone?"sp":"du")+'">'+esc(e.unit||"?")+'</span><div><b>'+what+'</b><small>'+esc(e.title)+'. '+keep+'.</small></div>'+
         (e.gone?'<button class="btn ghost" data-forget="'+esc(e.id)+'" title="Remove it from the ranking">Stop tracking</button>':'')+'</div>';
     }).join("");
+  const u=esc(bad[0].unit||"A");
+  const long=bad.length>1?bad.length+" videos need attention. Their last saved numbers are still counted.":
+    bad[0].gone?"the "+u+" video was removed on YouTube. Its last saved numbers are still counted.":
+    bad[0].cOff?"comments are off on the "+u+" video. Its last saved count is still used.":
+    "the comments of the "+u+" video could not be refreshed. Its last saved count is used.";
+  const short=bad.length>1?bad.length+" videos need attention.":bad[0].gone?u+" video removed. Last saved numbers kept.":bad[0].cOff?u+" comments off. Last count kept.":u+" comments not refreshed.";
+  al.innerHTML=I("alert")+'<p><span class="long"><b>Data check:</b> '+long+'</span><span class="short">'+short+'</span></p><button class="btn" data-go="chk">Review</button>';
+  al.hidden=false;
+  return bad.length;
 }
 $("hp").onclick=ev=>{
   const b=ev.target.closest("[data-forget]"); if(!b) return;
-  delete KN.v[b.dataset.forget]; saveKnown();
-  entries=entries.filter(e=>e.id!==b.dataset.forget); render(entries);
+  const id=b.dataset.forget, k=KN.v[id], obj=entries.find(e=>e.id===id);
+  delete KN.v[id]; saveKnown();
+  entries=entries.filter(e=>e.id!==id); render(entries);
+  toast("Stopped tracking this video",{type:"ok",text:obj?obj.title:"",id:"forget",
+    action:{label:"Undo",fn:()=>{if(k)KN.v[id]=k;saveKnown();if(obj)entries.push(obj);render(entries);toast("Tracking restored",{type:"info",id:"forget"})}}});
 };
 function showView(){
-  const has=mode!=="idle";
-  $("empty").hidden=has; $("content").hidden=!has;
+  const has=mode!=="idle", sys=!!SYS[page];
+  $("empty").hidden=has||sys; $("content").hidden=!has||sys;
   const L=$("live");
   L.className="live"+(mode==="live"?" on":mode==="sample"?" sample":"");
   const t=lastUpdate?new Date(lastUpdate).toLocaleTimeString("en-PH",{hour:"numeric",minute:"2-digit"}):"";
   $("liveT").textContent=mode==="live"?"Live, updated "+t:mode==="sample"?"Sample data":"Not connected";
+  $("liveS").textContent=mode==="live"?t:mode==="sample"?"Sample":"Offline";
+  if(!has){$("bdRev").hidden=true;$("bdChk").hidden=true}
 }
+
+/* table rows shared by the dashboard preview and the full ranking */
+function trow(r,pos,x){
+  const e=r.e, me=r.ab===S.hi, dash='<span class="none">-</span>';
+  const flag=e&&e.gone?'<i class="flag">Removed</i>':e&&e.cOff?'<i class="flag">Comments off</i>':e&&e.err?'<i class="flag">Not refreshed</i>':"";
+  const link=e?'<a class="watch" target="_blank" rel="noopener" href="'+(isDemo(e)?"#":"https://www.youtube.com/watch?v="+e.id)+'">Watch</a>':'<span class="none">No video yet</span>';
+  const ctip=(!e||isDemo(e)||S.cmMode==="raw")?"":("Raw "+fmt(r.craw)+", counted "+(pending(e)?"still loading":fmt(r.c)));
+  return '<tr'+(me?' class="me"':'')+'><td class="c-pos">#'+pos+'</td>'+
+    '<td class="c-unit"><b>'+r.ab+'</b>'+(me?'<i class="hl">Highlighted</i>':'')+flag+'<span class="nm">'+esc(r.name.replace(/^PNP /,""))+'</span>'+
+      '<small class="msub">'+(e?fmt(r.v)+' views · '+fmt(r.c)+' comments'+(isDemo(e)?'':' · <a class="watch" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+e.id+'">Watch</a>'):'No video yet')+'</small></td>'+
+    '<td>'+(e?'<span class="cell"><span class="v">'+fmt(r.v)+'</span><span class="rk2">'+x.rk(r.vr)+'</span></span>':dash)+'</td>'+
+    '<td class="h-likes">'+(e?'<span class="cell"><span class="v">'+fmt(r.l)+'</span>'+(r.dl?'<span class="rk2">'+dtx(r.dl,r.pv)+'</span>':'')+'</span>':dash)+'</td>'+
+    '<td>'+(e?'<span class="cell"><span class="v'+(pending(e)?' pend':'')+'" title="'+ctip+'">'+fmt(r.c)+'</span><span class="rk2">'+x.rk(r.cr)+'</span></span>':dash)+'</td>'+
+    '<td class="h-est est">'+r.ev.toFixed(2)+'%</td><td class="h-est est">'+r.ec.toFixed(2)+'%</td>'+
+    '<td class="c-score" title="Views '+r.ev.toFixed(2)+'% + comments '+r.ec.toFixed(2)+'%"><b>'+r.et.toFixed(2)+'%</b><div class="track"><i style="width:'+(r.et/x.maxEt*100).toFixed(1)+'%"></i></div></td>'+
+    '<td>'+(e&&(r.dv!=null||r.dc!=null)?dtx(r.dv,r.pv)+' <span class="chg-c">·</span> '+dtx(r.dc,r.pc):dash)+'</td>'+
+    '<td>'+link+'</td></tr>';
+}
+function tableHtml(list,x,emptyMsg){
+  const head='<table class="tbl rk"><thead><tr><th class="c-pos">Rank</th><th class="c-unit">Unit</th>'+
+    '<th>Views<small>and rank</small></th><th class="h-likes">Likes<small>'+S.hV+'h change</small></th>'+
+    '<th>'+(S.cmMode==="raw"?"Comments":"Valid comments")+'<small>and rank</small></th>'+
+    '<th class="h-est">Views score<small>'+S.wV+'% max</small></th><th class="h-est">Comments score<small>'+S.wC+'% max</small></th>'+
+    '<th class="c-score">Score<small>'+(+S.wV + +S.wC)+'% max</small></th>'+
+    '<th>Change<small>views '+S.hV+'h, comments '+S.hC+'h</small></th><th></th></tr></thead><tbody>';
+  return head+(list.map(o=>trow(o.r,o.pos,x)).join("")||'<tr><td colspan="10" class="none" style="text-align:center;padding:28px">'+emptyMsg+'</td></tr>')+'</tbody></table>';
+}
+
+/* ---------- unit picker (highlighted unit) ---------- */
+function fillPick(){
+  const q=$("pickQ").value.trim().toLowerCase();
+  const by={}; lastBy.forEach(r=>by[r.ab]=r);
+  const list=UNITS.map(([ab,name],idx)=>({ab,name,r:by[ab],idx}))
+    .filter(u=>!q||u.ab.toLowerCase().includes(q)||u.name.toLowerCase().includes(q))
+    .sort((a,b)=>((a.r&&a.r.e?a.r.pos:1000+a.idx)-(b.r&&b.r.e?b.r.pos:1000+b.idx)));
+  $("pickL").innerHTML=list.map(u=>'<li role="presentation"><button type="button" role="option" aria-selected="'+(u.ab===S.hi)+'" data-ab="'+u.ab+'">'+
+    (u.ab===S.hi?'<svg class="i ck"><use href="#i-check"/></svg>':'<span class="ck"></span>')+'<b>'+u.ab+'</b><span class="nm">'+esc(u.name.replace(/^PNP /,""))+'</span><em>'+(u.r&&u.r.e?"#"+u.r.pos:"No video")+'</em></button></li>').join("")||'<li class="nomatch">No unit matches.</li>';
+}
+function openPick(){
+  $("pop").hidden=false; $("pickB").setAttribute("aria-expanded","true");
+  $("pickQ").value=""; $("pickQ").placeholder="Search "+UNITS.length+" units"; fillPick();
+  const s=$("pickL").querySelector('[aria-selected="true"]'); if(s) s.scrollIntoView({block:"nearest"});
+  $("pickQ").focus();
+}
+function closePick(focus){
+  $("pop").hidden=true; $("pickB").setAttribute("aria-expanded","false"); if(focus) $("pickB").focus();
+}
+function pickUnit(ab){
+  closePick(true);
+  if(ab===S.hi) return;
+  S.hi=ab; store.set("pnpcarol.settings",S); revFilter="bad"; revLimit=60;
+  if(mode==="sample") render(demo);
+  else if(mode==="live") render(entries);
+  const row=lastBy.find(x=>x.ab===ab), rec=row&&row.e&&CM[row.e.id];
+  const need=mode==="live"&&row&&row.e&&!row.e.gone&&!row.e.cOff&&!row.e.hold&&S.cmMode!=="raw"&&!(rec&&rec.det);
+  toast(ab+" is now highlighted",{type:"ok",text:row&&row.e?"Rank #"+row.pos+" of "+UNITS.length+(need?". Loading its comments for review.":"."):"No video found for this unit yet.",id:"pick"});
+  if(mode==="live"&&S.cmMode!=="raw"){ if(need) syncWithToast("Loading comments for "+ab); else syncAll() } /* loads the full comment list of the newly highlighted unit */
+}
+$("pickB").onclick=()=>{ $("pop").hidden?openPick():closePick() };
+$("pickQ").oninput=fillPick;
+$("pickL").onclick=ev=>{const b=ev.target.closest("[data-ab]"); if(b) pickUnit(b.dataset.ab)};
+$("pop").onkeydown=ev=>{
+  const bs=[...$("pickL").querySelectorAll("button")], i=bs.indexOf(document.activeElement);
+  if(ev.key==="Escape"){ev.preventDefault();closePick(true)}
+  else if(ev.key==="ArrowDown"){ev.preventDefault();(bs[i+1]||bs[0])&&(bs[i+1]||bs[0]).focus()}
+  else if(ev.key==="ArrowUp"){ev.preventDefault();if(i>0)bs[i-1].focus();else $("pickQ").focus()}
+  else if(ev.key==="Enter"&&document.activeElement===$("pickQ")&&bs.length){ev.preventDefault();pickUnit(bs[0].dataset.ab)}
+};
+document.addEventListener("click",ev=>{ if(!$("pop").hidden&&!ev.target.closest(".pick")) closePick() });
+
 function render(src){
   showView();
   if(mode==="idle") return;
   const {rows,byScore,extra,bV,bC}=buildRows(src);
-  lastRows=rows; renderHealth(src);
-  $("hViews").innerHTML="Views<small>rank and "+S.hV+"h change</small>";
-  $("hLikes").innerHTML="Likes<small>"+S.hV+"h change</small>";
-  $("hComm").innerHTML=(S.cmMode==="raw"?"Comments":"Valid comments")+"<small>rank and "+S.hC+"h change</small>";
-  $("hEV").innerHTML="Views score<small>"+S.wV+"% max</small>";
-  $("hEC").innerHTML="Comments score<small>"+S.wC+"% max</small>";
-  $("hET").innerHTML="Total score<small>"+(+S.wV + +S.wC)+"% max</small>";
+  lastRows=rows; lastBy=byScore;
+  const nBad=renderHealth(src);
   const maxEt=Math.max(0.0001,...rows.map(r=>r.et));
-  const rk=x=>x?"#"+x.r+(x.tie?"T":""):"";
-  const q=query.trim().toLowerCase();
-  const shown=rows.map((r,i)=>({r,i})).filter(({r})=>!q||r.name.toLowerCase().includes(q)||r.ab.toLowerCase().includes(q));
-  $("rows").innerHTML=shown.map(({r,i})=>{
-    const cls=(r.ab===S.hi?"me ":"")+(sortKey==="et"&&i<3&&r.e?"top3":"");
-    const link=r.e?'<a class="watch" target="_blank" rel="noopener" href="'+(r.e.id.startsWith("demo")?"#":"https://www.youtube.com/watch?v="+r.e.id)+'">Watch</a>':'<span class="none">No video yet</span>';
-    const cV=r.e?'<span class="cell"><span class="v">'+fmt(r.v)+'</span><span class="rk">'+rk(r.vr)+'</span>'+chip(r.dv,r.pv,bV)+'</span>':'<span class="none">-</span>';
-    const cL=r.e?'<span class="cell"><span class="v">'+fmt(r.l)+'</span>'+chip(r.dl,r.pv,bV)+'</span>':'<span class="none">-</span>';
-    const ctip=(!r.e||isDemo(r.e)||S.cmMode==="raw")?"":("Raw "+fmt(r.craw)+", counted "+(pending(r.e)?"still loading":fmt(r.c)));
-    const cC=r.e?'<span class="cell"><span class="v'+(pending(r.e)?' pend':'')+'" title="'+ctip+'">'+fmt(r.c)+'</span><span class="rk">'+rk(r.cr)+'</span>'+chip(r.dc,r.pc,bC)+'</span>':'<span class="none">-</span>';
-    return '<tr class="'+cls.trim()+'"><td class="pos-n">'+(i+1)+'</td>'+
-      '<td class="unit"><b>'+esc(r.name.replace(/^PNP /,""))+'</b><span>'+r.ab+'</span>'+(r.e&&r.e.gone?'<i class="flag">Removed</i>':r.e&&r.e.cOff?'<i class="flag">Comments off</i>':r.e&&r.e.err?'<i class="flag">Not refreshed</i>':'')+'</td>'+
-      '<td class="r">'+cV+'</td><td class="r h-likes">'+cL+'</td><td class="r">'+cC+'</td>'+
-      '<td class="r est h-est">'+r.ev.toFixed(2)+'%</td><td class="r est h-est">'+r.ec.toFixed(2)+'%</td>'+
-      '<td class="score" title="Views '+r.ev.toFixed(2)+'% + comments '+r.ec.toFixed(2)+'%"><b>'+r.et.toFixed(2)+'%</b><div class="track"><i style="width:'+(r.et/maxEt*100).toFixed(1)+'%"></i></div></td>'+
-      '<td>'+link+'</td></tr>';
-  }).join("")||'<tr><td colspan="9" class="none" style="text-align:center;padding:28px">No unit matches "'+esc(query)+'".</td></tr>';
-
-  // stats
+  const rkf=x=>x?"#"+x.r+(x.tie?"T":""):"";
+  const x={maxEt,rk:rkf};
   const withV=rows.filter(r=>r.e);
   const sum=k=>withV.reduce((a,r)=>a+r[k],0);
-  const sumD=k=>{const a=withV.filter(r=>r[k]!=null); return a.length?a.reduce((x,r)=>x+r[k],0):null};
+  const sumD=k=>{const a=withV.filter(r=>r[k]!=null); return a.length?a.reduce((s,r)=>s+r[k],0):null};
   const lead=byScore[0], second=byScore[1], me=byScore.find(r=>r.ab===S.hi);
   const cw=S.cmMode==="raw"?"comments":"valid comments";
-  const trend=(d,hrs)=>(d==null||d===0)?"":'<small class="up">'+(d>0?"+":"")+fmt(d)+' in '+hrs+'h</small>';
-  const tile=(label,val,sub,cls)=>'<div class="stat'+(cls?" "+cls:"")+'"><span>'+label+'</span><b>'+val+'</b>'+(sub||"")+'</div>';
-  let hero="";
+
+  /* ranking page */
+  const q=query.trim().toLowerCase();
+  const shown=rows.map((r,i)=>({r,pos:i+1})).filter(({r})=>!q||r.name.toLowerCase().includes(q)||r.ab.toLowerCase().includes(q));
+  $("rankT").innerHTML=tableHtml(shown,x,'No unit matches "'+esc(query)+'".');
+  $("rankN").textContent=UNITS.length+" units";
+
+  /* dashboard preview: the top two and the units around the highlighted one */
+  const want=new Set([1,2]); if(me){[me.pos-1,me.pos,me.pos+1].forEach(p=>want.add(p))}
+  $("prevT").innerHTML=tableHtml(byScore.filter(r=>want.has(r.pos)).map(r=>({r,pos:r.pos})),x,"No units yet.");
+  $("prevN").textContent=UNITS.length+" units";
+  $("prevAll").textContent="Show all "+UNITS.length+" units";
+
+  /* highlighted unit */
+  $("pickAb").textContent=S.hi;
+  const hu=UNITS.find(u=>u[0]===S.hi); $("pickNm").textContent=hu?hu[1].replace(/^PNP /,""):"";
+  fillPick();
   if(me&&withV.length){
     const above=byScore[me.pos-2];
-    let gaps="",need="";
-    if(!above){
-      gaps='<div class="gaps"><div><b>'+(second?(me.et-second.et).toFixed(2):"-")+'</b><span>points ahead of '+(second?esc(second.ab):"the next unit")+'</span></div></div>';
-    }else{
-      const g=[[(above.et-me.et).toFixed(2),"points behind "+esc(above.ab)+" (#"+above.pos+")"]];
-      if(above!==lead) g.push([(lead.et-me.et).toFixed(2),"points behind the leader, "+esc(lead.ab)]);
-      gaps='<div class="gaps">'+g.map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("")+'</div>';
-      const block=(t,tag)=>{
-        const nv=needFor(me,t,"v",rows), nc=needFor(me,t,"c",rows), opts=[];
-        if(nv!=null) opts.push('<span class="opt"><b>+'+fmt(nv)+'</b> views</span>');
-        if(nc!=null) opts.push('<span class="opt"><b>+'+fmt(nc)+'</b> '+cw+'</span>');
-        return '<div class="nb"><div class="need-h">To pass '+esc(t.ab)+tag+'</div>'+
-          (opts.length?'<div class="opts">'+opts.join('<span class="or">or</span>')+'</div>':'<p>It takes a mix of more views and more '+cw+'.</p>')+'</div>';
-      };
-      need='<div class="need">'+block(above,above===lead?" (leader)":" (#"+above.pos+")")+(above!==lead?block(lead," (leader)"):"")+
-        '<p>Estimates, if the other units stay as they are.</p></div>';
-    }
+    $("heroA").innerHTML='<div class="hs"><div class="bigrank">#'+me.pos+'<i>of '+UNITS.length+'</i></div><div class="sc"><b>'+me.et.toFixed(2)+'%</b><span>total score</span></div></div>'+
+      '<div class="track"><i style="width:'+(me.et/Math.max(lead.et,0.0001)*100).toFixed(1)+'%"></i></div>';
     const showRaw=me.e&&!isDemo(me.e)&&S.cmMode!=="raw";
-    const pill=(x,what)=>x?'<i class="mrk" title="Rank by '+what+' among '+withV.length+' units'+(x.tie?', tied':'')+'">'+rk(x)+'</i>':'';
-    const mini=me.e?'<div class="mini"><div><span>Views'+pill(me.vr,"views")+'</span><b>'+fmt(me.v)+'</b></div>'+
-      '<div><span>'+(S.cmMode==="raw"?"Comments":"Valid comments")+(pending(me.e)?'':pill(me.cr,S.cmMode==="raw"?"comments":"valid comments"))+'</span><b>'+fmt(me.c)+'</b>'+
-      (me.e.gone||me.e.cOff?'<small>'+(me.e.gone?'video unavailable':'comments off')+', last saved</small>':showRaw?'<small>'+(pending(me.e)?"counting valid comments...":fmt(me.craw)+" raw")+'</small>':'')+'</div></div>'
-      :'<div class="mini"><div><span>Status</span><b>No video yet</b></div></div>';
-    hero='<div class="hero"><div><div class="hero-top"><span>'+esc(S.hi)+' standing<small>'+esc(me.name.replace(/^PNP /,""))+'</small></span><em>#'+me.pos+'<i> of '+UNITS.length+'</i></em></div>'+
-      '<div class="hero-score"><b>'+me.et.toFixed(2)+'%</b><span>total score</span></div>'+
-      '<div class="track"><i style="width:'+(me.et/Math.max(lead.et,0.0001)*100).toFixed(1)+'%"></i></div></div>'+'<div>'+mini+gaps+'</div>'+need+'</div>';
+    const pill=(r,what)=>r?'<i class="pill" title="Rank by '+what+' among '+withV.length+' units'+(r.tie?', tied':'')+'">'+rkf(r)+'</i>':'';
+    let gaps="";
+    if(!above) gaps='<div><b>'+(second?(me.et-second.et).toFixed(2):"-")+'</b> <span>points ahead of '+(second?esc(second.ab):"the next unit")+'</span></div>';
+    else{
+      gaps='<div><b>'+(above.et-me.et).toFixed(2)+'</b> <span>points behind '+esc(above.ab)+' (#'+above.pos+')</span></div>';
+      if(above!==lead) gaps+='<div><b>'+(lead.et-me.et).toFixed(2)+'</b> <span>points behind '+esc(lead.ab)+' (leader)</span></div>';
+    }
+    const rawTx=me.e&&(me.e.gone||me.e.cOff?(me.e.gone?'video unavailable':'comments off')+', last saved':showRaw?(pending(me.e)?"counting valid comments...":fmt(me.craw)+" raw"):"");
+    $("heroB").innerHTML=(me.e?'<div class="vc"><div><span class="lb">Views</span><b>'+fmt(me.v)+'</b><span class="sub">'+pill(me.vr,"views")+'</span></div>'+
+      '<div><span class="lb">'+(S.cmMode==="raw"?"Comments":"Valid comments")+'</span><b>'+fmt(me.c)+'</b><span class="sub">'+(pending(me.e)?'':pill(me.cr,cw))+(rawTx?'<small>'+rawTx+'</small>':'')+'</span></div></div>'
+      :'<div class="vc"><div><span class="lb">Status</span><b>No video yet</b></div></div>')+'<div class="gaps">'+gaps+'</div>';
+    const block=(t,tag)=>{
+      const nv=needFor(me,t,"v",rows), nc=needFor(me,t,"c",rows), opts=[];
+      if(nv!=null) opts.push('<span class="opt"><b>+'+fmt(nv)+'</b> views</span>');
+      if(nc!=null) opts.push('<span class="opt"><b>+'+fmt(nc)+'</b> '+cw+'</span>');
+      return '<div class="nb"><div class="need-h">To pass '+esc(t.ab)+tag+'</div>'+
+        (opts.length?'<div class="opts">'+opts.join("")+'</div>':'<p>It takes a mix of more views and more '+cw+'.</p>')+'</div>';
+    };
+    $("heroC").innerHTML=above?'<div class="nbs">'+block(above,above===lead?" (leader)":" (#"+above.pos+")")+(above!==lead?block(lead," (leader)"):"")+'</div><p class="note">Estimates, if the other units stay as they are.</p>'
+      :'<div class="nb"><div class="need-h">Leading the contest</div><p>'+esc(S.hi)+' is first by score. Keep adding views and '+cw+' to stay ahead.</p></div>';
+  }else{
+    $("heroA").innerHTML=""; $("heroB").innerHTML='<p class="none">No videos found yet.</p>'; $("heroC").innerHTML="";
   }
-  $("stats").className="stats"+(hero?"":" nohero");
-  $("stats").innerHTML=hero+
+
+  /* changes page */
+  const tile=(label,val,sub)=>'<div class="stat card"><span>'+label+'</span><b>'+val+'</b>'+(sub||"")+'</div>';
+  const trend=(d,hrs)=>(d==null||d===0)?"":'<small class="up">'+(d>0?"+":"")+fmt(d)+' in '+hrs+'h</small>';
+  $("stats").innerHTML=
     tile("Units with an entry",withV.length+'<i> of '+UNITS.length+'</i>','<small>Videos found on the channel</small>')+
     tile("Total views",fmt(sum("v")),trend(sumD("dv"),S.hV))+
     tile("Total likes",fmt(sum("l")),trend(sumD("dl"),S.hV))+
     tile(S.cmMode==="raw"?"Total comments":"Valid comments",fmt(sum("c")),trend(sumD("dc"),S.hC))+
-    (withV.length?tile("Leading the contest",esc(lead.ab)+'<i> '+lead.et.toFixed(2)+'%</i>','<small>'+esc(lead.name.replace(/^PNP /,""))+(second?", "+(lead.et-second.et).toFixed(2)+" points ahead of "+esc(second.ab):"")+'</small>',"wide"):"");
+    (withV.length?tile("Leading the contest",esc(lead.ab)+'<i> '+lead.et.toFixed(2)+'%</i>','<small>'+esc(lead.name.replace(/^PNP /,""))+(second?", "+(lead.et-second.et).toFixed(2)+" points ahead of "+esc(second.ab):"")+'</small>'):"");
+  const chg=withV.slice().sort((a,b)=>(b.dv==null?-1e15:b.dv)-(a.dv==null?-1e15:a.dv)||a.idx-b.idx);
+  $("chgT").innerHTML='<table class="tbl"><thead><tr><th>Unit</th><th>Views<small>'+S.hV+'h change</small></th><th>Likes<small>'+S.hV+'h change</small></th><th>'+(S.cmMode==="raw"?"Comments":"Valid comments")+'<small>'+S.hC+'h change</small></th></tr></thead><tbody>'+
+    (chg.map(r=>'<tr'+(r.ab===S.hi?' class="me"':'')+'><td class="c-unit"><b>'+r.ab+'</b><span class="nm">'+esc(r.name.replace(/^PNP /,""))+'</span></td><td>'+chip(r.dv,r.pv,bV)+'</td><td>'+chip(r.dl,r.pv,bV)+'</td><td>'+chip(r.dc,r.pc,bC)+'</td></tr>').join("")||'<tr><td colspan="4" class="none" style="text-align:center;padding:28px">No units yet.</td></tr>')+'</tbody></table>';
+  $("chgN").textContent="most views gained first";
+  $("chgF").textContent="YouTube only gives current totals, so changes are measured against the numbers saved in this browser. Changes in italics are partial: not enough history has been saved yet, so they count from the first saved snapshot.";
 
-  // unassigned
+  /* data check page: videos not assigned to a unit */
   $("unm").hidden=!extra.length;
   if(extra.length){
     $("unmT").textContent=extra.length+" video"+(extra.length>1?"s":"")+" not assigned to a unit";
     const opts='<option value="">Ignore this video</option>'+UNITS.map(u=>'<option value="'+u[0]+'">'+u[0]+" - "+esc(u[1])+"</option>").join("");
     $("unmB").innerHTML=extra.map(e=>'<p><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+e.id+'">'+esc(e.title)+'</a> <span class="none">('+fmt(e.v)+' views)</span><br><select data-id="'+e.id+'" aria-label="Assign to unit">'+opts+'</select></p>').join("");
-    $("unmB").querySelectorAll("select").forEach(s=>s.onchange=()=>{OVR[s.dataset.id]=s.value||"__none";store.set("pnpcarol.override",OVR);render(mode==="sample"?demo:entries)});
+    $("unmB").querySelectorAll("select").forEach(s=>s.onchange=()=>{
+      const id=s.dataset.id, was=OVR[id], vid=extra.find(x=>x.id===id);
+      OVR[id]=s.value||"__none"; store.set("pnpcarol.override",OVR); rerender();
+      toast(s.value?"Video assigned to "+s.value:"Video ignored",{type:"ok",text:vid?vid.title:"",id:"assign",
+        action:{label:"Undo",fn:()=>{if(was===undefined)delete OVR[id];else OVR[id]=was;store.set("pnpcarol.override",OVR);rerender();toast("Change undone",{type:"info",id:"assign"})}}});
+    });
   }
-  $("how").textContent="Views score is "+S.wV+"% times a unit's views divided by the highest views. Comments score is "+S.wC+"% times a unit's "+(S.cmMode==="raw"?"comments":"valid comments")+" divided by the highest. "+(S.cmMode==="raw"?"Comments are the raw YouTube total.":S.cmMode==="account"?"Following the contest rule, each account counts once however many times it comments, the same text from different accounts counts separately, and all spam (promo links and promo phrases) counts once.":"Identical comments count once and all spam (promo links and promo phrases) counts once.")+" YouTube does not reveal who follows the channel, so followers cannot be checked directly. Likes are shown but not scored. Changes shown in italics are partial: not enough history has been saved yet, so they count from the first snapshot stored in this browser.";
+  $("chkOk").hidden=!!(nBad||extra.length);
+  const nChk=nBad+extra.length; $("bdChk").textContent=nChk; $("bdChk").hidden=!nChk;
+  bakBadge();
+
+  $("how").textContent="Views score is "+S.wV+"% times a unit's views divided by the highest views. Comments score is "+S.wC+"% times a unit's "+(S.cmMode==="raw"?"comments":"valid comments")+" divided by the highest. "+(S.cmMode==="raw"?"Comments are the raw YouTube total.":S.cmMode==="account"?"Following the contest rule, each account counts once however many times it comments, the same text from different accounts counts separately, and all spam (promo links and promo phrases) counts once.":"Identical comments count once and all spam (promo links and promo phrases) counts once.")+" YouTube does not reveal who follows the channel, so followers cannot be checked directly. Likes are shown but not scored.";
   renderReview();
 }
+
 
 /* ---------- comment review panel (follows the highlighted unit) ---------- */
 let revFilter="bad",revLimit=60;
@@ -792,13 +1335,15 @@ function reviewBody(items,e){
 }
 function renderReview(){
   const box=$("rev"); if(!box) return;
-  if(mode==="idle"||S.cmMode==="raw"){box.hidden=true;return}
+  if(mode==="idle"||S.cmMode==="raw"){box.hidden=true;$("revOff").hidden=mode==="idle";$("bdRev").hidden=true;return}
+  $("revOff").hidden=true;
   box.hidden=false;
   const row=lastRows.find(r=>r.ab===S.hi), e=row&&row.e;
   const rec=e&&!isDemo(e)?CM[e.id]:null;
   const items=!e?null:mode==="sample"?DEMO_REV:(rec&&rec.det?rec.items:null);
+  const nb=items?evalItems(items).filter(s=>s!=="ok").length:0; $("bdRev").textContent=fmt(nb); $("bdRev").hidden=!nb;
   const old=box.querySelector(".rvlist"), top=old?old.scrollTop:0;
-  const head='<div class="rvh"><div><h3>Comment review: '+esc(S.hi)+'</h3><p>'+(row?esc(row.name.replace(/^PNP /,"")):"")+'</p></div><small class="rvhint">Follows the highlighted unit in Settings</small></div>';
+  const head='<div class="rvh"><div><h3>Comment review: '+esc(S.hi)+'</h3><p>'+(row?esc(row.name.replace(/^PNP /,"")):"")+'</p></div><small class="rvhint">Follows the highlighted unit on the Dashboard</small></div>';
   box.innerHTML=head+(!e?'<p class="rvmsg">'+esc(S.hi)+' has no video yet, so there are no comments to review.</p>':
     !items?(e.hold?'<p class="rvmsg">YouTube is not giving the comments of this video right now, and none were saved earlier.</p>':'<p class="rvmsg">Loading the comments of '+esc(S.hi)+'. This runs once for each unit you review.</p>'):
       (e.cOff||e.gone?'<p class="rvmsg">Comments are off or the video is gone, so this is the last saved list. You can still review it.</p>':'')+reviewBody(items,e));
@@ -809,16 +1354,33 @@ $("rev").onclick=ev=>{
   if(f){revFilter=f.dataset.f;revLimit=60;renderReview();const nb=$("rev").querySelector('[data-f="'+revFilter+'"]');if(nb)nb.focus();return}
   if(ev.target.closest("[data-more]")){revLimit+=60;renderReview();return}
   const b=ev.target.closest("[data-act]"); if(!b) return;
-  const id=+b.dataset.id;
-  if(b.dataset.act==="reset") delete OVC[id]; else OVC[id]=b.dataset.act==="spam"?1:0;
+  const id=+b.dataset.id, act=b.dataset.act, prev=OVC[id];
+  if(act==="reset") delete OVC[id]; else OVC[id]=act==="spam"?1:0;
   store.set("pnpcarol.cmo",OVC);
-  render(mode==="sample"?demo:entries);
+  rerender();
+  const row=lastRows.find(r=>r.ab===S.hi);
+  toast(act==="spam"?"Comment marked as spam":act==="valid"?"Comment marked as valid":"Back to the automatic result",
+    {type:"ok",text:row&&row.e?S.hi+" now has "+fmt(row.c)+" valid comments.":"",id:"rvact",
+     action:{label:"Undo",fn:()=>{if(prev===undefined)delete OVC[id];else OVC[id]=prev;store.set("pnpcarol.cmo",OVC);rerender();toast("Change undone",{type:"info",id:"rvact"})}}});
 };
 /* ---------- actions ---------- */
-function setStatus(m,err){const s=$("status");s.textContent=m||"";s.className=err?"err":""}
-async function refresh(){
-  if(!S.apiKey){setStatus("Add your YouTube API key in Settings to load live data.",true);return}
+function setStatus(m,err){const s=$("status");s.textContent=m||"";s.className=err?"err":"";if(busyT&&m&&!err) busyT.update(null,{text:m})}
+const rerender=()=>render(mode==="sample"?demo:entries);
+function goKey(){go("set");setTimeout(()=>{const k=$("sKey");if(k)k.focus()},60)}
+let refreshing=false;
+/* auto = started by the timer: stays quiet unless something goes wrong */
+async function refresh(auto){
+  if(refreshing){if(!auto) toast("Already refreshing",{type:"info",text:"The current update has not finished yet.",id:"already"});return}
+  refreshing=true; $("bRefresh").classList.add("busy"); $("bRefresh").setAttribute("aria-busy","true");
+  try{await refresh0(auto)}finally{refreshing=false;busyOff();$("bRefresh").classList.remove("busy");$("bRefresh").removeAttribute("aria-busy")}
+}
+async function refresh0(auto){
+  if(!S.apiKey){
+    if(!auto){goKey();toast("Add your API key",{type:"warn",text:"Paste your YouTube Data API key to load live data.",id:"nokey"})}
+    return;
+  }
   demo=null; warn=""; setStatus("Loading from YouTube...");
+  if(!auto) busyOn("Refreshing from YouTube","Loading videos...");
   try{
     const list=snaps();
     const got=(await loadVideos()).filter(e=>OVR[e.id]!=="__none");
@@ -833,7 +1395,7 @@ async function refresh(){
       KN.v[e.id]={id:e.id,title:e.title,pub:e.pub,v:e.v,l:e.l,c:e.c,t:now,ct:e.off?(k&&k.ct)||0:now,gone:0};
     });
     entries=got.concat(fromKnown(seen,true)); KN.at=now;
-    if(!saveKnown()) warn="Browser storage is full, so the last saved results may not be kept. Back up your data in Settings.";
+    if(!saveKnown()) warn="Browser storage is full, so the last saved results may not be kept. Back up your data first.";
     entries.forEach(e=>{ if(OVR[e.id]&&OVR[e.id]!=="__none") e.unit=OVR[e.id]; });
     lastUpdate=now; mode="live";
     render(entries);
@@ -841,10 +1403,26 @@ async function refresh(){
     saveSnap(list);
     const note=[syncNote,warn].filter(Boolean).join(" ");
     setStatus(note||(entries.length?"":"No carol videos found since "+S.since+". Check the title filter and date in Settings."),!!note||!entries.length);
+    busyOff();
+    const t=new Date(now).toLocaleTimeString("en-PH",{hour:"numeric",minute:"2-digit"});
+    if(!entries.length) toast("No carol videos found",{type:"warn",text:"Nothing matched since "+S.since+". Check the title filter and the date in Settings.",action:{label:"Open Settings",fn:()=>go("set")},id:"refnote"});
+    else if(note) toast("Updated, with a problem",{type:"warn",text:note,id:"refnote"});
+    else if(!auto) toast("Data updated",{type:"ok",text:got.length+" video"+(got.length===1?"":"s")+" read from YouTube at "+t+".",id:"refok"});
+    if(page==="bak") renderBackup();
   }catch(e){
+    busyOff();
     if(!entries.length&&Object.keys(KN.v).length){entries=fromKnown(new Set(),false);mode="live";lastUpdate=KN.at||Date.now();render(entries)}
-    setStatus("Could not load data: "+e.message+(entries.length?". Showing the last saved results.":""),true);
+    const net=e instanceof TypeError?"Could not reach YouTube. Check your internet connection":e.message;
+    setStatus("Could not load data: "+net+(entries.length?". Showing the last saved results.":""),true);
+    toast("Could not load data",{type:"err",text:net+(entries.length?". Showing the last saved results.":"."),id:"refnote",action:{label:"Try again",fn:()=>refresh()}});
   }
+}
+/* count comments with a visible "working" toast (used after a unit or setting change) */
+async function syncWithToast(title){
+  if(refreshing||syncing){await syncAll();return}
+  busyOn(title,"Starting...");
+  try{await syncAll()}finally{busyOff()}
+  if(syncNote) toast("Some comments could not be refreshed",{type:"warn",text:syncNote,id:"refnote"});
 }
 function loadDemo(){
   const D=[["AKG",3721,498,695,88,2600,1838],["PSPG",5341,500,1725,206,1000,440],["FG",5106,374,1269,219,419,236],
@@ -860,6 +1438,7 @@ function loadDemo(){
   mode="sample"; lastUpdate=Date.now();
   setStatus("These are sample numbers copied from your screenshot, not live data.");
   render(demo);
+  toast("Sample data loaded",{type:"info",text:"These numbers are made up. Add your API key to see live standings.",id:"demo"});
 }
 function csv(){
   const h=["Position","Unit","Views","Views change","Likes","Likes change","Valid comments","Valid comments change","Raw comments","Views score %","Comments score %","Total score %","Link"];
@@ -867,9 +1446,11 @@ function csv(){
   const lines=[h.map(q).join(",")].concat(lastRows.map((r,i)=>[i+1,r.name+" ("+r.ab+")",r.v,r.dv,r.l,r.dl,r.c,r.dc,r.craw,r.ev.toFixed(2),r.ec.toFixed(2),r.et.toFixed(2),r.e&&!r.e.id.startsWith("demo")?"https://www.youtube.com/watch?v="+r.e.id:""].map(q).join(",")));
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv"}));
-  a.download="pnp-carol-"+new Date().toISOString().slice(0,16).replace(/[:T]/g,"-")+".csv";a.click();
+  const name="pnp-carol-"+new Date().toISOString().slice(0,16).replace(/[:T]/g,"-")+".csv";
+  a.download=name;a.click();
+  toast("CSV exported",{type:"ok",text:lastRows.length+" units saved as "+name+".",id:"csv"});
 }
-function schedule(){clearInterval(timer);if(+S.auto>0) timer=setInterval(refresh,S.auto*60000)}
+function schedule(){clearInterval(timer);if(+S.auto>0&&S.apiKey) timer=setInterval(()=>refresh(true),S.auto*60000)}
 
 /* ---------- controls ---------- */
 $("seg").onclick=e=>{
@@ -879,56 +1460,265 @@ $("seg").onclick=e=>{
   if(mode!=="idle") render(mode==="sample"?demo:entries);
 };
 $("find").oninput=e=>{query=e.target.value; if(mode!=="idle") render(mode==="sample"?demo:entries)};
-$("bTheme").onclick=()=>{
-  const n=document.documentElement.dataset.theme==="dark"?"light":"dark";
-  document.documentElement.dataset.theme=n;
-  try{localStorage.setItem("pnpcarol.theme",n)}catch(e){}
-};
+/* theme: auto follows the device */
+const THEMES=[["auto","monitor","Auto"],["light","sun","Light"],["dark","moon","Dark"]];
+document.querySelectorAll("[data-tseg]").forEach(b=>{
+  b.setAttribute("role","group"); b.setAttribute("aria-label","Theme");
+  b.innerHTML=THEMES.map(t=>'<button type="button" data-th="'+t[0]+'" aria-label="'+t[2]+'" title="'+t[2]+'">'+I(t[1])+'<span class="tl">'+t[2]+'</span></button>').join("");
+});
+function applyTheme(p){
+  const eff=p==="auto"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):p;
+  document.documentElement.dataset.theme=eff; document.documentElement.dataset.pref=p;
+  document.querySelectorAll("[data-th]").forEach(b=>{const on=b.dataset.th===p;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+}
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest("[data-th]"); if(!b) return;
+  try{localStorage.setItem("pnpcarol.theme",b.dataset.th)}catch(e){}
+  applyTheme(b.dataset.th);
+  const t=THEMES.find(x=>x[0]===b.dataset.th); toast("Theme: "+t[2],{type:"info",text:b.dataset.th==="auto"?"Follows your device.":"",id:"theme",ms:1800});
+});
+try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(document.documentElement.dataset.pref==="auto")applyTheme("auto")})}catch(e){}
+applyTheme(document.documentElement.dataset.pref||"auto");
 
-/* ---------- settings ---------- */
+/* menu and navigation */
+$("bNav").onclick=()=>{
+  if(matchMedia("(max-width:900px)").matches) document.body.classList.toggle("nav-open");
+  else{const c=document.documentElement.classList.toggle("nav-closed");try{localStorage.setItem("pnpcarol.nav",c?"0":"1")}catch(e){}}
+};
+$("navX").onclick=$("scrim").onclick=()=>document.body.classList.remove("nav-open");
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape")document.body.classList.remove("nav-open")});
+document.addEventListener("click",ev=>{const g=ev.target.closest("[data-go]"); if(g) go(g.dataset.go)});
+
+/* ---------- settings page ---------- */
 $("sHi").innerHTML=UNITS.map(u=>'<option value="'+u[0]+'">'+u[0]+" - "+esc(u[1])+"</option>").join("");
-function openSet(){
+const FIELDS=["sKey","sChan","sFilter","sSince","sWV","sWC","sHV","sHC","sHi","sAuto","sCm","sOwn"];
+const KEYHINT="Stored only in this browser. Each refresh uses about 5 to 10 of your 10,000 daily quota units.";
+let setDirty=false,formSnap="";
+const raw=()=>{const o={};FIELDS.forEach(f=>o[f]=$(f).value);return o};
+function setKeyMsg(t,cls){const m=$("keyMsg");m.textContent=t;m.className="hint"+(cls?" "+cls:"")}
+function showErrors(err){
+  FIELDS.forEach(id=>{
+    const e=err[id], el=$(id), m=document.querySelector('.ferr[data-for="'+id+'"]');
+    el.setAttribute("aria-invalid",e?"true":"false");
+    if(m){m.hidden=!e;m.textContent=e||""}
+  });
+}
+function hints(){
+  const a=$("sWV").value.trim(), b=$("sWC").value.trim();
+  $("wTot").textContent=(a!==""&&b!==""&&isFinite(+a+ +b))?"Maximum total score: "+(+((+a)+(+b)).toFixed(2))+"%":"Maximum total score: enter both weights.";
+  const m=Math.floor(+$("sAuto").value), h=$("autoH");
+  if($("sAuto").value.trim()===""||!(m>0)){h.textContent="Auto-refresh is off. Use the Refresh button to update.";h.className="hint";return}
+  const runs=1440/m, lo=Math.round(runs*5), hi=Math.round(runs*10);
+  h.textContent="About "+fmt(lo)+" to "+fmt(hi)+" of your 10,000 daily quota units"+(hi>10000?". This may use up the daily quota.":".");
+  h.className="hint"+(hi>10000?" warn":"");
+}
+function syncBar(){
+  const d=JSON.stringify(raw())!==formSnap; setDirty=d;
+  $("saveBar").classList.toggle("dirty",d);
+  $("sbT").textContent=d?"Unsaved changes":"All changes saved";
+  $("sSave").disabled=!d; $("sDiscard").disabled=!d;
+}
+function fillForm(){
   $("sKey").value=S.apiKey;$("sChan").value=S.channelId;$("sFilter").value=S.filter;$("sSince").value=S.since;
   $("sWV").value=S.wV;$("sWC").value=S.wC;$("sHV").value=S.hV;$("sHC").value=S.hC;$("sHi").value=S.hi;$("sAuto").value=S.auto;$("sCm").value=S.cmMode;$("sOwn").value=S.exOwn;
-  $("dlg").showModal();
+  $("sKey").type="password";$("sKeyShow").textContent="Show";$("sKeyShow").setAttribute("aria-pressed","false");
+  setKeyMsg(KEYHINT); showErrors({}); formSnap=JSON.stringify(raw()); hints(); syncBar();
 }
-$("bSet").onclick=openSet; $("eKey").onclick=openSet;
-$("sCancel").onclick=e=>{e.preventDefault();$("dlg").close()};
-$("sSave").onclick=e=>{
-  e.preventDefault();
-  S={apiKey:$("sKey").value.trim(),channelId:$("sChan").value.trim()||DEF.channelId,filter:$("sFilter").value,since:$("sSince").value,
-     wV:+$("sWV").value||15,wC:+$("sWC").value||10,hV:+$("sHV").value||3,hC:+$("sHC").value||12,hi:$("sHi").value,auto:+$("sAuto").value||0,cmMode:$("sCm").value,exOwn:$("sOwn").value};
-  store.set("pnpcarol.settings",S);$("dlg").close();schedule();
-  if(mode==="sample") render(demo); else if(mode==="live") render(entries);
-  if(S.apiKey&&mode!=="sample") refresh();
+function validate(){
+  const r=raw(), err={}, v={};
+  v.apiKey=r.sKey.trim();
+  const ch=r.sChan.trim()||DEF.channelId;
+  if(!/^UC[\w-]{22}$/.test(ch)) err.sChan="A channel ID starts with UC and is 24 characters long.";
+  v.channelId=ch; v.filter=r.sFilter; v.since=r.sSince;
+  const num=(id,msg,min,max,int)=>{const t=r[id].trim(),n=Number(t);if(t===""||!isFinite(n)||n<min||n>max||(int&&!Number.isInteger(n))){err[id]=msg;return null}return n};
+  v.wV=num("sWV","Enter a number from 0 to 100.",0,100);
+  v.wC=num("sWC","Enter a number from 0 to 100.",0,100);
+  v.hV=num("sHV","Enter whole hours from 1 to 168. History is kept for 7 days.",1,168,true);
+  v.hC=num("sHC","Enter whole hours from 1 to 168. History is kept for 7 days.",1,168,true);
+  v.auto=num("sAuto","Enter whole minutes from 0 to 1440. 0 turns auto-refresh off.",0,1440,true);
+  v.cmMode=r.sCm; v.exOwn=r.sOwn; v.hi=r.sHi;
+  return {err,v};
+}
+/* puts new settings to work and returns what happened, so the caller can say it */
+function applySettings(next){
+  const prev=S; S=next; store.set("pnpcarol.settings",S); schedule();
+  const conn=["apiKey","channelId","filter","since"].some(k=>prev[k]!==S[k]);
+  const hiChanged=prev.hi!==S.hi, needSync=hiChanged||(prev.cmMode==="raw"&&S.cmMode!=="raw");
+  if(hiChanged){revFilter="bad";revLimit=60}
+  let reloading=false;
+  if(mode==="sample") render(demo);
+  else if(mode==="live"){
+    if(S.apiKey&&conn){refresh();reloading=true}
+    else{render(entries); if(needSync&&S.cmMode!=="raw") syncWithToast("Counting valid comments")}
+  }else if(S.apiKey){refresh();reloading=true}
+  return {reloading,conn};
+}
+function saveSettings(){
+  const {err,v}=validate(), ids=Object.keys(err);
+  showErrors(err);
+  if(ids.length){
+    toast("Settings not saved",{type:"err",text:ids.length+" field"+(ids.length>1?"s need":" needs")+" attention. See the highlighted fields.",id:"setsave"});
+    const f=$(ids[0]); f.focus(); f.scrollIntoView({block:"center",behavior:"smooth"}); return;
+  }
+  const was=mode, res=applySettings(v);
+  fillForm();
+  if(was==="idle"&&S.apiKey){go("dash");toast("Settings saved",{type:"ok",text:"Loading your standings from YouTube.",id:"setsave"});return}
+  const text=res.reloading?"Reloading data from YouTube with your new settings.":
+    was==="sample"&&S.apiKey?"You are viewing sample data. Press Refresh to load live data.":
+    +S.auto>0&&S.apiKey?"Auto-refresh runs every "+S.auto+" minute"+(S.auto>1?"s":"")+".":"Your changes are in use.";
+  toast("Settings saved",{type:"ok",text,id:"setsave",action:{label:"View dashboard",fn:()=>go("dash")}});
+}
+$("setForm").onsubmit=e=>{e.preventDefault();saveSettings()};
+$("setForm").addEventListener("input",e=>{
+  const id=e.target.id; if(e.target.getAttribute("aria-invalid")==="true"){const m=document.querySelector('.ferr[data-for="'+id+'"]');e.target.setAttribute("aria-invalid","false");if(m)m.hidden=true}
+  if(id==="sKey") setKeyMsg(KEYHINT);
+  hints(); syncBar();
+});
+$("sDiscard").onclick=()=>{fillForm();toast("Changes discarded",{type:"info",text:"The form shows your saved settings again.",id:"setsave"})};
+$("sKeyShow").onclick=()=>{
+  const hide=$("sKey").type==="password";
+  $("sKey").type=hide?"text":"password"; $("sKeyShow").textContent=hide?"Hide":"Show"; $("sKeyShow").setAttribute("aria-pressed",String(hide));
 };
-$("sExport").onclick=()=>{
+$("sTest").onclick=async()=>{
+  const key=$("sKey").value.trim(), ch=$("sChan").value.trim()||DEF.channelId, b=$("sTest");
+  if(!key){setKeyMsg("Enter an API key first.","bad");toast("Enter an API key first",{type:"warn",id:"keytest"});$("sKey").focus();return}
+  b.disabled=true; b.textContent="Testing...";
+  try{
+    const u=new URL("https://www.googleapis.com/youtube/v3/channels"); u.search=new URLSearchParams({part:"snippet",id:ch,key}).toString();
+    const r=await fetch(u), j=await r.json();
+    if(!r.ok) throw new Error((j.error&&j.error.message)||"HTTP "+r.status);
+    if(!j.items||!j.items.length){
+      setKeyMsg("The key works, but no channel matches that Channel ID.","warn");
+      toast("Key works, channel not found",{type:"warn",text:"Check the Channel ID below.",id:"keytest"});
+    }else{
+      const name=j.items[0].snippet.title;
+      setKeyMsg("The key works. Channel found: "+name+".","ok");
+      toast("Connection works",{type:"ok",text:"Channel found: "+name+(setDirty?". Remember to save your settings.":"."),id:"keytest"});
+    }
+  }catch(e){
+    const m=e instanceof TypeError?"Could not reach YouTube. Check your internet connection.":e.message;
+    setKeyMsg("Test failed: "+m,"bad"); toast("Connection test failed",{type:"err",text:m,id:"keytest"});
+  }finally{b.disabled=false;b.textContent="Test key"}
+};
+$("sRecount").onclick=async()=>{
+  if(!S.apiKey){toast("API key needed",{type:"warn",text:"Save your API key first, so the comments can be read again.",id:"nokey"});$("sKey").focus();return}
+  const ok=await confirmBox({title:"Recount all comments?",text:"The saved comment lists are cleared and every video's comments are read again from YouTube. This takes a minute or two and uses more of your daily quota than a normal refresh. Your spam decisions are kept.",ok:"Recount comments"});
+  if(!ok) return;
+  CM={}; store.set("pnpcarol.cm",CM);
+  go("dash",false,false,true);
+  toast("Recounting all comments",{type:"info",text:"The saved comment lists were cleared.",id:"recount"});
+  refresh();
+};
+$("sReset").onclick=async()=>{
+  const ok=await confirmBox({title:"Reset settings to defaults?",text:"Channel, filters, weights, change windows and counting rules go back to their defaults. Your API key and saved data are kept.",ok:"Reset settings",danger:true});
+  if(!ok) return;
+  const res=applySettings(Object.assign({},DEF,{apiKey:S.apiKey})); fillForm();
+  toast("Settings reset to defaults",{type:"ok",text:res.reloading?"Reloading data from YouTube.":"Your API key and saved data were kept.",id:"setsave"});
+};
+
+/* ---------- back up data page ---------- */
+const LB="pnpcarol.lastbackup";
+const lastBackup=()=>{try{return localStorage.getItem(LB)||""}catch(e){return ""}};
+function ago(t){
+  const m=Math.round((Date.now()-t)/60000); if(m<1) return "just now"; if(m<60) return m+" minute"+(m>1?"s":"")+" ago";
+  const h=Math.round(m/60); if(h<24) return h+" hour"+(h>1?"s":"")+" ago";
+  const d=Math.round(h/24); return d+" day"+(d>1?"s":"")+" ago";
+}
+const kb=n=>n<1024?n+" B":n<1048576?(n/1024).toFixed(n<10240?1:0)+" KB":(n/1048576).toFixed(1)+" MB";
+const when=t=>{const d=new Date(t);return isNaN(d)?"":d.toLocaleString("en-PH",{dateStyle:"medium",timeStyle:"short"})};
+function storageUse(){let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf("pnpcarol.")===0)n+=k.length+(localStorage.getItem(k)||"").length}}catch(e){}return n}
+const hasSaved=()=>Object.keys(KN.v).length>0||Object.keys(OVC).length>0||Object.keys(OVR).length>0;
+function bakState(){const s=lastBackup(),t=s?Date.parse(s):0,has=hasSaved();return {t:isNaN(t)?0:t,has,stale:has&&(!t||Date.now()-t>7*86400e3)}}
+function bakBadge(){const s=bakState(),b=$("bdBak");b.hidden=!s.stale;b.title="No backup in the last 7 days"}
+const statTile=(label,val,sub)=>'<div class="stat card"><span>'+label+'</span><b>'+val+'</b>'+(sub||"")+'</div>';
+function renderBackup(){
+  const s=bakState(); bakBadge();
+  const h=$("bkHead");
+  h.className="card bkh"+(s.stale?" warn":s.t?" good":"");
+  if(!s.has&&!s.t) h.innerHTML='<span class="fi">'+I("info")+'</span><div><b>Nothing to back up yet</b><span class="s">Saved numbers appear here once data has loaded. You can still download your settings.</span></div>';
+  else if(s.t) h.innerHTML='<span class="fi">'+I(s.stale?"alert":"ok")+'</span><div><b>Last backup '+ago(s.t)+'</b><span class="s">'+esc(when(s.t))+(s.stale?'. It is more than 7 days old, so make a fresh one.':'.')+'</span></div>';
+  else h.innerHTML='<span class="fi">'+I("alert")+'</span><div><b>No backup yet</b><span class="s">Your saved numbers live only in this browser. Download a backup to keep them safe.</span></div>';
+  const u=storageUse(), pct=Math.min(100,u/5e6*100);
+  $("bkTiles").innerHTML=
+    statTile("Videos saved",fmt(Object.keys(KN.v).length),"<small>Last good numbers</small>")+
+    statTile("Change snapshots",fmt(snaps().length),"<small>Kept for 7 days</small>")+
+    statTile("Comment decisions",fmt(Object.keys(OVC).length),"<small>Marked spam or valid</small>")+
+    statTile("Video choices",fmt(Object.keys(OVR).length),"<small>Assigned or ignored</small>")+
+    statTile("Browser storage",kb(u),'<div class="meter"><i style="width:'+pct.toFixed(1)+'%"></i></div><small>About '+pct.toFixed(0)+'% of roughly 5 MB</small>');
+}
+function backup(){
   const {apiKey,...rest}=S;
   const d={app:"pnp-carol",v:1,at:new Date().toISOString(),settings:rest,known:KN,snaps:snaps(),override:OVR,cmo:OVC};
-  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:"application/json"}));
-  a.download="pnp-carol-backup-"+d.at.slice(0,10)+".json"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),3000);
-  $("sBkMsg").textContent="Backup saved to your downloads.";
-};
-$("sImportB").onclick=()=>$("sImport").click();
-$("sImport").onchange=async ev=>{
-  const f=ev.target.files[0]; if(!f) return;
+  const blob=new Blob([JSON.stringify(d)],{type:"application/json"}), name="pnp-carol-backup-"+d.at.slice(0,10)+".json";
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  try{localStorage.setItem(LB,d.at)}catch(e){}
+  const m=$("bkMsg"); m.textContent="Saved "+name+" ("+kb(blob.size)+") to your downloads at "+new Date().toLocaleTimeString("en-PH",{hour:"numeric",minute:"2-digit"})+".";m.className="hint ok";
+  toast("Backup downloaded",{type:"ok",text:name+" ("+kb(blob.size)+")"+(hasSaved()?"":". No saved numbers yet, so it holds your settings only."),id:"bkdone"});
+  renderBackup();
+}
+$("bkDown").onclick=backup;
+let restoreData=null;
+function bkError(msg){const e=$("bkErr");e.hidden=!msg;e.textContent=msg||""}
+function closePreview(){restoreData=null;$("bkPrev").hidden=true;$("bkPrev").innerHTML="";$("drop").hidden=false}
+async function pickBackup(f){
+  bkError(""); if(!f) return;
   try{
-    const d=JSON.parse(await f.text());
-    if(d.app!=="pnp-carol"||!d.known||typeof d.known.v!=="object") throw new Error("this is not a PNP Carol backup file");
-    store.set("pnpcarol.known",d.known); store.set("pnpcarol.snaps",d.snaps||[]);
-    store.set("pnpcarol.override",d.override||{}); store.set("pnpcarol.cmo",d.cmo||{});
-    store.set("pnpcarol.settings",Object.assign({},DEF,d.settings,{apiKey:S.apiKey}));
-    $("sBkMsg").textContent="Restored. Reloading..."; setTimeout(()=>location.reload(),600);
-  }catch(err){$("sBkMsg").textContent="Could not restore: "+err.message+"."}
-  ev.target.value="";
+    if(f.size>25e6) throw new Error("the file is too large to be a backup");
+    let d; try{d=JSON.parse(await f.text())}catch(e){throw new Error("the file is not valid JSON")}
+    if(!d||d.app!=="pnp-carol"||!d.known||typeof d.known.v!=="object") throw new Error("this is not a PNP Carol backup file");
+    if(d.v>1) throw new Error("this backup was made by a newer version of the dashboard");
+    restoreData={d,name:f.name,size:f.size}; showPreview();
+    toast("Backup file ready",{type:"info",text:"Review it below, then press Restore backup.",id:"bkfile"});
+  }catch(err){
+    closePreview(); const m="Could not read this file: "+err.message+".";
+    bkError(m); toast("Could not read the backup",{type:"err",text:m,id:"bkfile"});
+  }
+}
+function showPreview(){
+  const {d,name,size}=restoreData;
+  const n=o=>fmt(Object.keys(o||{}).length);
+  $("bkPrev").innerHTML='<div class="rp"><h3>'+esc(name)+'</h3><small class="none">'+kb(size)+(d.at&&when(d.at)?" · made "+esc(when(d.at)):"")+'</small>'+
+    '<dl><div><dt>Videos</dt><dd>'+n(d.known.v)+'</dd></div><div><dt>Snapshots</dt><dd>'+fmt((d.snaps||[]).length)+'</dd></div><div><dt>Comment decisions</dt><dd>'+n(d.cmo)+'</dd></div><div><dt>Video choices</dt><dd>'+n(d.override)+'</dd></div></dl>'+
+    '<p class="warnline">'+I("alert")+'<span>Restoring replaces the saved numbers, history, decisions and settings in this browser. Your API key is kept. Download a backup first if you want to keep the current data.</span></p>'+
+    '<div class="actions" style="margin-top:14px"><button class="btn primary" id="bkGo" type="button">Restore backup</button><button class="btn" id="bkNo" type="button">Cancel</button></div></div>';
+  $("bkPrev").hidden=false; $("drop").hidden=true; $("bkGo").focus();
+}
+$("bkPrev").onclick=ev=>{
+  if(ev.target.closest("#bkNo")){closePreview();toast("Restore cancelled",{type:"info",text:"Nothing was changed.",id:"bkfile"});return}
+  if(!ev.target.closest("#bkGo")||!restoreData) return;
+  const {d}=restoreData;
+  const ok=[store.set("pnpcarol.known",d.known),store.set("pnpcarol.snaps",d.snaps||[]),store.set("pnpcarol.override",d.override||{}),store.set("pnpcarol.cmo",d.cmo||{}),
+    store.set("pnpcarol.settings",Object.assign({},DEF,d.settings,{apiKey:S.apiKey}))];
+  if(ok.includes(false)){toast("Restore failed",{type:"err",text:"The browser storage is full, so the backup could not be saved here.",id:"bkfile"});return}
+  clearInterval(timer);
+  try{sessionStorage.setItem("pnpcarol.toast",JSON.stringify({title:"Backup restored",type:"ok",text:fmt(Object.keys(d.known.v).length)+" videos, "+fmt((d.snaps||[]).length)+" snapshots and your decisions are back."}))}catch(e){}
+  toast("Backup restored",{type:"ok",text:"Reloading the dashboard...",id:"bkfile"});
+  setTimeout(()=>location.reload(),700);
 };
-$("sRecount").onclick=()=>{CM={};store.set("pnpcarol.cm",CM);$("dlg").close();if(S.apiKey) refresh()};
-$("bRefresh").onclick=()=>{ if(!S.apiKey){openSet()} else refresh() };
+const drop=$("drop");
+drop.onclick=()=>$("bkFile").click();
+drop.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("bkFile").click()}};
+["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",e=>{pickBackup(e.dataTransfer&&e.dataTransfer.files[0])});
+$("bkFile").onchange=e=>{pickBackup(e.target.files[0]);e.target.value=""};
+/* a file dropped anywhere else must not make the browser leave the page */
+window.addEventListener("dragover",e=>e.preventDefault());
+window.addEventListener("drop",e=>{if(e.defaultPrevented) return;e.preventDefault();if(page==="bak"&&e.dataTransfer&&e.dataTransfer.files[0]) pickBackup(e.dataTransfer.files[0])});
+
+$("bRefresh").onclick=()=>refresh();
+$("eKey").onclick=goKey;
 $("bDemo").onclick=loadDemo;
-$("bCsv").onclick=()=>{ if(!lastRows.length){setStatus("Nothing to export yet. Load data first.",true);return} csv() };
+$("bCsv").onclick=()=>{
+  if(!lastRows.length){toast("Nothing to export yet",{type:"warn",text:"Load data first, then export the ranking.",id:"csv"});return}
+  csv();
+};
 
 /* ---------- start ---------- */
 showView();
+go((location.hash||"").slice(1),true,true);
+bakBadge();
+try{const t=sessionStorage.getItem("pnpcarol.toast");if(t){sessionStorage.removeItem("pnpcarol.toast");const o=JSON.parse(t);toast(o.title,o)}}catch(e){}
 if(S.apiKey){refresh();schedule()}
 </script>
 </body>

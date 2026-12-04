@@ -6,13 +6,20 @@ It runs entirely in the browser. There is no server, no build step and no databa
 
 ## Features
 
-- Ranking table of every unit with views, likes and valid comments, each with its rank and recent change.
-- Estimated contest score (views, comments and total) with a bar for each unit.
-- A highlighted unit (default: ITMS) with a large standing card showing its rank, score, current views and comments (raw and valid), the gap to the next unit and the leader, and how many more views or comments it would take to pass them.
-- Summary tiles for totals and the current leader, with 3-hour and 12-hour trends.
-- Sort by score, views, likes or comments, plus a unit search box.
-- CSV export, light and dark themes, and a layout that works on phones.
-- A **Comment review** panel for the highlighted unit that lists its comments that are not counted (spam, repeats, PNP TV) and its counted ones, so you can correct the spam filter by hand.
+- A **side menu** with seven pages: **Dashboard**, **Ranking**, **Changes**, **Comment review**, **Data check**, **Back up data** and **Settings**. Counts on the menu show how many comments of the highlighted unit are not counted and how many videos need attention. On a phone the menu opens from the menu button.
+- **Dashboard**: a standing card for the highlighted unit, then a short ranking (the top two units and the units around the highlighted one).
+  - The card shows rank, total score, current views and comments (raw and valid), the points behind the next unit and the leader, and how many more views or valid comments it would take to pass each of them.
+  - **Pick the highlighted unit on the card.** Open the unit box, type to search, and choose. The review panel and the standing card switch together. The choice is saved in this browser.
+  - A yellow notice at the top appears when a video was removed or its comments are off. **Review** opens the Data check page.
+- **Ranking**: every unit with views, likes and valid comments (each with rank), the score with a bar, and the recent change. Sort by score, views, likes or comments, search for a unit, and export a CSV.
+- **Changes**: totals and the leader with their trends, and a table of views, likes and comment changes by unit.
+- **Comment review**: lists the comments of the highlighted unit that are not counted (spam, repeats, PNP TV) and the counted ones, so you can correct the spam filter by hand.
+- **Data check**: videos YouTube could not give in full, and videos that are not assigned to a unit.
+- **Settings page**: connection, videos to track, score weights, comment counting, tracking and maintenance, in separate cards. It works before any data loads, so you can add your API key first. A **Test key** button checks the key and channel, fields are checked as you type, a bar at the bottom shows **Unsaved changes** with **Save settings** and **Discard changes**, and leaving with unsaved changes asks first.
+- **Back up data page**: shows when you last backed up (the menu shows **Due** after 7 days without one), what is saved in this browser and how much storage it uses. **Download backup** saves one file. **Restore from a backup** accepts a dropped or chosen file, shows what is inside it, and only restores after you press **Restore backup**.
+- **Notifications**: every action answers with a small message in the corner: refreshing, saving settings, testing the key, picking a unit, marking a comment, assigning or ignoring a video, exporting a CSV, backing up, restoring, switching the theme and errors. Messages with **Undo** (comment decisions, unit assignments, **Stop tracking**) let you take the action back. Auto-refresh stays quiet unless something goes wrong.
+- Light, dark and **Auto** themes (Auto follows your device). The menu can be hidden on a computer with the button beside the page title.
+- Optional auto-refresh and a layout that works on phones.
 - Optional auto-refresh.
 - A **Preview sample** mode with made-up numbers, so you can see the layout without an API key.
 
@@ -57,7 +64,7 @@ YouTube does not show whether a commenter follows the channel, so "organic" is e
 
 ### Comment review panel
 
-The **Comment review** panel sits under the table and always follows the **highlighted unit**. Change the unit in **Settings > Highlight unit** and the panel, the standing card and the counts all switch together.
+The **Comment review** page always follows the **highlighted unit**. Pick another unit on the Dashboard card (or in **Settings > Highlight unit**) and the page, the standing card and the counts all switch together.
 
 - A summary shows how many comments are valid, with a colored bar for counted, spam, repeat and PNP TV comments.
 - The default view lists **Not counted** comments: spam, repeat comments from an account that already has a counted comment (or repeated text, depending on the counting mode) and comments by PNP TV itself. Each one says why it is not counted.
@@ -69,7 +76,7 @@ The **Comment review** panel sits under the table and always follows the **highl
 
 ### When YouTube hides or removes a video
 
-The dashboard saves the last good numbers (views, likes, comment count and valid comments) of every video in this browser, so a result never disappears.
+The dashboard saves the last good numbers (views, likes, comment count and valid comments) of every video in this browser, so a result never disappears. A yellow notice on the Dashboard and the **Data check** page list these videos.
 
 - **Comments turned off:** YouTube stops sending a comment count. The unit keeps its last count and valid comments, and its saved comments stay in the review panel. It is marked **Comments off**. When comments are turned on again, counting resumes by itself.
 - **Video removed, made private or deleted:** the unit keeps its last saved numbers and is marked **Removed**. If the same unit has another live video, the live video is used. Use **Stop tracking** in the **Data check** box to drop a video from the ranking for good.
@@ -77,7 +84,7 @@ The dashboard saves the last good numbers (views, likes, comment count and valid
 - Change tracking keeps working, because the saved numbers are written into every snapshot instead of falling to zero.
 - **Hidden views or likes:** if YouTube hides a count, the last saved number is kept instead of 0.
 - **Safe saving:** the saved numbers have a second copy, and if the main copy is damaged the dashboard recovers from it. If browser storage fills up, saved comment text of units you are not reviewing is dropped first, and counts stay correct. A message appears if anything still cannot be saved.
-- **Backup:** Settings > Saved data > **Back up saved data** downloads a file with the saved numbers, change history and your spam decisions (not the API key). **Restore from backup** loads it on this or another device.
+- **Backup:** the **Back up data** page (side menu) downloads a file with the saved numbers, change history, your spam decisions and settings (not the API key). **Restore from a backup** on the same page loads it on this or another device, after a preview and your confirmation.
 - Saved numbers are tied to the channel, title filter and start date in Settings. If you change one of them, the saved list starts again.
 
 ## Setup
@@ -95,7 +102,7 @@ The free quota is 10,000 units per day.
 
 ### 2. Run it
 
-Open `index.html` in Chrome or Edge, click **Settings**, paste the key and click **Save settings**. The dashboard loads the videos and starts counting comments.
+Open `index.html` in Chrome or Edge, click **Settings** in the side menu, paste the key, optionally press **Test key**, and click **Save settings**. The dashboard loads the videos and starts counting comments.
 
 The first load reads every comment on every video, which can take a minute or two. After that, only new comments are fetched, and a video whose comment count has not changed costs nothing.
 
@@ -114,6 +121,8 @@ To limit the damage if a key is ever copied, go to **Google Cloud Console > Cred
 
 ## Settings
 
+Settings is a page in the side menu (not a pop-up). Nothing changes until you press **Save settings**.
+
 | Setting | What it does |
 |---|---|
 | YouTube Data API key | Your key. Stored only in this browser. |
@@ -122,11 +131,12 @@ To limit the damage if a key is ever copied, go to **Google Cloud Console > Cred
 | Published on or after | Keeps earlier contest years out. Default: 2026-11-01. |
 | Views / Comments weight | Score weights. Default: 15% and 10%. |
 | Change windows | Hours used for the "change" figures. Default: 3 hours for views and likes, 12 hours for comments. |
-| Highlight unit | The unit shown on the large standing card. Default: ITMS. |
+| Highlight unit | The unit shown on the standing card. You can also change it on the Dashboard card. Default: ITMS. |
 | Auto-refresh | Minutes between automatic refreshes. 0 turns it off. |
 | Count comments as | One comment per account (default), identical comments count once, or raw total. |
 | Ignore comments by PNP TV itself | On by default. |
-| Recount all comments | Clears the saved comment data and counts again. Use it if comments were deleted. |
+| Recount all comments | Clears the saved comment data and counts again. Use it if comments were deleted. Asks for confirmation. |
+| Reset settings to defaults | Puts every setting back to its default. Keeps the API key and saved data. Asks for confirmation. |
 
 Each refresh costs roughly 5 to 10 quota units, plus about 1 unit for each video whose comment count changed. If you use auto-refresh, set it to 10 minutes or more.
 
@@ -134,7 +144,7 @@ Each refresh costs roughly 5 to 10 quota units, plus about 1 unit for each video
 
 A video is matched to a unit when its title contains the unit's abbreviation in capitals (for example `AKG`) or the unit's full name (for example "Logistics Support Service"). If a unit has more than one matching video, the one with the most views is used.
 
-Videos that cannot be matched appear in a **not assigned to a unit** panel under the table. You can assign each one to a unit from a drop-down, or ignore it.
+Videos that cannot be matched appear on the **Data check** page under **not assigned to a unit**. You can assign each one to a unit from a drop-down, or ignore it.
 
 The unit list is at the top of the script in `index.html` (`const UNITS`). To add or rename a unit, edit that list. The list currently includes 28 units, including both Directorate for Logistics (DL) and PNP Logistics Support Service (LSS).
 
@@ -156,7 +166,7 @@ YouTube only provides current totals, so the dashboard saves a snapshot of the n
 
 ## Export
 
-**Export CSV** saves the current table: position, unit, views, likes, valid and raw comments, their changes, the score columns and the video link.
+**Export CSV** (on the Ranking page) saves the current table: position, unit, views, likes, valid and raw comments, their changes, the score columns and the video link.
 
 ## Privacy
 
@@ -169,5 +179,5 @@ The dashboard talks only to the YouTube Data API. The API key, settings, comment
 | "API key not valid" or "accessNotConfigured" | Enable YouTube Data API v3 on the same Google Cloud project as the key, or wait a few minutes after creating the key. |
 | "No carol videos found" | Check the title filter and the date in Settings. |
 | Quota exceeded | The daily quota resets at midnight Pacific time. Lower auto-refresh frequency. |
-| A unit's video is missing | Look under the table for the not assigned panel, or add the unit to the `UNITS` list. |
+| A unit's video is missing | Open the Data check page and look under not assigned to a unit, or add the unit to the `UNITS` list. |
 | Comment numbers look too low | Switch the counting mode in Settings to compare, or use **Recount all comments**. |
