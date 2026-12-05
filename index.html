@@ -373,6 +373,13 @@ a.watch:hover{text-decoration:underline}
 .monct{color:var(--mut);font-weight:600}
 .ch .actions{gap:10px}
 
+.wins{display:flex;gap:14px;flex-wrap:wrap}
+.wins label{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px}
+.wsel{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:7px 10px;font-weight:600}
+.chip.apx::before,.d.apx::before{content:"\2248";margin-right:2px;opacity:.75}
+.lnk{border:0;background:transparent;color:var(--accent);font-weight:650;cursor:pointer;padding:0 0 0 4px;text-decoration:underline}
+@media (max-width:560px){.wins{width:100%}.wins label{flex:1;justify-content:space-between}}
+
 /* confirm dialog */
 dialog{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:0;width:min(440px,94vw);box-shadow:0 20px 60px rgb(0 0 0/.25)}
 dialog::backdrop{background:rgb(10 15 26/.45);backdrop-filter:blur(3px)}
@@ -674,7 +681,11 @@ body.sb-on #toasts{bottom:92px}
         <section class="pg" id="pg-chg">
           <div class="stats" id="stats"></div>
           <section class="card tcard" aria-label="Changes by unit">
-            <div class="ch"><h2>Changes<span id="chgN"></span></h2></div>
+            <div class="ch"><h2>Changes<span id="chgN"></span></h2>
+              <div class="wins">
+                <label>Views and likes <select class="wsel" id="cwV" aria-label="Views and likes change window"></select></label>
+                <label>Comments <select class="wsel" id="cwC" aria-label="Comments change window"></select></label>
+              </div></div>
             <div class="tw" id="chgT"></div>
             <p class="fine" id="chgF"></p>
           </section>
@@ -777,9 +788,10 @@ body.sb-on #toasts{bottom:92px}
             <header class="fh"><span class="fi"><svg class="i"><use href="#i-trend"/></svg></span><div><h2 id="h-tr">Tracking and display</h2><p>Change windows, highlighted unit and automatic refresh.</p></div></header>
             <div class="ff">
               <div class="row">
-                <div class="fld"><label for="sHV">Views and likes change window (hours)</label><input id="sHV" type="number" min="1" max="168" inputmode="numeric" aria-describedby="e-sHV"><p class="ferr" id="e-sHV" data-for="sHV" hidden></p></div>
-                <div class="fld"><label for="sHC">Comments change window (hours)</label><input id="sHC" type="number" min="1" max="168" inputmode="numeric" aria-describedby="e-sHC"><p class="ferr" id="e-sHC" data-for="sHC" hidden></p></div>
+                <div class="fld"><label for="sHV">Views and likes change window</label><select id="sHV"></select></div>
+                <div class="fld"><label for="sHC">Comments change window</label><select id="sHC"></select></div>
               </div>
+              <p class="hint" id="winH" style="margin:-6px 0 0"></p>
               <div class="row">
                 <div class="fld"><label for="sHi">Highlight unit</label><select id="sHi"></select></div>
                 <div class="fld"><label for="sAuto">Auto-refresh (minutes, 0 is off)</label><input id="sAuto" type="number" min="0" inputmode="numeric" aria-describedby="e-sAuto autoH"><p class="ferr" id="e-sAuto" data-for="sAuto" hidden></p><p class="hint" id="autoH"></p></div>
@@ -903,7 +915,7 @@ const UNITS=[
 ["DPRM","Directorate for Personnel & Records Mgmt"],["PRBS","PNP Retirement & Benefits Admin Service"],["ES","PNP Engineering Service"]
 ];
 const DEF={apiKey:"",channelId:"UCGmb0S1O095T37VjzDGqdlA",filter:"christmas carol, online carol",since:"2026-11-01",
- wV:15,wC:10,hV:3,hC:12,hi:"ITMS",auto:0,cmMode:"account",exOwn:"yes",mon:null};
+ wV:15,wC:10,mV:180,mC:720,hi:"ITMS",auto:0,cmMode:"account",exOwn:"yes",mon:null};
 const $=id=>document.getElementById(id);
 const store={
  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
@@ -950,7 +962,9 @@ function confirmBox(o){
     d.showModal(); $("cfmNo").focus();
   });
 }
-let S=Object.assign({},DEF,store.get("pnpcarol.settings",{}));
+let S;
+{ const saved=store.get("pnpcarol.settings",{}); S=Object.assign({},DEF,migrate(saved));
+  if("hV" in saved||"hC" in saved) store.set("pnpcarol.settings",S); }
 let OVR=store.get("pnpcarol.override",{});
 let CM=store.get("pnpcarol.cm",{});
 let OVC=store.get("pnpcarol.cmo",{});
@@ -977,7 +991,7 @@ function saveCM(){
 }
 const CMV=2; /* bump when the spam rules change, so saved comments are counted again */
 if(store.get("pnpcarol.cmv",0)!==CMV){CM={};store.set("pnpcarol.cm",CM);store.set("pnpcarol.cmv",CMV)}
-let entries=[],demo=null,mode="idle",lastUpdate=null,lastRows=[],timer=null,sortKey="et",query="";
+let entries=[],demo=null,mode="idle",lastUpdate=null,lastRows=[],lastBase={v:null,c:null},timer=null,sortKey="et",query="";
 
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=n=>n==null?"-":Number(n).toLocaleString("en-US");
@@ -1033,20 +1047,69 @@ async function loadVideos(){
   return out;
 }
 
+/* ---------- change windows (stored in minutes) ---------- */
+const WINS=[5,10,15,30,60,120,180,360,720,1440];
+/* 5 -> "5 min", 180 -> "3 h", 90 -> "1 h 30 min", 2880 -> "2 d" */
+function wl(m){
+  m=Math.round(m); if(m<60) return m+" min";
+  if(m>=2880&&m%1440===0) return m/1440+" d";
+  const h=Math.floor(m/60), r=m%60; return h+" h"+(r?" "+r+" min":"");
+}
+/* old versions saved hours in hV / hC. Convert once; the new keys are mV / mC */
+function migrate(o){
+  o=Object.assign({},o);
+  if(o.mV==null&&+o.hV>0) o.mV=Math.round(o.hV*60);
+  if(o.mC==null&&+o.hC>0) o.mC=Math.round(o.hC*60);
+  delete o.hV; delete o.hC; return o;
+}
+/* the standard choices, plus a converted value that is not on the list (for example 4 h), so nothing is lost */
+function winOpts(cur){
+  const l=WINS.includes(+cur)?WINS:WINS.concat([+cur]).sort((a,b)=>a-b);
+  return l.map(m=>'<option value="'+m+'">'+wl(m)+(WINS.includes(m)?"":" (custom)")+'</option>').join("");
+}
+function fillWin(sel,val){ if(sel.dataset.k===String(val)) return; sel.dataset.k=val; sel.innerHTML=winOpts(val); sel.value=val }
+/* how far back a figure really reaches. Picks the saved snapshot nearest to "now minus the window" */
+function pickBase(list,win){
+  const ref=lastUpdate||Date.now(), cut=ref-win*60e3;
+  const c=list.filter(s=>s.t<=ref-30e3); if(!c.length) return null;
+  let best=c[0], first=c[0];
+  for(const s of c){ if(Math.abs(s.t-cut)<Math.abs(best.t-cut)) best=s; if(s.t<first.t) first=s }
+  const span=(ref-best.t)/60e3, tol=Math.max(win*.25,2);
+  const partial=best===first&&span<win-tol;                  /* not enough history saved yet */
+  const apx=!partial&&Math.abs(span-win)>Math.max(win*.5,3);  /* real gap is far from the window */
+  return {s:best,span,win,partial,apx};
+}
+function winTip(b){
+  if(!b) return "";
+  if(b.partial) return "Only "+wl(b.span)+" of history is saved so far, so this counts from the first saved snapshot (window "+wl(b.win)+").";
+  if(b.apx) return "Approximate: measured over "+wl(b.span)+" instead of "+wl(b.win)+"."+(b.span>b.win?" Refresh more often for exact figures.":"");
+  return "Measured over "+wl(b.span)+".";
+}
+/* shortest window vs auto-refresh interval: used by Settings and by the Changes page note */
+function winAdvice(mV,mC,auto){
+  const w=Math.min(mV,mC); if(!(auto>0)||auto<=w) return null;
+  return {w,sug:Math.max(5,w)};
+}
+
 /* ---------- snapshots for change tracking ---------- */
 const snaps=()=>store.get("pnpcarol.snaps",[]);
-function pickBase(list,hours){
-  const cut=Date.now()-hours*3600e3;
-  const old=list.filter(s=>s.t<=cut);
-  if(old.length) return {s:old[old.length-1],partial:false};
-  return list.length?{s:list[0],partial:true}:null;
+const SNAP_MIN=4*60e3; /* about 5 minutes apart, with room for timer drift */
+/* full detail for 48 hours, then one per hour, up to 7 days */
+function thin(list,now){
+  const full=now-48*3600e3, old=now-7*86400e3, seen=new Set(), out=[];
+  for(const s of list){
+    if(s.t<=old) continue;
+    if(s.t>full){out.push(s);continue}
+    const k=Math.floor(s.t/3600e3); if(seen.has(k)) continue; seen.add(k); out.push(s);
+  }
+  return out;
 }
-function saveSnap(list){
-  const now=Date.now();
-  if(list.length&&now-list[list.length-1].t<5*60e3) return;
+function saveSnap(list,t){
+  const now=t||Date.now();
+  if(list.length&&now-list[list.length-1].t<SNAP_MIN) return;
   const d={}; entries.forEach(e=>d[e.id]=[e.v,e.l,cval(e)]);
   list.push({t:now,d});
-  store.set("pnpcarol.snaps",list.filter(s=>s.t>now-7*86400e3));
+  store.set("pnpcarol.snaps",thin(list,now));
 }
 
 /* ---------- comment counting (contest rule: spam and duplicate comments count as one) ---------- */
@@ -1166,7 +1229,7 @@ async function syncAll(){
 function rank(vals,x){return {r:1+vals.filter(v=>v>x).length,tie:vals.filter(v=>v===x).length>1}}
 function buildRows(src){
   const list=snaps();
-  const bV=pickBase(list,S.hV), bC=pickBase(list,S.hC);
+  const bV=pickBase(list,S.mV), bC=pickBase(list,S.mC);
   src.forEach(recompute);
   const byUnit={}, extra=[];
   src.forEach(e=>{
@@ -1176,12 +1239,12 @@ function buildRows(src){
     else extra.push(e);
   });
   const rows=UNITS.map(([ab,name],idx)=>({ab,name,idx})).filter(x=>isMon(x.ab)).map(({ab,name,idx})=>{
-    const e=byUnit[ab]; const r={ab,name,idx,e:e||null,v:e?e.v:0,l:e?e.l:0,c:e?cval(e):0,craw:e?e.c:0,dv:null,dl:null,dc:null,pv:false,pc:false};
+    const e=byUnit[ab]; const r={ab,name,idx,e:e||null,v:e?e.v:0,l:e?e.l:0,c:e?cval(e):0,craw:e?e.c:0,dv:null,dl:null,dc:null,pv:false,pc:false,bv:null,bc:null};
     if(e){
       if(e.dv!==undefined){r.dv=e.dv;r.dl=e.dl;r.dc=e.dc}
       else{
-        if(bV&&bV.s.d[e.id]){r.dv=e.v-bV.s.d[e.id][0];r.dl=e.l-bV.s.d[e.id][1];r.pv=bV.partial}
-        if(bC&&bC.s.d[e.id]&&!pending(e)){r.dc=cval(e)-bC.s.d[e.id][2];r.pc=bC.partial}
+        if(bV&&bV.s.d[e.id]){r.dv=e.v-bV.s.d[e.id][0];r.dl=e.l-bV.s.d[e.id][1];r.pv=bV.partial;r.bv=bV}
+        if(bC&&bC.s.d[e.id]&&!pending(e)){r.dc=cval(e)-bC.s.d[e.id][2];r.pc=bC.partial;r.bc=bC}
       }
     }
     return r;
@@ -1249,13 +1312,13 @@ window.addEventListener("hashchange",()=>{const h=(location.hash||"").slice(1); 
 const I=n=>'<svg class="i"><use href="#i-'+n+'"/></svg>';
 
 /* ---------- render ---------- */
-function chip(d,partial,base){
+function chip(d,b){
   if(d==null) return '<span class="chip nil">-</span>';
-  if(d===0) return '<span class="chip nil">0</span>';
-  const tip=partial&&base?' title="Counted from the first saved snapshot, '+Math.round((Date.now()-base.s.t)/60000)+' min ago"':"";
-  return '<span class="chip'+(d<0?' neg':'')+(partial?' part':'')+'"'+tip+'>'+(d>0?"+":"")+fmt(d)+'</span>';
+  const tip=b?' title="'+esc(winTip(b))+'"':"";
+  if(d===0) return '<span class="chip nil"'+tip+'>0</span>';
+  return '<span class="chip'+(d<0?' neg':'')+(b&&b.partial?' part':'')+(b&&b.apx?' apx':'')+'"'+tip+'>'+(d>0?"+":"")+fmt(d)+'</span>';
 }
-const dtx=(d,part)=>d==null?'<span class="d nil">-</span>':'<span class="d '+(d>0?"up":d<0?"dn":"nil")+(part?" part":"")+'">'+(d>0?"+":"")+fmt(d)+'</span>';
+const dtx=(d,b)=>d==null?'<span class="d nil">-</span>':'<span class="d '+(d>0?"up":d<0?"dn":"nil")+(b&&b.partial?" part":"")+(b&&b.apx?" apx":"")+'"'+(b?' title="'+esc(winTip(b))+'"':"")+'>'+(d>0?"+":"")+fmt(d)+'</span>';
 function renderHealth(src){
   const box=$("hp"), al=$("alert");
   const bad=src.filter(e=>!isDemo(e)&&(e.gone||e.cOff||e.err)&&(!e.unit||isMon(e.unit)));
@@ -1309,20 +1372,20 @@ function trow(r,pos,x){
     '<td class="c-unit"><b>'+r.ab+'</b>'+(me?'<i class="hl">Highlighted</i>':'')+flag+'<span class="nm">'+esc(r.name.replace(/^PNP /,""))+'</span>'+
       '<small class="msub">'+(e?'<span>'+fmt(r.v)+' views</span><span>'+fmt(r.c)+' comments</span>':'No video yet')+'</small></td>'+
     '<td>'+(e?'<span class="cell"><span class="v">'+fmt(r.v)+'</span><span class="rk2">'+x.rk(r.vr)+'</span></span>':dash)+'</td>'+
-    '<td class="h-likes">'+(e?'<span class="cell"><span class="v">'+fmt(r.l)+'</span>'+(r.dl?'<span class="rk2">'+dtx(r.dl,r.pv)+'</span>':'')+'</span>':dash)+'</td>'+
+    '<td class="h-likes">'+(e?'<span class="cell"><span class="v">'+fmt(r.l)+'</span>'+(r.dl?'<span class="rk2">'+dtx(r.dl,r.bv)+'</span>':'')+'</span>':dash)+'</td>'+
     '<td>'+(e?'<span class="cell"><span class="v'+(pending(e)?' pend':'')+'" title="'+ctip+'">'+fmt(r.c)+'</span><span class="rk2">'+x.rk(r.cr)+'</span></span>':dash)+'</td>'+
     '<td class="h-est est">'+r.ev.toFixed(2)+'%</td><td class="h-est est">'+r.ec.toFixed(2)+'%</td>'+
     '<td class="c-score" title="Views '+r.ev.toFixed(2)+'% + comments '+r.ec.toFixed(2)+'%"><b>'+r.et.toFixed(2)+'%</b>'+(e&&!isDemo(e)?'<a class="watch mwatch" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+e.id+'">Watch</a>':'')+'<div class="track"><i style="width:'+(r.et/x.maxEt*100).toFixed(1)+'%"></i></div></td>'+
-    '<td>'+(e&&(r.dv!=null||r.dc!=null)?dtx(r.dv,r.pv)+' <span class="chg-c">·</span> '+dtx(r.dc,r.pc):dash)+'</td>'+
+    '<td>'+(e&&(r.dv!=null||r.dc!=null)?dtx(r.dv,r.bv)+' <span class="chg-c">·</span> '+dtx(r.dc,r.bc):dash)+'</td>'+
     '<td>'+link+'</td></tr>';
 }
 function tableHtml(list,x,emptyMsg){
   const head='<table class="tbl rk"><thead><tr><th class="c-pos">Rank</th><th class="c-unit">Unit</th>'+
-    '<th>Views<small>and rank</small></th><th class="h-likes">Likes<small>'+S.hV+'h change</small></th>'+
+    '<th>Views<small>and rank</small></th><th class="h-likes">Likes<small>'+wl(S.mV)+' change</small></th>'+
     '<th>'+(S.cmMode==="raw"?"Comments":"Valid comments")+'<small>and rank</small></th>'+
     '<th class="h-est">Views score<small>'+S.wV+'% max</small></th><th class="h-est">Comments score<small>'+S.wC+'% max</small></th>'+
     '<th class="c-score">Score<small>'+(+S.wV + +S.wC)+'% max</small></th>'+
-    '<th>Change<small>views '+S.hV+'h, comments '+S.hC+'h</small></th><th></th></tr></thead><tbody>';
+    '<th>Change<small>views '+wl(S.mV)+', comments '+wl(S.mC)+'</small></th><th></th></tr></thead><tbody>';
   return head+(list.map(o=>trow(o.r,o.pos,x)).join("")||'<tr><td colspan="10" class="none" style="text-align:center;padding:28px">'+emptyMsg+'</td></tr>')+'</tbody></table>';
 }
 
@@ -1433,18 +1496,21 @@ function render(src){
 
   /* changes page */
   const tile=(label,val,sub)=>'<div class="stat card"><span>'+label+'</span><b>'+val+'</b>'+(sub||"")+'</div>';
-  const trend=(d,hrs)=>(d==null||d===0)?"":'<small class="up">'+(d>0?"+":"")+fmt(d)+' in '+hrs+'h</small>';
+  const trend=(d,m,b)=>(d==null||d===0)?"":'<small class="up"'+(b?' title="'+esc(winTip(b))+'"':"")+'>'+(d>0?"+":"")+fmt(d)+' in '+wl(m)+(b&&b.apx?" (approx.)":"")+'</small>';
   $("stats").innerHTML=
     tile("Units with an entry",withV.length+'<i> of '+nMon()+'</i>','<small>Videos found on the channel</small>')+
-    tile("Total views",fmt(sum("v")),trend(sumD("dv"),S.hV))+
-    tile("Total likes",fmt(sum("l")),trend(sumD("dl"),S.hV))+
-    tile(S.cmMode==="raw"?"Total comments":"Valid comments",fmt(sum("c")),trend(sumD("dc"),S.hC))+
+    tile("Total views",fmt(sum("v")),trend(sumD("dv"),S.mV,bV))+
+    tile("Total likes",fmt(sum("l")),trend(sumD("dl"),S.mV,bV))+
+    tile(S.cmMode==="raw"?"Total comments":"Valid comments",fmt(sum("c")),trend(sumD("dc"),S.mC,bC))+
     (withV.length?tile("Leading the contest",esc(lead.ab)+'<i> '+lead.et.toFixed(2)+'%</i>','<small>'+esc(lead.name.replace(/^PNP /,""))+(second?", "+(lead.et-second.et).toFixed(2)+" points ahead of "+esc(second.ab):"")+'</small>'):"");
   const chg=withV.slice().sort((a,b)=>(b.dv==null?-1e15:b.dv)-(a.dv==null?-1e15:a.dv)||a.idx-b.idx);
-  $("chgT").innerHTML='<table class="tbl"><thead><tr><th>Unit</th><th>Views<small>'+S.hV+'h change</small></th><th>Likes<small>'+S.hV+'h change</small></th><th>'+(S.cmMode==="raw"?"Comments":"Valid comments")+'<small>'+S.hC+'h change</small></th></tr></thead><tbody>'+
-    (chg.map(r=>'<tr'+(r.ab===S.hi?' class="me"':'')+'><td class="c-unit"><b>'+r.ab+'</b><span class="nm">'+esc(r.name.replace(/^PNP /,""))+'</span></td><td>'+chip(r.dv,r.pv,bV)+'</td><td>'+chip(r.dl,r.pv,bV)+'</td><td>'+chip(r.dc,r.pc,bC)+'</td></tr>').join("")||'<tr><td colspan="4" class="none" style="text-align:center;padding:28px">No units yet.</td></tr>')+'</tbody></table>';
+  $("chgT").innerHTML='<table class="tbl"><thead><tr><th>Unit</th><th>Views<small>'+wl(S.mV)+' change</small></th><th>Likes<small>'+wl(S.mV)+' change</small></th><th>'+(S.cmMode==="raw"?"Comments":"Valid comments")+'<small>'+wl(S.mC)+' change</small></th></tr></thead><tbody>'+
+    (chg.map(r=>'<tr'+(r.ab===S.hi?' class="me"':'')+'><td class="c-unit"><b>'+r.ab+'</b><span class="nm">'+esc(r.name.replace(/^PNP /,""))+'</span></td><td>'+chip(r.dv,r.bv)+'</td><td>'+chip(r.dl,r.bv)+'</td><td>'+chip(r.dc,r.bc)+'</td></tr>').join("")||'<tr><td colspan="4" class="none" style="text-align:center;padding:28px">No units yet.</td></tr>')+'</tbody></table>';
   $("chgN").textContent="most views gained first";
-  $("chgF").textContent="YouTube only gives current totals, so changes are measured against the numbers saved in this browser. Changes in italics are partial: not enough history has been saved yet, so they count from the first saved snapshot.";
+  lastBase={v:bV,c:bC}; fillWin($("cwV"),S.mV); fillWin($("cwC"),S.mC);
+  const span=b=>b?wl(b.span):"no history yet", adv=winAdvice(S.mV,S.mC,+S.auto);
+  $("chgF").textContent="YouTube only gives current totals, so changes are measured against snapshots saved in this browser each time the dashboard refreshes. Right now views and likes are measured over "+span(bV)+" and comments over "+span(bC)+". Italic figures are partial: not enough history is saved yet. A figure marked with ≈ is approximate: the real gap is far from the window."+
+    (adv?" Auto-refresh runs every "+wl(S.auto)+", longer than your "+wl(adv.w)+" window, so short-window figures will be approximate. Try refreshing every "+wl(adv.sug)+" in Settings.":"");
 
   /* data check page: videos not assigned to a unit */
   $("unm").hidden=!extra.length;
@@ -1580,7 +1646,7 @@ async function refresh0(auto){
     lastUpdate=now; mode="live";
     render(entries);
     if(S.cmMode!=="raw") await syncAll();
-    saveSnap(list);
+    saveSnap(list,now);
     const note=[syncNote,warn].filter(Boolean).join(" ");
     setStatus(note||(entries.length?"":"No carol videos found since "+S.since+". Check the title filter and date in Settings."),!!note||!entries.length);
     busyOff();
@@ -1621,9 +1687,9 @@ function loadDemo(){
   toast("Sample data loaded",{type:"info",text:"These numbers are made up. Add your API key to see live standings.",id:"demo"});
 }
 function csv(){
-  const h=["Position","Unit","Views","Views change","Likes","Likes change","Valid comments","Valid comments change","Raw comments","Views score %","Comments score %","Total score %","Link"];
+  const h=["Position","Unit","Views","Views change ("+wl(S.mV)+")","Likes","Likes change ("+wl(S.mV)+")","Valid comments","Valid comments change ("+wl(S.mC)+")","Raw comments","Views score %","Comments score %","Total score %","Link","Views and likes measured over (min)","Comments measured over (min)"];
   const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
-  const lines=[h.map(q).join(",")].concat(lastRows.map((r,i)=>[i+1,r.name+" ("+r.ab+")",r.v,r.dv,r.l,r.dl,r.c,r.dc,r.craw,r.ev.toFixed(2),r.ec.toFixed(2),r.et.toFixed(2),r.e&&!r.e.id.startsWith("demo")?"https://www.youtube.com/watch?v="+r.e.id:""].map(q).join(",")));
+  const lines=[h.map(q).join(",")].concat(lastRows.map((r,i)=>[i+1,r.name+" ("+r.ab+")",r.v,r.dv,r.l,r.dl,r.c,r.dc,r.craw,r.ev.toFixed(2),r.ec.toFixed(2),r.et.toFixed(2),r.e&&!r.e.id.startsWith("demo")?"https://www.youtube.com/watch?v="+r.e.id:"",r.bv?Math.round(r.bv.span):"",r.bc?Math.round(r.bc.span):""].map(q).join(",")));
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv"}));
   const name="pnp-carol-"+new Date().toISOString().slice(0,16).replace(/[:T]/g,"-")+".csv";
@@ -1669,6 +1735,17 @@ $("navX").onclick=$("scrim").onclick=()=>document.body.classList.remove("nav-ope
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape")document.body.classList.remove("nav-open")});
 document.addEventListener("click",ev=>{const g=ev.target.closest("[data-go]"); if(g) go(g.dataset.go)});
 
+function setWin(key,val){
+  const prev=S[key]; val=+val; if(!(val>0)||prev===val) return;
+  S[key]=val; store.set("pnpcarol.settings",S); rerender();
+  const nm=key==="mV"?"Views and likes":"Comments", b=key==="mV"?lastBase.v:lastBase.c;
+  toast(nm+": "+wl(val)+" window",{type:"ok",id:"win",
+    text:mode==="sample"?"Sample numbers are fixed, so they do not change with the window.":b?winTip(b):"Not enough history saved yet to measure this window.",
+    action:{label:"Undo",fn:()=>{S[key]=prev;store.set("pnpcarol.settings",S);rerender();toast(nm+": back to "+wl(prev),{type:"info",id:"win"})}}});
+}
+$("cwV").onchange=e=>setWin("mV",e.target.value);
+$("cwC").onchange=e=>setWin("mC",e.target.value);
+
 /* ---------- settings page ---------- */
 $("sHi").innerHTML=UNITS.map(u=>'<option value="'+u[0]+'">'+u[0]+" - "+esc(u[1])+"</option>").join("");
 const FIELDS=["sKey","sChan","sFilter","sSince","sWV","sWC","sHV","sHC","sHi","sAuto","sCm","sOwn"];
@@ -1686,10 +1763,17 @@ function showErrors(err){
 function hints(){
   const a=$("sWV").value.trim(), b=$("sWC").value.trim();
   $("wTot").textContent=(a!==""&&b!==""&&isFinite(+a+ +b))?"Maximum total score: "+(+((+a)+(+b)).toFixed(2))+"%":"Maximum total score: enter both weights.";
-  const m=Math.floor(+$("sAuto").value), h=$("autoH");
+  const m=Math.floor(+$("sAuto").value), h=$("autoH"), wh=$("winH");
+  const adv=winAdvice(+$("sHV").value,+$("sHC").value,m>0?m:0);
+  wh.className="hint"+(adv?" warn":"");
+  if(adv){
+    wh.textContent="Your shortest window is "+wl(adv.w)+" but auto-refresh runs every "+wl(m)+", so those figures will be approximate. Suggested: refresh every "+wl(adv.sug)+".";
+    const f=document.createElement("button"); f.type="button"; f.className="lnk"; f.textContent="Set to "+wl(adv.sug);
+    f.onclick=()=>{$("sAuto").value=adv.sug;$("sAuto").dispatchEvent(new Event("input",{bubbles:true}))}; wh.appendChild(f);
+  }else wh.textContent="Changes are measured against snapshots saved each time the dashboard refreshes (about 5 minutes apart at most). Short windows need frequent refresh.";
   if($("sAuto").value.trim()===""||!(m>0)){h.textContent="Auto-refresh is off. Use the Refresh button to update.";h.className="hint";return}
   const runs=1440/m, lo=Math.round(runs*5), hi=Math.round(runs*10);
-  h.textContent="About "+fmt(lo)+" to "+fmt(hi)+" of your 10,000 daily quota units"+(hi>10000?". This may use up the daily quota.":".");
+  h.textContent="About "+fmt(lo)+" to "+fmt(hi)+" of your 10,000 daily quota units, and more when comments change"+(hi>10000?". This may use up the daily quota.":".");
   h.className="hint"+(hi>10000?" warn":"");
 }
 function syncBar(){
@@ -1701,7 +1785,7 @@ function syncBar(){
 function fillForm(){
   $("sHi").innerHTML=monList().map(u=>'<option value="'+u[0]+'">'+u[0]+" - "+esc(u[1])+"</option>").join("");
   $("sKey").value=S.apiKey;$("sChan").value=S.channelId;$("sFilter").value=S.filter;$("sSince").value=S.since;
-  $("sWV").value=S.wV;$("sWC").value=S.wC;$("sHV").value=S.hV;$("sHC").value=S.hC;$("sHi").value=S.hi;$("sAuto").value=S.auto;$("sCm").value=S.cmMode;$("sOwn").value=S.exOwn;
+  $("sWV").value=S.wV;$("sWC").value=S.wC;$("sHV").innerHTML=winOpts(S.mV);$("sHV").value=S.mV;$("sHC").innerHTML=winOpts(S.mC);$("sHC").value=S.mC;$("sHi").value=S.hi;$("sAuto").value=S.auto;$("sCm").value=S.cmMode;$("sOwn").value=S.exOwn;
   $("sKey").type="password";$("sKeyShow").textContent="Show";$("sKeyShow").setAttribute("aria-pressed","false");
   setKeyMsg(KEYHINT); showErrors({}); formSnap=JSON.stringify(raw()); hints(); syncBar();
 }
@@ -1714,8 +1798,7 @@ function validate(){
   const num=(id,msg,min,max,int)=>{const t=r[id].trim(),n=Number(t);if(t===""||!isFinite(n)||n<min||n>max||(int&&!Number.isInteger(n))){err[id]=msg;return null}return n};
   v.wV=num("sWV","Enter a number from 0 to 100.",0,100);
   v.wC=num("sWC","Enter a number from 0 to 100.",0,100);
-  v.hV=num("sHV","Enter whole hours from 1 to 168. History is kept for 7 days.",1,168,true);
-  v.hC=num("sHC","Enter whole hours from 1 to 168. History is kept for 7 days.",1,168,true);
+  v.mV=+r.sHV||DEF.mV; v.mC=+r.sHC||DEF.mC;
   v.auto=num("sAuto","Enter whole minutes from 0 to 1440. 0 turns auto-refresh off.",0,1440,true);
   v.cmMode=r.sCm; v.exOwn=r.sOwn; v.hi=r.sHi; v.mon=S.mon;
   return {err,v};
@@ -1861,7 +1944,7 @@ function renderBackup(){
   const u=storageUse(), pct=Math.min(100,u/5e6*100);
   $("bkTiles").innerHTML=
     statTile("Videos saved",fmt(Object.keys(KN.v).length),"<small>Last good numbers</small>")+
-    statTile("Change snapshots",fmt(snaps().length),"<small>Kept for 7 days</small>")+
+    statTile("Change snapshots",fmt(snaps().length),"<small>Every 5 min for 48 h, then hourly, 7 days</small>")+
     statTile("Comment decisions",fmt(Object.keys(OVC).length),"<small>Marked spam or valid</small>")+
     statTile("Video choices",fmt(Object.keys(OVR).length),"<small>Assigned or ignored</small>")+
     statTile("Browser storage",kb(u),'<div class="meter"><i style="width:'+pct.toFixed(1)+'%"></i></div><small>About '+pct.toFixed(0)+'% of roughly 5 MB</small>');
@@ -1908,7 +1991,7 @@ $("bkPrev").onclick=ev=>{
   if(!ev.target.closest("#bkGo")||!restoreData) return;
   const {d}=restoreData;
   const ok=[store.set("pnpcarol.known",d.known),store.set("pnpcarol.snaps",d.snaps||[]),store.set("pnpcarol.override",d.override||{}),store.set("pnpcarol.cmo",d.cmo||{}),
-    store.set("pnpcarol.settings",Object.assign({},DEF,d.settings,{apiKey:S.apiKey}))];
+    store.set("pnpcarol.settings",Object.assign({},DEF,migrate(d.settings),{apiKey:S.apiKey}))];
   if(ok.includes(false)){toast("Restore failed",{type:"err",text:"The browser storage is full, so the backup could not be saved here.",id:"bkfile"});return}
   clearInterval(timer);
   try{sessionStorage.setItem("pnpcarol.toast",JSON.stringify({title:"Backup restored",type:"ok",text:fmt(Object.keys(d.known.v).length)+" videos, "+fmt((d.snaps||[]).length)+" snapshots and your decisions are back."}))}catch(e){}

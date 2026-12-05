@@ -130,7 +130,7 @@ Settings is a page in the side menu (not a pop-up). Nothing changes until you pr
 | Title contains | Only videos whose title contains one of these comma-separated phrases are tracked. Default: `christmas carol, online carol`. |
 | Published on or after | Keeps earlier contest years out. Default: 2026-11-01. |
 | Views / Comments weight | Score weights. Default: 15% and 10%. |
-| Change windows | Hours used for the "change" figures. Default: 3 hours for views and likes, 12 hours for comments. |
+| Change windows | How far back the "change" figures look, chosen from 5 min, 10 min, 15 min, 30 min, 1 h, 2 h, 3 h, 6 h, 12 h and 24 h. One for views and likes (default 3 h) and one for comments (default 12 h). Stored in minutes. The same two dropdowns are on the **Changes** page and write to the same saved setting. Settings saved by an older version (in hours) are converted once, and old backups still restore. |
 | Units to monitor | Chosen on the Data check page, not in Settings. Scores and ranks are worked out among the monitored units only, and comments are counted only for them, which saves YouTube quota. Default: all units. |
 | Highlight unit | The unit shown on the standing card. You can also change it on the Dashboard card. Default: ITMS. |
 | Auto-refresh | Minutes between automatic refreshes. 0 turns it off. |
@@ -154,6 +154,9 @@ The unit list is at the top of the script in `index.html` (`const UNITS`). To ad
 YouTube only provides current totals, so the dashboard saves a snapshot of the numbers each time it refreshes (at least 5 minutes apart) and compares against it. Snapshots are kept for 7 days in the browser.
 
 - Changes shown in *italics* are partial: there is not enough history yet, so they count from the first snapshot saved in that browser.
+- A figure marked **≈** is approximate: snapshots only exist when the dashboard refreshes (at least about 5 minutes apart), so the real gap can be far from the window. Hover a figure for the time it was really measured over, for example "Measured over 32 min". The note under the Changes table also states it, and the CSV adds two columns with the measured minutes.
+- Short windows need frequent refresh. Auto-refresh every 5 minutes uses roughly 1,500 to 3,000 of your 10,000 daily quota units, and more when comments change. Settings shows this estimate, and warns you if your shortest window is shorter than the auto-refresh interval.
+- Snapshots are kept every 5 minutes for 48 hours, then thinned to one per hour up to 7 days, so browser storage stays small.
 - Snapshots belong to one browser. Another browser or device builds its own history.
 - If you change the comment counting mode, the comment change figures can be wrong until new snapshots are saved under the new mode.
 
