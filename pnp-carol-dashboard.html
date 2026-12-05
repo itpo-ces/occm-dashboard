@@ -143,6 +143,8 @@ html.nav-closed .side{visibility:hidden;overflow:hidden;padding:0;border:0}
 .opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .opt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:15px;color:var(--mut)}
 .opt b{color:var(--ink);font-size:23px;font-weight:700}
+.opt.na{border-style:dashed;font-size:13px;display:flex;align-items:center;gap:6px;cursor:help}
+.opt.na b{font-size:14px;font-weight:600;color:var(--mut)}
 .note{margin:16px 0 0;color:var(--faint);font-size:13px}
 .nb p{margin:8px 0 0;color:var(--faint);font-size:13px}
 @container (max-width:1020px){
@@ -1288,6 +1290,7 @@ function render(src){
       const nv=needFor(me,t,"v",rows), nc=needFor(me,t,"c",rows), opts=[];
       if(nv!=null) opts.push('<span class="opt"><b>+'+fmt(nv)+'</b> views</span>');
       if(nc!=null) opts.push('<span class="opt"><b>+'+fmt(nc)+'</b> '+cw+'</span>');
+      else if(nv!=null) opts.push('<span class="opt na" title="Even if '+esc(me.ab)+' had far more '+cw+' than every other unit, '+esc(t.ab)+"'s lead in views keeps it ahead. Only views can close this gap.\">"+'<b>Not enough</b> '+cw+' alone</span>');
       return '<div class="nb"><div class="need-h">To pass '+esc(t.ab)+tag+'</div>'+
         (opts.length?'<div class="opts">'+opts.join("")+'</div>':'<p>It takes a mix of more views and more '+cw+'.</p>')+'</div>';
     };
