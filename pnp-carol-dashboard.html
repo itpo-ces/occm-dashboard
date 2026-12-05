@@ -380,6 +380,24 @@ a.watch:hover{text-decoration:underline}
 .lnk{border:0;background:transparent;color:var(--accent);font-weight:650;cursor:pointer;padding:0 0 0 4px;text-decoration:underline}
 @media (max-width:560px){.wins{width:100%}.wins label{flex:1;justify-content:space-between}}
 
+.rgbar{padding:0 22px 16px;display:grid;gap:12px}
+.rgpre{display:flex;gap:8px;flex-wrap:wrap}
+.rgpre button{border:1px solid var(--line);background:var(--surface);color:var(--mut);border-radius:99px;padding:6px 14px;cursor:pointer}
+.rgpre button:hover{background:var(--hover)}
+.rgpre button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.rgin{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.rgin label{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px}
+.rgin input[type=datetime-local]{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:7px 10px;font:inherit}
+.rgin input:disabled{opacity:.55}
+.rgck{cursor:pointer}
+.tbl th.srt{cursor:pointer;user-select:none}
+.tbl th.srt:hover{color:var(--ink)}
+.tbl th.srt.on{color:var(--accent)}
+.tbl th.srt.on::after{content:" \25BE";font-size:11px}
+.rk-up{color:var(--pos);font-weight:600}.rk-dn{color:var(--neg);font-weight:600}.rk-eq{color:var(--faint)}
+.rgx{color:var(--faint);font-size:12px;display:block}
+@media (max-width:560px){.rgbar{padding:0 16px 14px}.rgin label{width:100%;justify-content:space-between}.rgin input[type=datetime-local]{flex:1;min-width:0}.ch .actions{width:100%}.ch .seg{flex:1}.ch .seg button{flex:1}}
+
 /* confirm dialog */
 dialog{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:0;width:min(440px,94vw);box-shadow:0 20px 60px rgb(0 0 0/.25)}
 dialog::backdrop{background:rgb(10 15 26/.45);backdrop-filter:blur(3px)}
@@ -682,10 +700,28 @@ body.sb-on #toasts{bottom:92px}
           <div class="stats" id="stats"></div>
           <section class="card tcard" aria-label="Changes by unit">
             <div class="ch"><h2>Changes<span id="chgN"></span></h2>
+              <div class="actions">
+                <div class="seg" id="chgMode" role="group" aria-label="Change range"><button type="button" data-m="roll" class="on">Rolling window</button><button type="button" data-m="range">Custom range</button></div>
+                <button class="btn" id="bChgCsv" type="button">Export CSV</button>
+              </div></div>
+            <div class="rgbar" id="rollBox">
               <div class="wins">
                 <label>Views and likes <select class="wsel" id="cwV" aria-label="Views and likes change window"></select></label>
                 <label>Comments <select class="wsel" id="cwC" aria-label="Comments change window"></select></label>
-              </div></div>
+              </div>
+            </div>
+            <div class="rgbar" id="rngBox" hidden>
+              <div class="rgpre" id="rgPre" role="group" aria-label="Quick ranges">
+                <button type="button" data-p="today">Today</button><button type="button" data-p="yesterday">Yesterday</button><button type="button" data-p="7d">Last 7 days</button><button type="button" data-p="contest">Since contest start</button>
+              </div>
+              <div class="rgin">
+                <label>From <input type="datetime-local" id="rgF" step="60"></label>
+                <label>To <input type="datetime-local" id="rgT" step="60"></label>
+                <label class="rgck"><input type="checkbox" id="rgNow"> Until now</label>
+              </div>
+              <p class="ferr" id="rgErr" role="alert" hidden></p>
+              <p class="hint" id="rgCov" style="margin:0"></p>
+            </div>
             <div class="tw" id="chgT"></div>
             <p class="fine" id="chgF"></p>
           </section>
@@ -1081,6 +1117,12 @@ function pickBase(list,win){
 }
 function winTip(b){
   if(!b) return "";
+  if(b.rng){
+    let t="Measured from "+fdt(b.aT)+" to "+fdt(b.bT)+" ("+wl((b.bT-b.aT)/60e3)+").";
+    if(b.partial) t+=" This counts from the first saved snapshot available, so it covers less than the range you chose.";
+    else if(b.apx) t+=" Approximate: the nearest saved snapshots are not exactly at the times you chose.";
+    return t;
+  }
   if(b.partial) return "Only "+wl(b.span)+" of history is saved so far, so this counts from the first saved snapshot (window "+wl(b.win)+").";
   if(b.apx) return "Approximate: measured over "+wl(b.span)+" instead of "+wl(b.win)+"."+(b.span>b.win?" Refresh more often for exact figures.":"");
   return "Measured over "+wl(b.span)+".";
@@ -1094,13 +1136,14 @@ function winAdvice(mV,mC,auto){
 /* ---------- snapshots for change tracking ---------- */
 const snaps=()=>store.get("pnpcarol.snaps",[]);
 const SNAP_MIN=4*60e3; /* about 5 minutes apart, with room for timer drift */
-/* full detail for 48 hours, then one per hour, up to 7 days */
+/* full detail for 48 hours, then one per hour up to 7 days, then one per day up to 90 days */
 function thin(list,now){
-  const full=now-48*3600e3, old=now-7*86400e3, seen=new Set(), out=[];
+  const full=now-48*3600e3, week=now-7*86400e3, old=now-90*86400e3, seen=new Set(), out=[];
   for(const s of list){
     if(s.t<=old) continue;
     if(s.t>full){out.push(s);continue}
-    const k=Math.floor(s.t/3600e3); if(seen.has(k)) continue; seen.add(k); out.push(s);
+    const d=new Date(s.t), k=s.t>week?"h"+Math.floor(s.t/3600e3):"d"+d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();
+    if(seen.has(k)) continue; seen.add(k); out.push(s);
   }
   return out;
 }
@@ -1512,6 +1555,8 @@ function render(src){
   $("chgF").textContent="YouTube only gives current totals, so changes are measured against snapshots saved in this browser each time the dashboard refreshes. Right now views and likes are measured over "+span(bV)+" and comments over "+span(bC)+". Italic figures are partial: not enough history is saved yet. A figure marked with ≈ is approximate: the real gap is far from the window."+
     (adv?" Auto-refresh runs every "+wl(S.auto)+", longer than your "+wl(adv.w)+" window, so short-window figures will be approximate. Try refreshing every "+wl(adv.sug)+" in Settings.":"");
 
+  chgView(rows,withV,src);
+
   /* data check page: videos not assigned to a unit */
   $("unm").hidden=!extra.length;
   if(extra.length){
@@ -1735,6 +1780,140 @@ $("navX").onclick=$("scrim").onclick=()=>document.body.classList.remove("nav-ope
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape")document.body.classList.remove("nav-open")});
 document.addEventListener("click",ev=>{const g=ev.target.closest("[data-go]"); if(g) go(g.dataset.go)});
 
+/* ---------- custom range (from / to) on the Changes page ---------- */
+const RNGK="pnpcarol.range";
+let RNG=Object.assign({mode:"roll",preset:"today",from:null,to:null},store.get(RNGK,{}));
+let rngSort="dv", lastChg=null;
+const saveRng=()=>store.set(RNGK,RNG);
+const fdt=t=>new Date(t).toLocaleString("en-PH",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+const pad2=n=>String(n).padStart(2,"0");
+const toInput=ms=>{const d=new Date(ms);return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())+"T"+pad2(d.getHours())+":"+pad2(d.getMinutes())};
+const PRESETS={today:"Today",yesterday:"Yesterday","7d":"Last 7 days",contest:"Since contest start"};
+function rangeBounds(ref){
+  const d0=new Date(ref); d0.setHours(0,0,0,0); const today=d0.getTime();
+  if(RNG.preset==="today") return {from:today,to:ref,nowTo:true};
+  if(RNG.preset==="yesterday"){const y=new Date(today);y.setDate(y.getDate()-1);return {from:y.getTime(),to:today,nowTo:false}}
+  if(RNG.preset==="7d") return {from:ref-7*86400e3,to:ref,nowTo:true};
+  if(RNG.preset==="contest"){const t=new Date((S.since||"2026-11-01")+"T00:00:00").getTime();return {from:isNaN(t)?ref-7*86400e3:t,to:ref,nowTo:true}}
+  const f=RNG.from==null?ref-86400e3:RNG.from;
+  return {from:f,to:RNG.to==null?ref:RNG.to,nowTo:RNG.to==null};
+}
+/* difference between two saved snapshots, per unit, with rank and score before and after */
+function rangeData(rows,src){
+  if(mode==="sample") return {err:"Custom ranges need saved history. Sample data has none, so connect your API key and let the dashboard refresh for a while."};
+  const list=snaps().slice().sort((a,b)=>a.t-b.t);
+  if(!list.length) return {err:"No history is saved yet. Keep the dashboard refreshing, then pick a range."};
+  const ref=lastUpdate||Date.now(), bnd=rangeBounds(ref);
+  if(!(bnd.from<bnd.to)) return {err:"From must be earlier than To."};
+  const cur={t:ref,d:{}}; src.forEach(e=>{cur.d[e.id]=[e.v,e.l,cval(e)]});
+  const all=list.concat(bnd.nowTo||bnd.to>=ref-30e3?[cur]:[]);
+  const near=ts=>all.reduce((b,s)=>Math.abs(s.t-ts)<Math.abs(b.t-ts)?s:b,all[0]);
+  const first=all[0].t, last=all[all.length-1].t;
+  const fC=Math.max(bnd.from,first), tC=Math.min(bnd.to,ref), clamp=bnd.from<first-60e3;
+  if(!(fC<tC)) return {err:"This range is outside the saved history ("+fdt(first)+" to "+fdt(last)+").",first,last};
+  const A=near(fC), B=bnd.nowTo?cur:near(tC);
+  if(!(A.t<B.t)) return {err:"No two saved snapshots fall inside this range. Pick a wider range.",first,last};
+  const reqSpan=tC-fC, tol=Math.max(10*60e3,reqSpan*.1);
+  const apx=Math.abs(A.t-fC)>tol||(!bnd.nowTo&&Math.abs(B.t-tC)>tol);
+  /* previous period of the same length, for pace comparison */
+  const p0=fC-reqSpan, hasPrev=p0>=first-tol, P=hasPrev?near(p0):null, prevOk=P&&P.t<A.t;
+  const sc=(snap,col)=>{
+    const v=r=>{const a=r.e&&snap.d[r.e.id];return a?a[0]:0}, c=r=>{const a=r.e&&snap.d[r.e.id];return a?a[2]:0};
+    const w=rows.filter(r=>r.e), mv=Math.max(1,...w.map(v)), mc=Math.max(1,...w.map(c)), m=new Map();
+    w.forEach(r=>m.set(r.ab,S.wV*v(r)/mv+S.wC*c(r)/mc));
+    const vals=[...m.values()]; w.forEach(r=>{const s=m.get(r.ab);m.set(r.ab,{s,rk:1+vals.filter(x=>x>s+1e-9).length})});
+    return m;
+  };
+  const sA=sc(A),sB=sc(B), out=[];
+  rows.filter(r=>r.e).forEach(r=>{
+    const id=r.e.id, b=B.d[id]; let a=A.d[id], aT=A.t, partial=clamp;
+    if(!a){const s=all.find(x=>x.t>A.t&&x.t<B.t&&x.d[id]); if(s){a=s.d[id];aT=s.t;partial=true}}
+    const o={r,ab:r.ab,idx:r.idx,dv:null,dl:null,dc:null,rate:null,share:null,ds:null,rkA:null,rkB:null,pace:null,b:null};
+    if(a&&b){
+      o.dv=b[0]-a[0]; o.dl=b[1]-a[1]; o.dc=(pending(r.e)?null:b[2]-a[2]);
+      const hrs=(B.t-aT)/3600e3; o.rate=hrs>0?o.dv/hrs:null;
+      o.b={rng:true,aT,bT:B.t,partial,apx:!partial&&apx};
+      const x=sA.get(r.ab),y=sB.get(r.ab); if(x&&y){o.ds=y.s-x.s;o.rkA=x.rk;o.rkB=y.rk}
+      if(prevOk&&P.d[id]&&o.rate!=null){const ph=(A.t-P.t)/3600e3, pg=a[0]-P.d[id][0]; if(pg>0&&ph>0) o.pace=o.rate/(pg/ph)-1}
+    }
+    out.push(o);
+  });
+  const sum=k=>out.reduce((s,o)=>s+(o[k]||0),0), tv=sum("dv");
+  out.forEach(o=>{o.share=o.dv!=null&&tv>0?o.dv/tv:null});
+  return {A,B,P:prevOk?P:null,rows:out,first,last,clamp,apx,reqSpan,tot:{dv:tv,dl:sum("dl"),dc:sum("dc")},hrs:(B.t-A.t)/3600e3};
+}
+function chgView(rows,withV,src){
+  const rg=RNG.mode==="range";
+  $("chgMode").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.m===(rg?"range":"roll")));
+  $("rollBox").hidden=rg; $("rngBox").hidden=!rg;
+  if(!rg){
+    lastChg={mode:"roll",head:["Unit","Name","Views change ("+wl(S.mV)+")","Likes change ("+wl(S.mV)+")","Comments change ("+wl(S.mC)+")","Views and likes measured over (min)","Comments measured over (min)"],
+      rows:withV.slice().sort((a,b)=>(b.dv==null?-1e15:b.dv)-(a.dv==null?-1e15:a.dv)||a.idx-b.idx).map(r=>[r.ab,r.name,r.dv,r.dl,r.dc,r.bv?Math.round(r.bv.span):"",r.bc?Math.round(r.bc.span):""])};
+    return;
+  }
+  document.querySelectorAll("#rgPre button").forEach(b=>b.classList.toggle("on",b.dataset.p===RNG.preset));
+  const ref=lastUpdate||Date.now(), bnd=rangeBounds(ref), ae=document.activeElement;
+  if(!(ae&&(ae.id==="rgF"||ae.id==="rgT"))){$("rgF").value=toInput(bnd.from);$("rgT").value=toInput(bnd.to)}
+  $("rgNow").checked=bnd.nowTo; $("rgT").disabled=bnd.nowTo;
+  const D=rangeData(rows,src), er=$("rgErr");
+  $("rgCov").textContent=D.first?"Saved history covers "+fdt(D.first)+" to "+fdt(D.last)+".":"";
+  er.hidden=!D.err; er.textContent=D.err||"";
+  const tile=(l,v,s)=>'<div class="stat card"><span>'+l+'</span><b>'+v+'</b>'+(s||"")+'</div>';
+  if(D.err){
+    $("stats").innerHTML=""; $("chgT").innerHTML='<p class="none" style="padding:28px;text-align:center">'+esc(D.err)+'</p>';
+    $("chgN").textContent="custom range"; $("chgF").textContent=D.first?"Saved history covers "+fdt(D.first)+" to "+fdt(D.last)+".":"Snapshots are saved each time the dashboard refreshes.";
+    lastChg=null; return;
+  }
+  const hl=n=>fmt(Math.round(n)), rate=n=>n==null?"-":(Math.abs(n)<10?n.toFixed(1):hl(n));
+  const sort={dv:o=>o.dv,rate:o=>o.rate,share:o=>o.share,dl:o=>o.dl,dc:o=>o.dc,ds:o=>o.ds,pace:o=>o.pace}[rngSort]||(o=>o.dv);
+  const rowsS=D.rows.slice().sort((a,b)=>{const x=sort(a),y=sort(b);return (y==null?-1e15:y)-(x==null?-1e15:x)||a.idx-b.idx});
+  const top=rowsS.find(o=>o.dv!=null), climb=D.rows.filter(o=>o.rkA!=null&&o.rkB!=null).sort((a,b)=>(b.rkA-b.rkB)-(a.rkA-a.rkB))[0];
+  $("stats").innerHTML=
+    tile("Range",wl(D.hrs*60),'<small>'+fdt(D.A.t)+' to '+fdt(D.B.t)+'</small>')+
+    tile("Views gained","+"+fmt(D.tot.dv),'<small class="up">'+rate(D.hrs>0?D.tot.dv/D.hrs:0)+' per hour across all units</small>')+
+    tile("Likes gained","+"+fmt(D.tot.dl),"")+
+    tile(S.cmMode==="raw"?"Comments gained":"Valid comments gained","+"+fmt(D.tot.dc),"")+
+    (top?tile("Top gainer",esc(top.ab)+'<i> +'+fmt(top.dv)+'</i>','<small>'+(climb&&climb.rkA-climb.rkB>0?"Biggest climb: "+esc(climb.ab)+" #"+climb.rkA+" to #"+climb.rkB:"No change in rank order")+'</small>'):"");
+  const th=(k,l,s)=>'<th class="srt'+(rngSort===k?" on":"")+'" data-sk="'+k+'" tabindex="0" aria-sort="'+(rngSort===k?"descending":"none")+'">'+l+(s?'<small>'+s+'</small>':"")+'</th>';
+  const rkx=o=>o.rkA==null?'<span class="none">-</span>':'#'+o.rkA+' to #'+o.rkB+' <span class="'+(o.rkB<o.rkA?"rk-up":o.rkB>o.rkA?"rk-dn":"rk-eq")+'">'+(o.rkB<o.rkA?"\u25B2"+(o.rkA-o.rkB):o.rkB>o.rkA?"\u25BC"+(o.rkB-o.rkA):"=")+'</span>';
+  $("chgT").innerHTML='<table class="tbl"><thead><tr><th>Unit</th>'+th("dv","Views","gained")+th("rate","Pace","views per hour")+th("share","Share","of views gained")+th("dl","Likes","gained")+th("dc",S.cmMode==="raw"?"Comments":"Valid comments","gained")+th("ds","Score","points change")+'<th>Rank<small>start to end</small></th>'+th("pace","Pace vs previous",D.P?"vs "+wl(D.hrs*60)+" before":"no earlier history")+'</tr></thead><tbody>'+
+    (rowsS.map(o=>'<tr'+(o.ab===S.hi?' class="me"':'')+'><td class="c-unit"><b>'+o.ab+'</b><span class="nm">'+esc(o.r.name.replace(/^PNP /,""))+'</span></td><td>'+chip(o.dv,o.b)+'</td><td>'+(o.rate==null?'<span class="none">-</span>':rate(o.rate))+'</td><td>'+(o.share==null?'<span class="none">-</span>':(o.share*100).toFixed(1)+'%')+'</td><td>'+chip(o.dl,o.b)+'</td><td>'+chip(o.dc,o.b)+'</td><td>'+(o.ds==null?'<span class="none">-</span>':'<span class="d '+(o.ds>0?"up":o.ds<0?"dn":"nil")+'">'+(o.ds>0?"+":"")+o.ds.toFixed(2)+'</span>')+'</td><td>'+rkx(o)+'</td><td>'+(o.pace==null?'<span class="none">-</span>':'<span class="d '+(o.pace>0?"up":o.pace<0?"dn":"nil")+'">'+(o.pace>0?"\u25B2 ":o.pace<0?"\u25BC ":"")+Math.abs(Math.round(o.pace*100))+'%</span>')+'</td></tr>').join("")||'<tr><td colspan="9" class="none" style="text-align:center;padding:28px">No units yet.</td></tr>')+'</tbody></table>';
+  $("chgN").textContent="click a heading to sort";
+  const notes=[];
+  notes.push("Measured from the snapshot saved "+fdt(D.A.t)+" to "+(rangeBounds(ref).nowTo?"the latest numbers":"the snapshot saved "+fdt(D.B.t))+". Hover a figure for the exact times.");
+  if(D.clamp) notes.push("The range starts before the saved history, so it is counted from "+fdt(D.A.t)+".");
+  if(D.apx) notes.push("Figures marked \u2248 are approximate: the nearest saved snapshot is not exactly at the time you chose (snapshots are 5 minutes apart for 48 hours, then hourly for 7 days, then daily).");
+  notes.push("Score and rank use the monitored units only. Pace compares views per hour with the period of the same length just before the range"+(D.P?".":", which is not covered by saved history yet."));
+  $("chgF").textContent=notes.join(" ");
+  lastChg={mode:"range",head:["Unit","Name","From (snapshot)","To (snapshot)","Views gained","Views per hour","Share of views gained %","Likes gained","Comments gained","Score change (points)","Rank at start","Rank at end","Pace vs previous period %"],
+    rows:rowsS.map(o=>[o.ab,o.r.name,new Date(o.b?o.b.aT:D.A.t).toISOString(),new Date(D.B.t).toISOString(),o.dv,o.rate==null?"":+o.rate.toFixed(2),o.share==null?"":+(o.share*100).toFixed(2),o.dl,o.dc,o.ds==null?"":+o.ds.toFixed(3),o.rkA,o.rkB,o.pace==null?"":Math.round(o.pace*100)])};
+}
+function setRange(patch,msg){
+  Object.assign(RNG,patch); saveRng(); rerender();
+  if(msg) toast(msg,{type:"info",id:"rng",ms:2200});
+}
+$("chgMode").onclick=e=>{const b=e.target.closest("[data-m]"); if(!b||RNG.mode===b.dataset.m) return;
+  if(b.dataset.m==="range"&&mode==="sample"){toast("Custom range needs saved history",{type:"warn",text:"Sample data has no saved snapshots. Connect your API key and let the dashboard refresh.",id:"rng"})}
+  setRange({mode:b.dataset.m},b.dataset.m==="range"?"Custom range: "+(PRESETS[RNG.preset]||"custom"):"Rolling window: "+wl(S.mV)+" and "+wl(S.mC))};
+$("rgPre").onclick=e=>{const b=e.target.closest("[data-p]"); if(b) setRange({preset:b.dataset.p,from:null,to:null},"Range: "+PRESETS[b.dataset.p])};
+function rgEdit(){
+  const f=Date.parse($("rgF").value), t=Date.parse($("rgT").value);
+  if(isNaN(f)){return}
+  setRange({preset:"custom",from:f,to:$("rgNow").checked||isNaN(t)?null:t});
+}
+$("rgF").onchange=rgEdit; $("rgT").onchange=rgEdit;
+$("rgNow").onchange=()=>{const b=rangeBounds(lastUpdate||Date.now()); setRange({preset:"custom",from:b.from,to:$("rgNow").checked?null:b.to},$("rgNow").checked?"Range runs until now":null)};
+$("chgT").addEventListener("click",e=>{const h=e.target.closest("th[data-sk]"); if(h){rngSort=h.dataset.sk;rerender()}});
+$("chgT").addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ") return; const h=e.target.closest("th[data-sk]"); if(h){e.preventDefault();rngSort=h.dataset.sk;rerender()}});
+$("bChgCsv").onclick=()=>{
+  if(!lastChg||!lastChg.rows.length){toast("Nothing to export yet",{type:"warn",text:RNG.mode==="range"?"Pick a range that has saved history first.":"Load data first.",id:"csv"});return}
+  const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([[lastChg.head.map(q).join(",")].concat(lastChg.rows.map(r=>r.map(q).join(","))).join("\n")],{type:"text/csv"}));
+  const name="pnp-carol-changes-"+lastChg.mode+"-"+new Date().toISOString().slice(0,16).replace(/[:T]/g,"-")+".csv"; a.download=name; a.click();
+  toast("CSV exported",{type:"ok",text:lastChg.rows.length+" units saved as "+name+".",id:"csv"});
+};
+
 function setWin(key,val){
   const prev=S[key]; val=+val; if(!(val>0)||prev===val) return;
   S[key]=val; store.set("pnpcarol.settings",S); rerender();
@@ -1944,7 +2123,7 @@ function renderBackup(){
   const u=storageUse(), pct=Math.min(100,u/5e6*100);
   $("bkTiles").innerHTML=
     statTile("Videos saved",fmt(Object.keys(KN.v).length),"<small>Last good numbers</small>")+
-    statTile("Change snapshots",fmt(snaps().length),"<small>Every 5 min for 48 h, then hourly, 7 days</small>")+
+    statTile("Change snapshots",fmt(snaps().length),"<small>5 min for 48 h, hourly for 7 days, then daily</small>")+
     statTile("Comment decisions",fmt(Object.keys(OVC).length),"<small>Marked spam or valid</small>")+
     statTile("Video choices",fmt(Object.keys(OVR).length),"<small>Assigned or ignored</small>")+
     statTile("Browser storage",kb(u),'<div class="meter"><i style="width:'+pct.toFixed(1)+'%"></i></div><small>About '+pct.toFixed(0)+'% of roughly 5 MB</small>');
