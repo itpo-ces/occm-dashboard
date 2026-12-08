@@ -6,7 +6,7 @@ It runs entirely in the browser. There is no server, no build step and no databa
 
 ## Features
 
-- A **side menu** with ten pages: **Dashboard**, **Ranking**, **Changes**, **Engagement Integrity**, **Unit Intelligence**, **Comment review**, **Data check**, **Share kit**, **Back up data** and **Settings**. On a phone the menu opens from the menu button.
+- A **side menu** with ten pages: **Dashboard**, **Ranking**, **Changes**, **Engagement Integrity**, **Unit Intelligence**, **Comment review**, **Data check**, **Share kit**, **Back up data** and **Settings**. On a phone the menu opens from the menu button and scrolls to show all options.
 - **Dashboard**: a standing card for the highlighted unit, then a short ranking (the top two units and the units around the highlighted one).
   - The card shows rank, total score, current views and comments (raw and valid), the points behind the next unit and the leader, and how many more views or valid comments it would take to pass each of them.
   - **Pick the highlighted unit on the card.** Open the unit box, type to search, and choose. The review panel and the standing card switch together. The choice is saved in this browser.

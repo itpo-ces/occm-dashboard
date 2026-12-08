@@ -502,7 +502,8 @@ body.sb-on #toasts{bottom:92px}
 @media (min-width:901px){.navx{display:none!important}}
 @media (max-width:900px){
   .app,html.nav-closed .app{grid-template-columns:minmax(0,1fr)}
-  .side,html.nav-closed .side{position:fixed;left:0;top:0;bottom:0;height:auto;width:min(320px,86vw);visibility:visible;padding:20px 12px 14px;border-right:1px solid var(--line);transform:translateX(-104%);transition:transform .22s ease;overflow-y:auto}
+  .side,html.nav-closed .side{position:fixed;left:0;top:0;bottom:0;height:100vh;height:100dvh;width:min(320px,86vw);visibility:visible;padding:20px 12px 14px;border-right:1px solid var(--line);transform:translateX(-104%);transition:transform .22s ease;overflow-y:auto}
+  .side>.brand,.side>nav,.side>.sf{flex-shrink:0}
   body.nav-open .side{transform:none;box-shadow:0 0 60px rgb(0 0 0/.35)}
   .scrim{display:block;position:fixed;inset:0;background:rgb(5 12 14/.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:35}
   body.nav-open .scrim{opacity:1;pointer-events:auto}
