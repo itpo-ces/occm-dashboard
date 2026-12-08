@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="occms-favicon.png">
 <title>PNP Online Christmas Carol 2026 - Engagement Standings</title>
 <script>
 try{var p=localStorage.getItem("pnpcarol.theme")||"auto";var t=p==="auto"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):p;document.documentElement.dataset.theme=t;document.documentElement.dataset.pref=p;if(localStorage.getItem("pnpcarol.nav")==="0")document.documentElement.classList.add("nav-closed")}catch(e){document.documentElement.dataset.theme="light"}
@@ -38,7 +39,7 @@ button,input,select{font:inherit;color:inherit}
 .bt{display:flex;flex-direction:column;min-width:0;line-height:1.2}
 .bt b{font-size:17px;letter-spacing:.02em}
 .bt small{font-size:11.5px;color:var(--mut);font-weight:500;margin-top:2px}
-.logo{flex:none;width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+.logo{flex:none;width:32px;height:32px;border-radius:9px;background:var(--surface);display:block;object-fit:cover;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
 .navx{display:none;position:absolute;right:12px;top:12px}
 .nl{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:600;padding:14px 12px 6px}
 .ni{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;border-radius:11px;padding:10px 12px;cursor:pointer;color:var(--mut);font-weight:500;text-align:left;transition:background .15s}
@@ -236,7 +237,62 @@ a.watch:hover{text-decoration:underline}
 #empty p{margin:0 auto 22px;color:var(--mut);max-width:440px}
 .actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #empty .actions{justify-content:center}
-.hp,#unm{margin:0 0 16px;padding:18px 22px}
+.hp,#unm,#cov{margin:0 0 16px;padding:18px 22px}
+#pg-chk{gap:14px}
+#pg-chk.on{display:flex;flex-direction:column}
+.ops-hero{padding:22px 24px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 14%,var(--surface)),var(--surface) 64%);display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
+.ops-eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:5px}
+.ops-hero h2{font-size:24px;letter-spacing:-.025em;margin:0 0 5px;font-weight:680}
+.ops-hero p{max-width:650px;margin:0;color:var(--mut);line-height:1.55}
+.ops-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ops-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ops-kpi{padding:15px 16px;min-width:0;border-top:3px solid var(--accent)}
+.ops-kpi.warn{border-top-color:var(--gold)}.ops-kpi.bad{border-top-color:var(--neg)}.ops-kpi.neutral{border-top-color:var(--faint)}
+.ops-kpi span{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.ops-kpi b{display:block;font-size:24px;font-weight:680;margin:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ops-kpi small{display:block;color:var(--faint);font-size:12px;line-height:1.35}
+.ops-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.ops-stack{display:flex;flex-direction:column;gap:14px;align-self:start}
+.ops-grid>.ops-stack{display:contents}
+.ops-card{padding:0;overflow:hidden}
+.ops-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:17px 18px 11px;border-bottom:1px solid var(--line)}
+.ops-card-head h3{font-size:15px;margin:0;font-weight:650}.ops-card-head p{font-size:12.5px;color:var(--mut);margin:3px 0 0}
+.ops-card-body{padding:14px 18px 17px}
+.ops-card .cvn{font-size:34px}.ops-card .analysis-context{margin-top:10px}
+.ops-empty{display:flex;gap:12px;align-items:center;min-height:74px}.ops-empty .fi{width:38px;height:38px}.ops-empty b{font-size:14px;display:block}.ops-empty p{font-size:12.5px;color:var(--mut);margin:2px 0 0}
+.mon-details{overflow:hidden}
+.mon-details>summary{list-style:none;cursor:pointer;padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.mon-details>summary::-webkit-details-marker{display:none}
+.mon-summary{display:flex;gap:12px;align-items:center}.mon-summary h2{font-size:15px;margin:0}.mon-summary p{font-size:12.5px;color:var(--mut);margin:2px 0 0}
+.mon-chevron{color:var(--mut);font-size:20px;transition:transform .15s}.mon-details[open] .mon-chevron{transform:rotate(90deg)}
+.mon-details .ff{border-top:1px solid var(--line)}
+.mon-details .monbar{position:sticky;top:0;z-index:1;padding:2px 0 8px;background:var(--surface)}
+#pg-chk #cov,#pg-chk #intc,#pg-chk #runCard{margin:0;padding:0;align-self:start}
+#pg-chk #readinessCard{margin:0;padding:0}
+#pg-chk #cov,#pg-chk #readinessCard,#pg-chk #intc,#pg-chk #runCard,#pg-chk #hp,#pg-chk #unm{width:100%;align-self:stretch}
+#pg-chk #cov{grid-column:1/-1;grid-row:1}
+#pg-chk #readinessCard{grid-column:1;grid-row:2}
+#pg-chk #intc{grid-column:2;grid-row:2}
+#pg-chk #hp,#pg-chk #unm{grid-column:1/-1;grid-row:3}
+#pg-chk #runCard{grid-column:1/-1;grid-row:4}
+#pg-chk #readinessCard>h3{margin:0;padding:17px 18px 11px;border-bottom:1px solid var(--line);font-size:15px}
+#pg-chk .ops-stack #hp,#pg-chk .ops-stack #unm{margin:0;padding:16px 18px}
+#pg-chk .ops-grid>.ops-stack,#pg-chk .ops-grid>.ops-card{height:auto;width:100%}
+#pg-chk .ops-grid>.ops-stack{align-content:start;min-width:0;height:auto}
+#pg-chk .ops-grid>.ops-stack>.card{height:auto;min-height:0}
+#pg-chk #cov h3,#pg-chk #intc h3,#pg-chk #runCard h3{margin:0;padding:17px 18px 11px;border-bottom:1px solid var(--line);font-size:15px}
+#pg-chk #cov>div,#pg-chk #intB,#pg-chk #runB{padding:14px 18px 17px}
+#pg-chk .okbox{padding:18px 20px;display:flex;align-items:center;justify-content:center;gap:10px;text-align:left}
+#pg-chk .okbox b{margin:0;font-size:14px}
+#pg-chk .opstatus{margin:0;gap:8px}#pg-chk .opstatus div{padding:9px 10px}
+@media(max-width:1050px){.ops-kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.ops-hero{padding:18px;flex-direction:column}.ops-hero h2{font-size:21px}.ops-actions{justify-content:flex-start}.ops-kpis{grid-template-columns:1fr 1fr}.ops-kpi{padding:13px}.ops-kpi b{font-size:20px}}
+@media(max-width:760px){.ops-grid{grid-template-columns:1fr}#pg-chk #cov,#pg-chk #readinessCard,#pg-chk #intc,#pg-chk #hp,#pg-chk #unm,#pg-chk #runCard{grid-column:1;grid-row:auto}}
+#cov h3{margin:0 0 4px;font-size:17px;font-weight:650}
+#cov .cvn{font-size:28px;font-weight:650;letter-spacing:-.02em;line-height:1.2}
+#cov .cvn small{font-size:14px;font-weight:500;color:var(--mut);letter-spacing:0;margin-left:6px}
+#cov p{margin:8px 0 0;color:var(--mut);font-size:13.5px}
+#cov ul{margin:8px 0 0;padding-left:18px;color:var(--mut);font-size:13.5px}
 .hph{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin-bottom:6px}
 .hph b,#unm h3{font-size:17px;font-weight:650}
 #unm h3{margin:0 0 4px}
@@ -312,6 +368,10 @@ a.watch:hover{text-decoration:underline}
 .inl input{flex:1;min-width:170px;width:auto}
 .hint{font-size:12.5px;color:var(--faint);margin:6px 0 0}
 .hint.ok{color:var(--pos)}.hint.bad{color:var(--neg)}.hint.warn{color:var(--amber-ink)}
+.set-guide{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.set-guide summary{cursor:pointer;color:var(--ink);font-weight:600}
+.set-guide .hint{margin:9px 0 0;line-height:1.55}
+.set-guide ul{margin:8px 0 0;padding-left:19px;color:var(--mut);font-size:12.5px;line-height:1.6}
 .ferr{margin:6px 0 0;color:var(--neg);font-size:12.5px}
 .mrow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 0;border-top:1px solid var(--line)}
 .mrow:first-child{border-top:0;padding-top:4px}
@@ -343,6 +403,12 @@ a.watch:hover{text-decoration:underline}
 .inc li{display:flex;gap:10px;align-items:flex-start;color:var(--mut)}
 .inc .i{width:16px;height:16px;margin-top:2px;color:var(--pos)}
 .inc li.no .i{color:var(--faint)}
+.backup-option{display:grid!important;grid-template-columns:18px minmax(0,1fr);gap:10px;align-items:start!important;max-width:100%;margin:4px 0}
+.backup-option input{width:18px!important;height:18px;padding:0;margin:2px 0 0;accent-color:var(--accent);cursor:pointer}
+.backup-option>span{min-width:0}
+.backup-option b{display:block}
+.backup-option small{display:block;max-width:560px;margin-top:3px}
+.backup-actions{justify-content:flex-start}
 .drop{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:30px 18px;border:2px dashed var(--line);border-radius:14px;cursor:pointer;color:var(--mut);transition:border-color .15s,background .15s}
 .drop:hover,.drop.over,.drop:focus-visible{border-color:var(--accent);background:var(--accent-soft)}
 .drop b{color:var(--ink);font-weight:600}
@@ -571,6 +637,73 @@ body.sb-on #toasts{bottom:92px}
   #skPrint small{font-size:15px;color:#444}
 }
 @page{margin:0}
+@media print{
+ body>*:not(.app){display:none!important}.app{display:block}.sb,.top,.pintro,.igf,.igD,.igS,#toasts,.savebar{display:none!important}.main{margin:0!important;padding:0!important;width:100%!important}.pg{display:none!important}.pg#pg-ui{display:block!important}.card,.igk{break-inside:avoid;border-color:#bbb;background:#fff!important;color:#111!important}.uip,.igk{box-shadow:none!important}.rpt-print-hide{display:none!important}
+}
+/* Engagement Integrity (phase 3, shadow mode) */
+#pg-int.on{display:flex;flex-direction:column;gap:16px}
+.igh{padding:18px 22px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.igh p{margin:4px 0 0;color:var(--mut);font-size:13.5px;max-width:720px}
+.igm{display:inline-flex;align-items:center;gap:8px;font-weight:650;font-size:13px;padding:3px 11px;border-radius:99px;background:var(--gold-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold)}
+.igkpi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.igk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.igk span{display:block;color:var(--mut);font-size:13px}
+.igk b{display:block;font-size:28px;font-weight:650;letter-spacing:-.02em;line-height:1.2;margin-top:2px}
+.igf{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:0 22px 14px}
+.igf label{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px}
+.igf select,.igd select,.igd textarea,.igd input{padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;max-width:100%}
+.igr{display:grid;grid-template-columns:118px 90px minmax(0,1.6fr) minmax(0,1fr) 140px;gap:14px;align-items:center;width:100%;padding:13px 22px;border:0;border-top:1px solid var(--line);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.igr:hover{background:var(--hover)}
+.igr small{display:block;color:var(--faint);font-size:12px}
+.igr>span{min-width:0;overflow-wrap:anywhere}
+.sv{display:inline-block;padding:1px 10px;border-radius:99px;font-weight:600;font-size:12px;white-space:nowrap}
+.sv0{background:var(--line);color:var(--mut)}.sv1{background:var(--accent-soft);color:var(--accent)}
+.sv2{background:var(--gold-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold)}
+.sv3{background:var(--neg-soft);color:var(--neg)}.sv4{background:var(--neg);color:#fff}
+.igcharts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.igchart{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0;overflow:hidden;box-shadow:0 1px 0 color-mix(in srgb,var(--line) 55%,transparent)}.igchart h3{font-size:14px;margin:0 0 12px}.igchart svg{width:100%;height:auto;min-height:150px;display:block;overflow:visible}.igchart .chart-grid{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}.igchart .chart-axis{stroke:var(--line);stroke-width:1}.igchart .bar{fill:var(--accent);transition:opacity .15s,filter .15s}.igchart .bar:hover,.igchart .bar:focus{opacity:.82;filter:brightness(1.08);outline:none}.igchart .chart-value{fill:var(--ink);font-size:10px;font-weight:650;pointer-events:none}.igchart .chart-label{fill:var(--mut);font-size:10px}.igchart .line-point{fill:var(--surface);stroke:var(--accent);stroke-width:2;transition:r .12s,fill .12s}.igchart .line-point:hover{r:5;fill:var(--accent)}.igchart .anomaly-point{fill:var(--neg);stroke:var(--surface);stroke-width:2.5}.igchart small{display:block;color:var(--mut);line-height:1.45;margin-top:8px}.igchart details{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.igchart summary{color:var(--accent);cursor:pointer;font-size:12.5px;font-weight:600}.igchart .chart-table-wrap{max-height:220px;overflow:auto;margin-top:7px}.igchart table{font-size:12px;width:100%;border-collapse:collapse}.igchart td,.igchart th{padding:6px 8px;text-align:left;border-bottom:1px solid var(--line)}.igchart tbody tr:hover{background:var(--hover)}.igchart th{color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--surface)}.igchart .mut{margin:8px 0 4px}.igsearch{display:flex;gap:8px;align-items:center}.igsearch input{width:220px;max-width:100%}
+.isstrip{margin:0 0 16px;padding:12px 16px;border:1px solid var(--gold);border-radius:12px;background:var(--gold-soft);display:flex;gap:12px;align-items:center}.isstrip[hidden]{display:none}.isstrip p{margin:0;flex:1}.simribbon{display:inline-block;border-radius:5px;padding:2px 7px;background:var(--neg-soft);color:var(--neg);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.igst{font-size:12.5px;color:var(--mut)}.igst.o{color:var(--ink);font-weight:600}
+.ige{padding:26px 22px;color:var(--mut);border-top:1px solid var(--line)}
+.igscr{position:fixed;inset:0;background:rgba(3,10,12,.55);z-index:60}
+.igd{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--surface);border-left:1px solid var(--line);z-index:61;display:flex;flex-direction:column;box-shadow:-16px 0 40px rgba(0,0,0,.3)}
+.igd[hidden],.igscr[hidden]{display:none}
+.igdh{display:flex;align-items:flex-start;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.igdh h2{margin:0;font-size:17px;flex:1}
+.igdb{padding:18px 20px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:16px}
+.igdb h3{margin:0 0 6px;font-size:14px}
+.igdb p,.igdb li{margin:0;color:var(--mut);font-size:13.5px;line-height:1.55}
+.igdb ul{margin:0;padding-left:18px}
+.igdl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:13.5px}
+.igdl dt{color:var(--mut)}.igdl dd{margin:0;font-weight:600;text-align:right}
+.igrv{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.igrv label{display:flex;flex-direction:column;gap:5px;color:var(--mut);font-size:13px}
+.igau{display:flex;flex-direction:column;gap:8px}
+.igau li{list-style:none;margin-left:-18px;padding-left:12px;border-left:2px solid var(--line)}
+@media (max-width:1000px){.igkpi{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.igkpi{grid-template-columns:repeat(2,minmax(0,1fr))}.igh,.igf{padding-left:16px;padding-right:16px}
+ .igr{grid-template-columns:auto 1fr;gap:4px 12px;padding:14px 16px}.igr .igu{text-align:right}.igr .igt{grid-column:1/-1}.igr .igc{grid-column:1}.igr .igp{text-align:right}
+ .igd{width:100%;border-left:0}}
+/* Unit Intelligence */
+#pg-ui.on{display:flex;flex-direction:column;gap:16px}
+.uip{padding:18px 22px}.uip h3{margin:0 0 10px;font-size:15px}
+.uip p{margin:0 0 10px;line-height:1.6}.uip p:last-child{margin-bottom:0}
+.uil{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.uil li{display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.uil li:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:7px;flex:none}
+.uil.at li:before{background:var(--gold)}
+.uig{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.uid{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:13.5px}.uid dt{color:var(--mut)}.uid dd{margin:0;font-weight:600;text-align:right}
+.uidr{display:inline-block;font-size:11.5px;padding:1px 9px;border-radius:99px;background:var(--gold-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold);margin-left:8px;vertical-align:1px}
+.igkpi.uik{grid-template-columns:repeat(6,minmax(0,1fr))}
+.sentbar{display:flex;height:18px;border-radius:99px;overflow:hidden;background:var(--line)}.sentbar i{min-width:2px}.sp-pos{background:var(--pos)}.sp-neu{background:var(--faint)}.sp-neg{background:var(--neg)}.sp-mix{background:var(--gold)}.sp-un{background:var(--line)}
+.sent-controls{margin:14px 0 4px}.sentgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:10px 0}.sentk{border:1px solid var(--line);border-radius:12px;padding:10px}.sentk span{font-size:12px;color:var(--mut);display:block}.sentk b{font-size:22px}.sentbar{margin:0 0 10px}.sentlist{display:flex;flex-direction:column;gap:8px}.sente{border:1px solid var(--line);border-radius:10px;padding:12px}.sente p{margin:6px 0}.sente small{color:var(--mut)}.rptacts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.rptcol{border:1px solid var(--line);border-radius:12px;padding:14px}.rptcol h4{margin:0 0 8px}.risk{width:100%;border-collapse:collapse}.risk th,.risk td{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:13px}.trace{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;color:var(--faint);margin-top:5px}
+.analysis-context{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-top:8px}.analysis-context b{font-size:13px}.analysis-context span{font-size:12.5px;color:var(--mut)}.analysis-context .dot{width:7px;height:7px;border-radius:50%;background:var(--pos)}.analysis-context .dot.warn{background:var(--gold)}.analysis-context .dot.bad{background:var(--neg)}
+.exec-grid{display:grid;grid-template-columns:1.6fr .8fr;gap:14px}.exec-summary{font-size:15px;line-height:1.7}.exec-summary strong{font-weight:650}.data-grade{border-left:1px solid var(--line);padding-left:16px}.data-grade b{display:block;font-size:18px}.data-grade span{display:block;color:var(--mut);font-size:12.5px}.quality-list{display:flex;flex-direction:column;gap:7px;margin-top:10px}.quality-list div{display:flex;justify-content:space-between;gap:12px;font-size:12.5px}.quality-list i{font-style:normal;color:var(--mut)}
+.opstatus{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}.opstatus.sent-metrics{grid-template-columns:repeat(5,minmax(0,1fr))}.opstatus div{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface);min-width:0}.opstatus span{display:block;color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}.opstatus b{font-size:15px;display:block;margin-top:2px;overflow-wrap:anywhere}.runlog{width:100%;border-collapse:collapse}.runlog th,.runlog td{padding:9px;border-bottom:1px solid var(--line);font-size:12.5px;text-align:left}.runok{color:var(--pos)}.runbad{color:var(--neg)}.sentmeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px}.sentmeta span{font-size:11.5px;color:var(--mut);background:var(--bg);padding:2px 7px;border-radius:99px}
+@media (max-width:1100px){.igkpi.uik{grid-template-columns:repeat(3,minmax(0,1fr))}.igcharts{grid-template-columns:1fr}}
+@media (max-width:760px){.sentgrid{grid-template-columns:repeat(2,1fr)}.rptacts{grid-template-columns:1fr 1fr}.exec-grid{grid-template-columns:1fr}.data-grade{border-left:0;border-top:1px solid var(--line);padding:12px 0 0}.opstatus,.opstatus.sent-metrics{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.igkpi.uik,.rptacts{grid-template-columns:1fr 1fr}.igh>div:first-child{min-width:0;width:100%}.igh #uiUnit{flex:1 1 100%;min-width:0;max-width:100%;width:100%}.igh .analysis-context{flex-wrap:wrap}}
+@media (max-width:900px){.uig{grid-template-columns:1fr}.uip{padding:16px}}
 </style>
 </head>
 <body>
@@ -608,12 +741,15 @@ body.sb-on #toasts{bottom:92px}
   <div class="scrim" id="scrim"></div>
   <aside class="side" id="side" aria-label="Main menu">
     <button class="ib navx" id="navX" aria-label="Close menu"><svg class="i"><use href="#i-x"/></svg></button>
-    <div class="brand"><span class="logo">OC</span><span class="bt"><b>OCCMS</b><small>Online Christmas Carol Monitoring System</small></span></div>
+    <div class="brand"><img class="logo" src="OCCMS%20Analytics%20Dashboard%20Logo.png" alt="OCCMS logo"><span class="bt"><b>OCCMS</b><small>Online Christmas Carol Monitoring System</small></span></div>
     <nav>
       <div class="nl">Overview</div>
       <button class="ni on" data-go="dash"><svg class="i"><use href="#i-grid"/></svg>Dashboard</button>
       <button class="ni" data-go="rank"><svg class="i"><use href="#i-trophy"/></svg>Ranking</button>
       <button class="ni" data-go="chg"><svg class="i"><use href="#i-trend"/></svg>Changes</button>
+      <div class="nl">Analysis</div>
+      <button class="ni" data-go="int"><svg class="i"><use href="#i-scale"/></svg>Engagement Integrity<em class="bd" id="bdInt" hidden></em></button>
+      <button class="ni" data-go="ui"><svg class="i"><use href="#i-info"/></svg>Unit Intelligence</button>
       <div class="nl">Review</div>
       <button class="ni" data-go="rev"><svg class="i"><use href="#i-msg"/></svg>Comment review<em class="bd" id="bdRev" hidden></em></button>
       <button class="ni" data-go="chk"><svg class="i"><use href="#i-alert"/></svg>Data check<em class="bd" id="bdChk" hidden></em></button>
@@ -653,6 +789,7 @@ body.sb-on #toasts{bottom:92px}
         <!-- Dashboard -->
         <section class="pg on" id="pg-dash">
           <div class="alert" id="alert" role="alert" hidden></div>
+          <div class="isstrip" id="intStrip" role="status" hidden></div>
           <div class="heroc"><section class="hero card" aria-label="Highlighted unit">
             <div>
               <div class="lab" id="pickLab">Highlighted unit</div>
@@ -727,6 +864,20 @@ body.sb-on #toasts{bottom:92px}
           </section>
         </section>
 
+        <!-- Unit Intelligence -->
+        <section class="pg" id="pg-ui" aria-label="Unit Intelligence">
+          <section class="card igh" id="uiHead"></section>
+          <div id="uiB" style="display:flex;flex-direction:column;gap:16px"></div>
+        </section>
+
+        <!-- Engagement Integrity (shadow mode) -->
+        <section class="pg" id="pg-int" aria-label="Engagement Integrity">
+          <section class="card igh" id="igHead"></section>
+          <div class="igkpi" id="igKpi"></div>
+          <div class="igcharts" id="igCharts"></div>
+          <section class="card" aria-labelledby="h-ig"><div class="ch"><h2 id="h-ig">Detected items<span id="igN"></span></h2></div><div class="igf" id="igF"></div><div id="igL"></div></section>
+        </section>
+
         <!-- Comment review -->
         <section class="pg" id="pg-rev">
           <section id="rev" class="rvp" hidden aria-label="Comment review"></section>
@@ -735,8 +886,26 @@ body.sb-on #toasts{bottom:92px}
 
         <!-- Data check -->
         <section class="pg" id="pg-chk">
-          <section class="card fc" id="monCard" aria-labelledby="h-mon">
-            <header class="fh"><span class="fi"><svg class="i"><use href="#i-grid"/></svg></span><div><h2 id="h-mon">Units to monitor</h2><p>The Dashboard, Ranking, Changes and Comment review show only the units you select.</p></div></header>
+          <section class="card ops-hero" id="opsHero">
+            <div><div class="ops-eyebrow">Operations centre</div><h2>Collection and data readiness</h2><p id="opsLead">Review monitoring coverage, collection health and review workload before using analytical results.</p></div>
+            <div class="ops-actions"><button class="btn" data-go="int" type="button">Open review queue</button><button class="btn" data-go="set" type="button">Analysis settings</button></div>
+          </section>
+          <div class="ops-kpis" id="opsKpis"></div>
+          <div class="ops-grid">
+            <div class="ops-stack">
+              <section class="card ops-card" id="cov" aria-labelledby="h-cov"><h3 id="h-cov">Monitoring coverage</h3><div id="covB"></div></section>
+              <section class="card ops-card" id="readinessCard" aria-labelledby="h-ready"><h3 id="h-ready">Readiness summary</h3><div class="ops-card-body" id="readyB"></div></section>
+              <section class="card hp" id="hp" hidden aria-label="Videos YouTube could not give in full"></section>
+              <section class="card" id="unm" hidden><h3 id="unmT"></h3><div id="unmB"></div></section>
+            </div>
+            <div class="ops-stack">
+              <section class="card ops-card" id="intc" aria-labelledby="h-int"><h3 id="h-int">Integrity review queue</h3><div id="intB"></div></section>
+              <section class="card ops-card" id="runCard" aria-labelledby="h-run"><h3 id="h-run">Collection audit</h3><div id="runB"></div></section>
+            </div>
+          </div>
+          <section class="card okbox" id="chkOk" hidden></section>
+          <details class="card mon-details" id="monCard">
+            <summary><div class="mon-summary"><span class="fi"><svg class="i"><use href="#i-grid"/></svg></span><div><h2 id="h-mon">Units to monitor</h2><p id="monSummary">Manage which units feed scoring and local analysis.</p></div></div><span class="mon-chevron" aria-hidden="true">›</span></summary>
             <div class="ff">
               <div class="monbar">
                 <input class="find" id="monQ" type="search" placeholder="Find a unit" aria-label="Find a unit">
@@ -750,14 +919,13 @@ body.sb-on #toasts{bottom:92px}
                 <div class="actions"><button class="btn" id="monReset" type="button" disabled>Undo changes</button><button class="btn primary" id="monApply" type="button" disabled>Apply</button></div>
               </div>
             </div>
-          </section>
-          <section class="card hp" id="hp" hidden aria-label="Videos YouTube could not give in full"></section>
-          <section class="card" id="unm" hidden><h3 id="unmT"></h3><div id="unmB"></div></section>
-          <section class="card okbox" id="chkOk" hidden><b>No problems found</b>Every video was read in full and is assigned to a unit.</section>
+          </details>
         </section>
       </div>
 
       <!-- Settings page (reachable before any data loads) -->
+      <div class="igscr" id="igS" hidden></div>
+      <aside class="igd" id="igD" role="dialog" aria-modal="true" aria-labelledby="igDT" hidden></aside>
       <section class="pg" id="pg-set" aria-label="Settings">
         <form class="pgw" id="setForm" novalidate autocomplete="off">
           <p class="pintro">Changes apply when you press <b>Save settings</b>. Everything is stored only in this browser.</p>
@@ -835,11 +1003,45 @@ body.sb-on #toasts{bottom:92px}
             </div>
           </section>
 
+          <section class="card fc" aria-labelledby="h-intset">
+            <header class="fh"><span class="fi"><svg class="i"><use href="#i-scale"/></svg></span><div><h2 id="h-intset">Engagement Integrity</h2><p>Local anomaly detection; scores and counts are never changed.</p></div></header>
+            <div class="ff">
+              <div class="row">
+                <div class="fld"><label for="sInt">Integrity monitoring</label><select id="sInt"><option value="yes">On</option><option value="no">Paused</option></select><p class="hint">Runs after each successful refresh. Pausing stops new checks but keeps existing events and reviews.</p></div>
+                <div class="fld"><label for="sIntMode">Display mode</label><select id="sIntMode"><option value="shadow">Shadow: log only</option><option value="live">Live: notify after calibration</option></select><p class="hint">Use Shadow while reviewing false positives. Live adds notifications; it does not change scores or classify violations.</p></div>
+                <div class="fld"><label for="sSens">Alert sensitivity</label><select id="sSens"><option value="1.2">Low (fewer events)</option><option value="1">Normal</option><option value="0.8">High (more events)</option></select><p class="hint">Low raises the evidence threshold. High finds smaller deviations but may require more manual review.</p></div>
+              </div>
+              <div class="row">
+                <div class="fld"><label for="sBase">Historical baseline (hours)</label><input id="sBase" type="number" min="12" max="168" step="1" aria-describedby="e-sBase"><p class="hint">Recent clean history used as “normal.” Longer baselines are steadier but react more slowly to a new growth pattern.</p><p class="ferr" id="e-sBase" data-for="sBase" hidden></p></div>
+                <div class="fld"><label for="sMinWin">Minimum clean windows</label><input id="sMinWin" type="number" min="6" max="168" step="1" aria-describedby="e-sMinWin"><p class="hint">Minimum usable observations before a rule leaves learning mode. Missing, stale, held, or configuration-changing values are excluded.</p><p class="ferr" id="e-sMinWin" data-for="sMinWin" hidden></p></div>
+                <div class="fld"><label for="sRetain">Event retention (days)</label><input id="sRetain" type="number" min="30" max="365" step="1" aria-describedby="e-sRetain"><p class="hint">Closed events older than this are removed when storage is managed. Open review items are retained until closed.</p><p class="ferr" id="e-sRetain" data-for="sRetain" hidden></p></div>
+              </div>
+              <div class="row">
+                <div class="fld"><label for="sNotify">Notification floor</label><select id="sNotify"><option value="4">Critical</option><option value="3">High and above</option><option value="2">Moderate and above</option><option value="1">Low and above</option></select><p class="hint">Choose the minimum severity allowed to create a live notification. All enabled rules are still written to the review log.</p></div>
+                <div class="fld"><label for="sNightA">Overnight starts (Manila hour)</label><input id="sNightA" type="number" min="0" max="23" step="1" aria-describedby="e-sNightA"><p class="hint">Local start time for overnight like and view comparisons.</p><p class="ferr" id="e-sNightA" data-for="sNightA" hidden></p></div>
+                <div class="fld"><label for="sNightB">Overnight ends (Manila hour)</label><input id="sNightB" type="number" min="1" max="24" step="1" aria-describedby="e-sNightB"><p class="hint">Must be later than the start. Overnight rules need at least three earlier nights.</p><p class="ferr" id="e-sNightB" data-for="sNightB" hidden></p></div>
+              </div>
+              <details><summary>Enable or disable individual rules</summary><div class="monl" id="sRules" style="margin-top:10px"></div></details>
+              <details class="set-guide"><summary>How to use Engagement Integrity</summary><ul><li>Start with Shadow mode and Normal sensitivity until you understand the local event rate.</li><li>Review the explanation, expected baseline, evidence quality and possible legitimate causes before acting.</li><li>Compare the same period with YouTube Studio, official sharing activity and Comment review where available.</li><li>A detected anomaly is not proof of spam, manipulation or a contest violation.</li><li>Detection only happens while this dashboard is open and refreshing. Gaps are unknown periods, not proof that nothing happened.</li></ul><p class="hint"><b>Time zone:</b> Asia/Manila (fixed UTC+8). Changing thresholds does not recalculate official scores, ranks or valid-comment counts.</p></details>
+            </div>
+          </section>
+
+          <section class="card fc" aria-labelledby="h-sentset">
+            <header class="fh"><span class="fi"><svg class="i"><use href="#i-msg"/></svg></span><div><h2 id="h-sentset">Sentiment</h2><p>Transparent English, Filipino and Taglish rules stored on this device.</p></div></header>
+            <div class="ff">
+              <div class="row">
+                <div class="fld"><label for="sSent">Local sentiment analysis</label><select id="sSent"><option value="yes">On for highlighted unit</option><option value="no">Off</option></select><p class="hint">Classifies the highlighted unit’s stored comment text in this browser only. No comment is sent to an AI service or external server.</p></div>
+                <div class="fld"><label for="sSentMin">Minimum comment sample</label><input id="sSentMin" type="number" min="10" max="500" step="1" aria-describedby="e-sSentMin"><p class="hint">Below this number, counts are shown but percentage-based conclusions and sentiment-triggered recommendations are suppressed.</p><p class="ferr" id="e-sSentMin" data-for="sSentMin" hidden></p></div>
+              </div>
+              <details class="set-guide"><summary>How to read sentiment results</summary><ul><li>Use the local rules as a structured review aid for Positive, Neutral, Negative, Mixed and Unclassified comments.</li><li>Check text coverage first. Only comments with stored text can be analysed, and older records may be missing text or timestamps.</li><li>Open “Contest-valid population” for scoring-relevant comments or “All non-spam” for a broader audience-reception view.</li><li>Replies, emoji, Taglish and negation are included, but sarcasm, regional slang and context remain difficult.</li><li>Manual sentiment decisions affect analysis only and never change comment counting, scores or ranks.</li></ul><p class="hint"><b>Important:</b> commenters are not a statistically representative sample of the public. Sentiment is an analytical estimate, not a judgment of the unit or the PNP. Real-comment precision, recall and confusion results still require hand-labelling before operational reliance.</p></details>
+            </div>
+          </section>
+
           <section class="card fc" aria-labelledby="h-mn">
             <header class="fh"><span class="fi"><svg class="i"><use href="#i-refresh"/></svg></span><div><h2 id="h-mn">Maintenance</h2><p>These actions ask you to confirm first.</p></div></header>
             <div class="ff mx">
               <div class="mrow"><div><b>Recount all comments</b><p class="hint">Clears the saved comment lists and reads every comment again. Use it if comments were deleted. Your spam decisions are kept.</p></div><button class="btn" id="sRecount" type="button">Recount comments</button></div>
-              <div class="mrow"><div><b>Reset settings to defaults</b><p class="hint">Puts every setting back to its default. Your API key and saved data are kept.</p></div><button class="btn" id="sReset" type="button">Reset settings</button></div>
+              <div class="mrow"><div><b>Reset settings to defaults</b><p class="hint">Puts scoring, tracking, integrity and sentiment settings back to their defaults. Your API key and saved data are kept.</p></div><button class="btn" id="sReset" type="button">Reset settings</button></div>
               <div class="mrow"><div><b>Back up or restore your data</b><p class="hint">Saved numbers, change history and your comment decisions.</p></div><button class="btn" data-go="bak" type="button">Open Back up data</button></div>
             </div>
           </section>
@@ -863,13 +1065,15 @@ body.sb-on #toasts{bottom:92px}
             <div class="ff">
               <ul class="inc">
                 <li><svg class="i"><use href="#i-check"/></svg><span>The last good numbers of every video (views, likes, comments)</span></li>
-                <li><svg class="i"><use href="#i-check"/></svg><span>Change history from the last 7 days</span></li>
+                <li><svg class="i"><use href="#i-check"/></svg><span>Change history, monitoring coverage data and integrity reviews</span></li>
                 <li><svg class="i"><use href="#i-check"/></svg><span>Your spam and valid decisions, and the units you assigned to videos</span></li>
+                <li><svg class="i"><use href="#i-check"/></svg><span>Sentiment results and manual sentiment decisions</span></li>
                 <li><svg class="i"><use href="#i-check"/></svg><span>Your settings</span></li>
-                <li class="no"><svg class="i"><use href="#i-x"/></svg><span>Not included: your API key, and the saved comment lists (they are read again from YouTube when needed)</span></li>
+                <li class="no"><svg class="i"><use href="#i-x"/></svg><span>Not included: your API key</span></li>
               </ul>
-              <div class="actions"><button class="btn pri" id="bkDown" type="button"><svg class="i"><use href="#i-down"/></svg><span>Download backup</span></button></div>
-              <p class="hint" id="bkMsg" role="status" style="margin:-6px 0 0"></p>
+              <label class="fld backup-option"><input id="bkText" type="checkbox"><span><b>Include comment text and author display names</b><small class="hint">Off by default. This file contains personal data and should be stored carefully.</small></span></label>
+              <div class="actions backup-actions"><button class="btn pri" id="bkDown" type="button"><svg class="i"><use href="#i-down"/></svg><span>Download backup</span></button></div>
+              <p class="hint" id="bkMsg" role="status"></p>
             </div>
           </section>
 
@@ -951,7 +1155,8 @@ const UNITS=[
 ["DPRM","Directorate for Personnel & Records Mgmt"],["PRBS","PNP Retirement & Benefits Admin Service"],["ES","PNP Engineering Service"]
 ];
 const DEF={apiKey:"",channelId:"UCGmb0S1O095T37VjzDGqdlA",filter:"christmas carol, online carol",since:"2026-11-01",
- wV:15,wC:10,mV:180,mC:720,hi:"ITMS",auto:0,cmMode:"account",exOwn:"yes",mon:null};
+ wV:15,wC:10,mV:180,mC:720,hi:"ITMS",auto:0,cmMode:"account",exOwn:"yes",mon:null,
+ intOn:"yes",intMode:"shadow",intSens:1,intBase:24,intMinWin:12,intRetain:90,intNotify:2,intNight:[0,5],intDisabled:[],sentOn:"yes",sentMin:30};
 const $=id=>document.getElementById(id);
 const store={
  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
@@ -970,7 +1175,7 @@ function toast(title,o){
   el.querySelector("b").textContent=title;
   const p=el.querySelector("p"); if(o.text) p.textContent=o.text; else p.remove();
   const tr=el.querySelector(".tr");
-  const close=()=>{clearTimeout(el._t);if(!el.isConnected||el._k!==tok||el.classList.contains("out"))return;el.classList.add("out");setTimeout(()=>{if(el._k===tok)el.remove()},180)};
+  const close=force=>{clearTimeout(el._t);if(!el.isConnected||(!force&&el._k!==tok)||el.classList.contains("out"))return;el.classList.add("out");setTimeout(()=>{if(force||el._k===tok)el.remove()},180)};
   if(o.action){const a=document.createElement("button");a.type="button";a.className="tact";a.textContent=o.action.label;a.onclick=()=>{close();o.action.fn()};tr.appendChild(a)}
   const x=document.createElement("button");x.type="button";x.className="tx";x.setAttribute("aria-label","Dismiss");x.innerHTML=I("x");x.onclick=close;tr.appendChild(x);
   const ms=o.ms!=null?o.ms:type==="load"?0:type==="err"?9000:type==="warn"?7000:o.action?7000:3800;
@@ -983,7 +1188,7 @@ function toast(title,o){
 /* a long task keeps one "working" toast that is updated, then replaced by the result */
 let busyT=null;
 function busyOn(title,text){busyT=toast(title,{type:"load",id:"busy",text})}
-function busyOff(){if(busyT){busyT.close();busyT=null}}
+function busyOff(){if(busyT){busyT.close(true);busyT=null}}
 /* confirm box for actions that cannot be undone */
 function confirmBox(o){
   return new Promise(res=>{
@@ -1027,6 +1232,10 @@ function saveCM(){
 }
 const CMV=2; /* bump when the spam rules change, so saved comments are counted again */
 if(store.get("pnpcarol.cmv",0)!==CMV){CM={};store.set("pnpcarol.cm",CM);store.set("pnpcarol.cmv",CMV)}
+/* data schema. 2 = snapshots also keep the raw comment count, quality flags and the counting setup; saved comments also keep their time and a reply flag.
+   Older records are never rewritten: they stay as they are and count as legacy. The number is only ever raised, never lowered. */
+const SCHEMA=3;
+try{if((+store.get("pnpcarol.schema",0)||0)<SCHEMA) store.set("pnpcarol.schema",SCHEMA)}catch(e){}
 let entries=[],demo=null,mode="idle",lastUpdate=null,lastRows=[],lastBase={v:null,c:null},timer=null,sortKey="et",query="";
 
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1049,10 +1258,13 @@ function matchUnit(title){
 }
 
 /* ---------- YouTube API ---------- */
+let collectAudit=null;
 async function api(path,p){
+  if(collectAudit){collectAudit.calls++;if(path==="commentThreads")collectAudit.commentCalls++;if(path==="videos")collectAudit.videoCalls++;if(path==="playlistItems")collectAudit.playlistCalls++}
   const u=new URL("https://www.googleapis.com/youtube/v3/"+path);
   p.key=S.apiKey; Object.keys(p).forEach(k=>u.searchParams.set(k,p[k]));
-  const r=await fetch(u); const j=await r.json();
+  const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),30000);let r,j;
+  try{r=await fetch(u,{signal:ctl.signal});j=await r.json()}catch(err){if(err&&err.name==="AbortError"){const e=new Error("The YouTube request timed out after 30 seconds");e.reason="timeout";throw e}throw err}finally{clearTimeout(timeout)}
   if(!r.ok){const er=new Error((j.error&&j.error.message)||("HTTP "+r.status)); er.reason=(j.error&&j.error.errors&&j.error.errors[0]&&j.error.errors[0].reason)||""; throw er}
   return j;
 }
@@ -1147,12 +1359,496 @@ function thin(list,now){
   }
   return out;
 }
-function saveSnap(list,t){
+/* Snapshot, schema 2: {t, m, d:{videoId:[views, likes, comments, raw comments, flags]}}.
+   Indices 0 to 2 mean exactly what they always did (comments = valid count, or the raw count when the valid count is not known), so every existing reader still works.
+   m = counting setup in force: mode / own-channel rule / spam-rule version. Two snapshots with a different m do not count comments the same way.
+   Older snapshots have only {t, d:{id:[views, likes, comments]}}: legacy, quality unknown. */
+const QF={HELD:1,VHID:2,LHID:4,COFF:8,GONE:16,NOVALID:32,UNMON:64,CHELD:128,LONG:256};
+/* 1 whole video from last saved numbers (offline or no longer returned) | 2 views hidden, carried forward | 4 likes hidden, carried forward
+   8 comments off | 16 video removed | 32 valid count not known, comments = raw count | 64 unit not monitored, comments not counted
+   128 comment refresh failed, valid count from last saved comments | 256 collection took over 15 minutes (metric timestamps materially differ) */
+const cfgKey=()=>S.cmMode+"/"+(S.exOwn==="no"?"own":"ex")+"/"+CMV;
+function qflags(e,longCollection){
+  let f=0;
+  if(e.kn) f|=QF.HELD;
+  if(e.vh) f|=QF.VHID;
+  if(e.lh) f|=QF.LHID;
+  if(e.cOff) f|=QF.COFF;
+  if(e.kn&&e.gone) f|=QF.GONE;
+  if(e.unit&&!isMon(e.unit)) f|=QF.UNMON;
+  else if(S.cmMode!=="raw"&&e.cv===undefined) f|=QF.NOVALID;
+  if(e.hold&&!e.kn&&!e.cOff) f|=QF.CHELD;
+  if(longCollection)f|=QF.LONG;
+  return f;
+}
+/* one video of one snapshot, whatever its age. raw and f are null on legacy snapshots (unknown, never assumed clean) */
+function snapRow(s,id){
+  const r=s&&s.d&&s.d[id]; if(!r) return null;
+  return {v:r[0],l:r[1],c:r[2],raw:r.length>3?r[3]:null,f:r.length>4?r[4]:null};
+}
+const snapV2=s=>!!s&&typeof s.m==="string";
+function analysisRow(s,id,ix){
+  const r=snapRow(s,id);if(!r)return null;const bad=ix===0?QF.HELD|QF.GONE|QF.VHID|QF.LONG:ix===1?QF.HELD|QF.GONE|QF.LHID|QF.LONG:QF.HELD|QF.GONE|QF.COFF|QF.NOVALID|QF.UNMON|QF.CHELD|QF.LONG;
+  if(r.f==null)return ix<2?Object.assign(r,{legacy:1}):null;
+  return (r.f&bad)?null:r;
+}
+function saveSnap(list,t,meta){
   const now=t||Date.now();
   if(list.length&&now-list[list.length-1].t<SNAP_MIN) return;
-  const d={}; entries.forEach(e=>d[e.id]=[e.v,e.l,cval(e)]);
-  list.push({t:now,d});
-  store.set("pnpcarol.snaps",thin(list,now));
+  const started=meta&&meta.started||now,longCollection=now-started>15*60e3,d={}; entries.forEach(e=>d[e.id]=[e.v,e.l,cval(e),e.c,qflags(e,longCollection)]);
+  const latest=snaps(), by=new Map();
+  latest.concat(list).sort((a,b)=>a.t-b.t).forEach(s=>by.set(s.t,s));
+  by.set(now,{t:now,m:cfgKey(),d,p:{started,completed:now,calls:meta&&meta.calls||0,videos:meta&&meta.videos||0,commentVideos:meta&&meta.commentVideos||0}});
+  const merged=[...by.values()].sort((a,b)=>a.t-b.t);store.set("pnpcarol.snaps",thin(merged,now));
+}
+/* Monitoring coverage. The dashboard only sees the numbers while it is open and refreshing, so time between two snapshots that is
+   much longer than usual is a gap: nothing is known about it, and it must never be read as "nothing unusual happened". */
+function coverage(list,now,win){
+  now=now||Date.now(); win=win||24*3600e3;
+  const pts=list.filter(s=>s.t<=now).sort((a,b)=>a.t-b.t); if(!pts.length) return null;
+  const from=now-win, first=pts[0].t, start=Math.max(from,first), span=now-start;
+  let k=0; while(k+1<pts.length&&pts[k+1].t<from) k++;     /* last snapshot before the window opens */
+  const use=pts.slice(k), df=[];
+  for(let i=1;i<use.length;i++) if(use[i].t>=from) df.push(use[i].t-use[i-1].t);
+  df.sort((a,b)=>a-b);
+  const typ=df.length?df[Math.floor(df.length/2)]:5*60e3, gapMax=Math.min(3*3600e3,Math.max(15*60e3,3*typ));
+  let covered=0; const gaps=[];
+  const seg=(a,b,ok)=>{const s=Math.max(a,start),e=Math.min(b,now); if(e<=s) return; if(ok) covered+=e-s; else gaps.push([s,e])};
+  for(let i=1;i<use.length;i++) seg(use[i-1].t,use[i].t,use[i].t-use[i-1].t<=gapMax);
+  const last=use[use.length-1].t; seg(last,now,now-last<=gapMax);
+  const inw=use.filter(s=>s.t>=from);
+  return {pct:span>0?Math.min(1,covered/span):1,covered,span,gaps,short:first>from,win,gapMax,typ,n:inw.length,v2:inw.filter(snapV2).length,total:pts.length,first};
+}
+function renderCoverage(){
+  if(page!=="chk") return;
+  const b=$("covB"); if(!b) return;
+  if(mode==="sample"){b.innerHTML='<div class="ops-empty"><span class="fi">'+I("info")+'</span><div><b>Simulated preview</b><p>Live coverage begins after the first API refresh. Sample results are never written to history.</p></div></div>';return}
+  let c=null; try{c=coverage(snaps(),Date.now())}catch(e){}
+  if(!c){b.innerHTML='<div class="ops-empty"><span class="fi">'+I("trend")+'</span><div><b>Waiting for the first snapshot</b><p>Connect your API key and refresh to start measuring monitoring coverage.</p></div></div>';return}
+  const pct=Math.round(c.pct*100), win=c.short?wl(c.span/60e3):"24 h";
+  const gl=c.gaps.slice().sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const grade=pct>=90?"High":pct>=75?"Medium":"Low", gradeText=pct>=90?"Suitable for routine trend comparison":pct>=75?"Usable, with gap caveats":"Insufficient for burst conclusions";
+  b.innerHTML='<div class="cvn">'+pct+'% <small>of the last '+win+(c.short?' (all the history there is)':'')+'</small></div>'+
+    '<div class="meter" role="img" aria-label="Monitoring coverage '+pct+' percent"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="analysis-context"><i class="dot'+(grade==="High"?"":grade==="Medium"?" warn":" bad")+'"></i><b>'+grade+' monitoring confidence</b><span>'+gradeText+'</span></div>'+
+    '<p>'+fmt(c.n)+' snapshot'+(c.n===1?"":"s")+' in this period; '+fmt(c.v2)+' with quality flags. Snapshots are saved each time the dashboard refreshes. A pause longer than '+wl(c.gapMax/60e3)+' counts as a gap, because nothing is known about that time. A gap is not the same as no unusual activity.</p>'+
+    (gl.length?'<ul>'+gl.map(g=>'<li>'+esc(fdt(g[0]))+' to '+esc(fdt(g[1]))+' ('+wl((g[1]-g[0])/60e3)+')</li>').join("")+'</ul>':'<p>No gaps in this period.</p>')+
+    (c.total>c.n?'<p>'+fmt(c.total)+' snapshots are saved in all.</p>':'');
+}
+const RUNK="pnpcarol.runs";
+function recordRun(o){
+  const list=store.get(RUNK,[]),item=Object.assign({t:Date.now(),ok:1},o);list.push(item);
+  store.set(RUNK,list.slice(-50));
+}
+function renderRuns(){
+  const b=$("runB");if(!b)return;const a=store.get(RUNK,[]).slice().reverse();
+  if(!a.length){b.innerHTML='<div class="ops-empty"><span class="fi">'+I("refresh")+'</span><div><b>No collection run yet</b><p>The next live refresh records duration, API requests, videos and any failure.</p></div></div>';return}
+  b.innerHTML='<div class="opstatus"><div><span>Last result</span><b class="'+(a[0].ok?'runok':'runbad')+'">'+(a[0].ok?'Completed':'Failed')+'</b></div><div><span>API calls</span><b>'+fmt(a[0].calls||0)+'</b></div><div><span>Videos</span><b>'+fmt(a[0].videos||0)+'</b></div><div><span>Duration</span><b>'+fmt(Math.round((a[0].ms||0)/1000))+' s</b></div></div>'+
+    '<div style="overflow:auto;margin-top:12px"><table class="runlog"><thead><tr><th>Time</th><th>Result</th><th>Calls</th><th>Videos</th><th>Comment pages</th><th>Duration</th><th>Note</th></tr></thead><tbody>'+
+    a.slice(0,12).map(x=>'<tr><td>'+new Date(x.t).toLocaleString("en-PH",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+'</td><td class="'+(x.ok?'runok':'runbad')+'">'+(x.ok?'Complete':'Failed')+'</td><td>'+fmt(x.calls||0)+'</td><td>'+fmt(x.videos||0)+'</td><td>'+fmt(x.commentCalls||0)+'</td><td>'+fmt(Math.round((x.ms||0)/1000))+' s</td><td>'+esc(x.note||"-")+'</td></tr>').join("")+'</tbody></table></div>';
+}
+
+/* ===== INT engine: integrity detection, phase 2, shadow mode ===== */
+/* INT: integrity engine, phase 2 (shadow mode). Pure functions: they read snapshots, saved comments and settings, and return events.
+   They never write to scoring state and never call the network. Events are "for review": a deviation from a baseline, not a finding. */
+const INT=(function(){
+"use strict";
+const H=3600e3, MIN=60e3, DAY=24*H, OFF=8*H; /* Asia/Manila is a fixed UTC+8 */
+const QF={HELD:1,VHID:2,LHID:4,COFF:8,GONE:16,NOVALID:32,UNMON:64,CHELD:128,LONG:256};
+const LV=["Informational","Low","Moderate","High","Critical"];
+const DEF={cuts:[3.5,5,8,12],sens:1,minWin:12,baseH:24,gapMul:3,gapMin:15*MIN,gapCap:3*H,cool:6*H,graceH:6,
+  night:[0,5],nightCov:.8,nightN:3,peerFrac:.5,peerMin:4,peerFence:6,nPeersX3:8,notify:2,
+  spamShare:.10,spamMinN:20,dupCopies:3,dupShare:.05,dupMinN:10,repAcct:3,repShare:.15,repMinN:20,promoAcct:3};
+/* per metric: i = index in the snapshot row, bad = flags that make a value unusable, fl = [absolute, share of current] floor for a gain, pu = same for a decrease */
+const MET={v:{i:0,bad:QF.HELD|QF.GONE|QF.VHID|QF.LONG,fl:[100,.005],pu:[50,.01],nm:"views"},
+           l:{i:1,bad:QF.HELD|QF.GONE|QF.LHID|QF.LONG,fl:[20,.005],pu:[10,.02],nm:"likes"},
+           c:{i:2,bad:QF.HELD|QF.GONE|QF.COFF|QF.NOVALID|QF.UNMON|QF.CHELD|QF.LONG,fl:[10,0],pu:[5,.03],nm:"valid comments"},
+           r:{i:3,bad:QF.HELD|QF.GONE|QF.COFF|QF.LONG,fl:[10,0],pu:[5,.03],nm:"raw comments"}};
+const RULES={L1:["l","Like purge"],L2:["l","Like spike"],L3:["l","Like burst"],L4:["l","Overnight like burst"],L5:["l","Like-to-view ratio"],L6:["l","Repeated like decreases"],
+  V1:["v","View purge or negative adjustment"],V2:["v","View spike"],V3:["v","Overnight view growth"],V4:["v","Acceleration or deceleration"],V5:["v","Deviation from historical trend"],V6:["v","Disproportionate metric growth"],
+  C1:["c","Comment spam share"],C2:["c","Duplicate comments"],C3:["c","Several comments, same account"],C4:["c","Highly similar comments"],C5:["c","Concentrated comment burst"],C6:["c","Sudden comment spike"],C7:["c","Significant comment reduction"],
+  C8:["c","Raw versus valid divergence"],C9:["c","Recurring promotional comments"],C10:["c","Multiple comment patterns"],X1:["x","Views versus likes"],X2:["x","Views versus comments"],X3:["x","Growth versus peers"],X4:["x","Score or rank movement context"]};
+const NOT_YET=[];
+const med=a=>{if(!a.length)return NaN;const s=a.slice().sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const madOf=(a,m)=>med(a.map(x=>Math.abs(x-m)));
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const q=(s,p)=>{const i=(s.length-1)*p,f=Math.floor(i),c=Math.ceil(i);return s[f]+(s[c]-s[f])*(i-f)};
+const cut=(cfg,k)=>cfg.cuts[k]*cfg.sens;
+
+/* ---- series ---- */
+function prep(snaps,cfg){
+  const S=snaps.filter(s=>s&&s.d&&isFinite(s.t)).slice().sort((a,b)=>a.t-b.t);
+  const iv=[]; for(let i=0;i+1<S.length;i++) iv.push(S[i+1].t-S[i].t);
+  const gapMax=S.map((_,i)=>{const w=iv.slice(Math.max(0,i-6),i+7); const t=w.length?med(w):5*MIN; return clamp(cfg.gapMul*t,cfg.gapMin,cfg.gapCap)});
+  const gaps=[]; for(let i=0;i+1<S.length;i++) if(iv[i]>gapMax[i]) gaps.push([S[i].t,S[i+1].t]);
+  return {S,gapMax,gaps};
+}
+function usable(k,r){ /* legacy rows (3 values) have unknown quality: usable for views and likes only, with reduced evidence */
+  const f=r.length>4?r[4]:null, m=MET[k];
+  if(f===null) return k==="v"||k==="l";
+  if(k==="c"&&(r[2]===undefined)) return false;
+  return !(f&m.bad);
+}
+function segments(P,vid,k){
+  const out=[]; let cur=null, prevIdx=-9, prevT=0;
+  P.S.forEach((s,idx)=>{
+    const r=s.d[vid]; let ok=!!r&&usable(k,r)&&r[MET[k].i]!==undefined&&r[MET[k].i]!==null;
+    if(!ok){cur=null;return}
+    const pt={t:s.t,x:+r[MET[k].i],leg:r.length<=4,m:s.m||"",idx};
+    if(cur&&prevIdx===idx-1&&s.t-prevT<=P.gapMax[idx-1]&&(k!=="c"&&k!=="r"||s.m===cur[cur.length-1].m)) cur.push(pt);
+    else{cur=[pt];out.push(cur)}
+    prevIdx=idx;prevT=s.t;
+  });
+  return out.filter(g=>g.length>1);
+}
+function bucketsOf(segs,Wm){
+  const W=Wm*MIN, out=new Map();
+  for(const g of segs){
+    const first=g[0].t,last=g[g.length-1].t; let p=0;
+    for(let b=Math.ceil(first/W);(b+1)*W<=last;b++){
+      const B=b*W,E=B+W; while(g[p+1].t<=B) p++;
+      let q2=p,dens=0,leg=false; const lerp=t=>{let j=p;while(g[j+1].t<t)j++;const a=g[j],c=g[j+1];return c.t===a.t?c.x:a.x+(c.x-a.x)*(t-a.t)/(c.t-a.t)};
+      while(q2+1<g.length&&g[q2].t<E){dens=Math.max(dens,g[q2+1].t-g[q2].t);leg=leg||g[q2].leg||g[q2+1].leg;q2++}
+      const x0=lerp(B),x1=lerp(E); out.set(b,{b,B,E,g:x1-x0,x0,x1,dens,leg});
+    }
+  }
+  return out;
+}
+/* robust score of a bucket against the previous baseH hours. MAD is floored at the count noise to expect anyway (square root of the typical count) */
+function zOf(B,b,Wm,cfg){
+  const n=cfg.baseH*60/Wm, base=[]; for(let j=b-n;j<b;j++){const x=B.get(j); if(x) base.push(x.g)}
+  const cur=B.get(b); if(!cur||base.length<cfg.minWin) return {n:base.length,cur};
+  const md=med(base), mad=Math.max(madOf(base,md),.6745*Math.sqrt(Math.max(md,1))), z24=.6745*(cur.g-md)/mad;
+  const same=[];for(let d=1;d<=7;d++)for(let h=-1;h<=1;h++){const x=B.get(b-d*1440/Wm+h);if(x)same.push(x.g)}
+  let z=z24;if(same.length>=9){const hm=med(same),hs=Math.max(madOf(same,hm),.6745*Math.sqrt(Math.max(hm,1)));z=(z24+.6745*(cur.g-hm)/hs)/2}
+  return {n:base.length,cur,md,mad,z};
+}
+const floorOf=(k,cur)=>Math.max(MET[k].fl[0],MET[k].fl[1]*(cur||0));
+const evOf=(dens,leg,n,cfg)=>leg?"Low":(dens<=15*MIN&&n>=cfg.minWin*1.5?"High":dens<=60*MIN?"Medium":"Low");
+const famOf=e=>e.rule==="X3"?e.m:RULES[e.rule][0];
+const sevBase=(z,cfg)=>z>=cut(cfg,3)?3:z>=cut(cfg,2)?2:z>=cut(cfg,1)?1:0;
+
+/* ---- the run ---- */
+function run(o){
+  const cfg=Object.assign({},DEF,o.cfg||{}), now=o.now||Date.now(), P=prep(o.snaps||[],cfg), unitOf=o.unitOf||(id=>id), pub=o.pub||{};
+  const ids=[]; const seenId=new Set(); P.S.forEach(s=>Object.keys(s.d).forEach(id=>{if(!seenId.has(id)){seenId.add(id);ids.push(id)}}));
+  const firstSeen={}; P.S.forEach((s,i)=>Object.keys(s.d).forEach(id=>{if(firstSeen[id]===undefined)firstSeen[id]=s.t}));
+  const t0all=P.S.length?P.S[0].t:now;
+  const raw=[], status={}, B={}; /* B[k][vid][Wm] = Map */
+  const mark=(vid,rule,st)=>{(status[vid]=status[vid]||{})[rule]=st};
+  for(const k of ["v","l","c","r"]){B[k]={};for(const id of ids){B[k][id]={};const sg=segments(P,id,k);for(const W of [30,60]) B[k][id][W]=bucketsOf(sg,W)}}
+  const grace=(id,t)=>{const p=pub[id]!=null?pub[id]:(firstSeen[id]>t0all+cfg.graceH*H?firstSeen[id]:null); return p!=null&&t<p+cfg.graceH*H};
+  /* z tables for peers (60 min) */
+  const Z={v:{},l:{},c:{}}; for(const k of ["v","l","c"]) for(const id of ids){const m=B[k][id][60],zz=new Map();for(const b of m.keys()){const r=zOf(m,b,60,cfg); if(r.z!==undefined) zz.set(b,r)}Z[k][id]=zz}
+  const peerShare=(k0,t0,t1)=>{let best={n:0,up:0};for(const k of [k0,"v","l"]) for(let b=Math.floor(t0/H);b<=Math.floor((t1-1)/H);b++){const r=peerAt(k,b); if(r.up/Math.max(r.n,1)>best.up/Math.max(best.n,1)||(best.n===0)) best=r} return best};
+  const peerAt=(k,b)=>{let n=0,up=0;for(const id of ids){const r=Z[k][id].get(b); if(!r) continue; n++; if(r.z>=2&&r.cur.g>=2*Math.max(r.md,1)) up++} return {n,up}};
+  const push=e=>{e.unit=unitOf(e.vid); raw.push(e)};
+  const spanKey=(a,b)=>({a,b});
+  /* spikes: L2 V2 C6 */
+  const spikes=[["l","L2"],["v","V2"],["c","C6"]];
+  for(const [k,rule] of spikes) for(const id of ids){
+    const fires=[]; let nb=0;
+    for(const W of [30,60]){const m=B[k][id][W]; for(const b of m.keys()){const r=zOf(m,b,W,cfg); if(r.z===undefined) continue; if(W===60) nb++;
+      const c=r.cur, fl=floorOf(k,c.x1,0);
+      if(r.z>=cut(cfg,0)&&c.g>=fl&&c.g>=3*Math.max(r.md,0)&&c.g>r.md&&!grace(id,c.B)) fires.push({W,c,r})}}
+    mark(id,rule,nb>=cfg.minWin?"active":"learning ("+nb+" of "+cfg.minWin+" clean hours)");
+    mergeEpisodes(fires,cfg,ep=>{
+      const top=ep.reduce((a,x)=>x.r.z>a.r.z?x:a,ep[0]), has30=ep.some(x=>x.W===30), has60=ep.some(x=>x.W===60);
+      const nbk=new Set(ep.filter(x=>x.W===60).map(x=>x.c.b)).size+new Set(ep.filter(x=>x.W===30).map(x=>x.c.b)).size;
+      const conf=(has30&&has60)||nbk>=2, ps=peerShare(k,ep.t0,ep.t1);
+      push({rule,m:k,vid:id,t0:ep.t0,t1:ep.t1,tp:top.c.B,cur:top.c.x1,prev:top.c.x0,chg:top.c.g,base:top.r.md,thr:3*top.r.md,z:top.r.z,zs:top.r.z,win:top.W,nb:nbk,conf,
+        common:ps.n>=cfg.peerMin&&ps.up/ps.n>=cfg.peerFrac,peers:ps.up+"/"+ps.n,dens:top.c.dens,leg:ep.some(x=>x.c.leg),nbase:top.r.n});
+    });
+  }
+  /* purges and reductions: L1 V1 C7 (60 min, confirmed by the next window) */
+  for(const [k,rule] of [["l","L1"],["v","V1"],["c","C7"]]) for(const id of ids){
+    const m=B[k][id][60], fires=[];
+    for(const [b,c] of m){
+      const th=Math.max(MET[k].pu[0],MET[k].pu[1]*c.x0);
+      if(c.g>-th) continue;
+      let hist=0; for(let j=b-24;j<b;j++) if(m.get(j)) hist++; if(hist<6) continue;
+      const nx=m.get(b+1); if(!nx||nx.x1-c.x0>-th*.5) continue; /* not confirmed, or already recovered */
+      fires.push({W:60,c,r:{z:Math.abs(c.g)/th,md:0,n:hist},th});
+    }
+    mark(id,rule,m.size>=6?"active":"learning");
+    mergeEpisodes(fires,cfg,ep=>{const top=ep.reduce((a,x)=>-x.c.g>-a.c.g?x:a,ep[0]), pct=-top.c.g/Math.max(top.c.x0,1);
+      push({rule,m:k,vid:id,t0:ep.t0,t1:ep.t1,tp:top.c.B,cur:top.c.x1,prev:top.c.x0,chg:top.c.g,base:0,thr:-top.th,z:0,zs:0,win:60,nb:ep.length,conf:true,common:false,pct,
+        dens:top.c.dens,leg:ep.some(x=>x.c.leg),nbase:top.r.n,sevFixed:rule==="C7"?(pct>=.10?2:0):(pct>=.05?3:2)})});
+  }
+  /* L3: a large share of the last day's gain inside one dense 15 minute interval */
+  for(const id of ids){
+    const M=bucketsOf(segments(P,id,"l"),15), fires=[];
+    for(const b of M.keys()){const x=M.get(b);if(x.dens>10*MIN)continue;let g=0,n=0;const hist=[];for(let j=b-96;j<b;j++){const y=M.get(j);if(y){g+=y.g;n++;hist.push(y.g)}}if(n<12)continue;
+      const day=Math.max(g,1),ratio=x.g/day,md=med(hist.filter(v=>v>=0));
+      if(x.g>=floorOf("l",x.x1)&&ratio>=.40&&x.g>=10*Math.max(md||0,1))fires.push({W:15,c:{b,B:x.B,E:x.E,x0:x.x1-x.g,x1:x.x1,g:x.g,dens:x.dens,leg:x.leg},r:{z:ratio,md,n}})}
+    mark(id,"L3",M.size>=12?"active":"learning");
+    mergeEpisodes(fires,cfg,ep=>{const top=ep.reduce((a,x)=>x.r.z>a.r.z?x:a,ep[0]);push({rule:"L3",m:"l",vid:id,t0:ep.t0,t1:ep.t1,tp:top.c.B,cur:top.c.x1,prev:top.c.x0,chg:top.c.g,base:0,thr:.4,z:top.r.z,zs:top.r.z,win:15,nb:ep.length,conf:true,common:false,dens:top.c.dens,leg:ep.some(x=>x.c.leg),nbase:top.r.n,sevFixed:2})});
+  }
+  /* repeated like decreases L6 */
+  for(const id of ids){const m=B.l[id][60], downs=[]; for(const [b,c] of m){const th=Math.max(MET.l.pu[0],MET.l.pu[1]*c.x0); if(c.g<=-th) downs.push({W:60,c})}
+    downs.sort((a,b)=>a.c.b-b.c.b); const f=[];
+    for(let i=0;i<downs.length;i++){const w=downs.filter(d=>d.c.B>=downs[i].c.B&&d.c.B<downs[i].c.B+DAY); if(w.length>=3&&w[0]===downs[i]) f.push(...w)}
+    mark(id,"L6",m.size>=12?"active":"learning");
+    const uniq=[...new Set(f)]; mergeEpisodes(uniq.map(d=>({W:60,c:d.c,r:{z:0}})),Object.assign({},cfg,{cool:DAY}),ep=>{const n=ep.length;
+      push({rule:"L6",m:"l",vid:id,t0:ep.t0,t1:ep.t1,tp:ep[0].c.B,cur:ep[ep.length-1].c.x1,prev:ep[0].c.x0,chg:ep.reduce((a,x)=>a+x.c.g,0),base:0,thr:3,z:0,zs:0,win:60,nb:n,conf:true,common:false,dens:ep[0].c.dens,leg:ep.some(x=>x.c.leg),nbase:m.size,sevFixed:n>=5?2:1})});}
+  /* acceleration and deceleration, views V4 (3 h against the previous 3 h, sustained 2 windows) */
+  for(const id of ids){const m=B.v[id][60], fires=[];
+    const sum=(b,n)=>{let s=0;for(let j=b-n+1;j<=b;j++){const c=m.get(j);if(!c)return null;s+=c.g}return s};
+    for(const [b,c] of m){const r1=sum(b,3),r0=sum(b-3,3); if(r1===null||r0===null||r0<=0) continue; const fl=floorOf("v",c.x1,0);
+      const up=r1/r0>=3&&r1>=fl, dn=r1/r0<=.25&&r0>=fl; if(up||dn) fires.push({W:60,c,r:{z:0},dir:up?"up":"down",ratio:r1/r0,r1,r0})}
+    mark(id,"V4",m.size>=12?"active":"learning");
+    const byDir=["up","down"].map(d=>fires.filter(f=>f.dir===d));
+    for(const fl of byDir) mergeEpisodes(fl,cfg,ep=>{const bs=new Set(ep.map(x=>x.c.b)); let run2=false; for(const b of bs) if(bs.has(b+1)) run2=true; if(!run2) return;
+      const top=ep[ep.length-1]; push({rule:"V4",m:"v",vid:id,t0:ep.t0,t1:ep.t1,tp:top.c.B,cur:top.c.x1,prev:top.c.x0,chg:top.r1,base:top.r0,thr:top.dir==="up"?3:.25,z:0,zs:0,win:60,nb:bs.size,conf:true,common:false,info:true,dir:top.dir,ratio:top.ratio,dens:top.c.dens,leg:ep.some(x=>x.c.leg),nbase:m.size,sevFixed:0})});}
+  /* V5: six-hour movement against the distribution of earlier six-hour rates */
+  for(const id of ids){
+    const m=B.v[id][60], rates=[], fires=[];
+    for(let b=Math.min(...m.keys());b<=Math.max(...m.keys());b++){
+      let s=0,ok=true;for(let j=b-5;j<=b;j++){const x=m.get(j);if(!x){ok=false;break}s+=x.g}
+      if(ok)rates.push({b,t:m.get(b).B,g:s,c:m.get(b)});
+    }
+    mark(id,"V5",rates.length>=24?"active":"learning");
+    for(let i=4;i<rates.length;i++){const hist=rates.slice(Math.max(0,i-168),i).map(x=>x.g);if(hist.length<24)continue;const md=med(hist),mad=Math.max(madOf(hist,md),.6745*Math.sqrt(Math.max(md,1))),x=rates[i],z=.6745*(x.g-md)/mad;
+      if(z>=cut(cfg,1)&&x.g>=floorOf("v",x.c.x1)&&x.g>=3*Math.max(md,0))fires.push({W:60,c:x.c,r:{z,md,n:hist.length}})}
+    mergeEpisodes(fires,cfg,ep=>{if(ep.length<2)return;const top=ep.reduce((a,x)=>x.r.z>a.r.z?x:a,ep[0]);push({rule:"V5",m:"v",vid:id,t0:ep.t0,t1:ep.t1,tp:top.c.B,cur:top.c.x1,prev:top.c.x0,chg:top.c.g,base:top.r.md,thr:3,z:top.r.z,zs:top.r.z,win:360,nb:ep.length,conf:true,common:false,dens:top.c.dens,leg:top.c.leg,nbase:top.r.n})});
+  }
+  /* overnight bursts L4 V3 */
+  for(const [k,rule] of [["l","L4"],["v","V3"]]) for(const id of ids){
+    const m=B[k][id][60], nights=new Map(), a=cfg.night[0],b2=cfg.night[1], len=b2-a;
+    for(const [b,c] of m){const t=c.B+OFF, d=Math.floor(t/DAY), hr=(t-d*DAY)/H; if(hr>=a&&hr<b2){const o=nights.get(d)||{d,g:0,n:0,leg:false,x1:0,B:c.B};o.g+=c.g;o.n++;o.leg=o.leg||c.leg;o.x1=c.x1;nights.set(d,o)}}
+    const ok=[...nights.values()].filter(x=>x.n/len>=cfg.nightCov).map(x=>Object.assign(x,{g:x.g*len/x.n})).sort((p,q2)=>p.d-q2.d);
+    mark(id,rule,ok.length>=cfg.nightN+1?"active":"learning ("+ok.length+" of "+(cfg.nightN+1)+" nights)");
+    for(let i=cfg.nightN;i<ok.length;i++){const hist=ok.slice(Math.max(0,i-7),i).map(x=>x.g); if(hist.length<cfg.nightN) continue;
+      const md=med(hist), mad=Math.max(madOf(hist,md),.6745*Math.sqrt(Math.max(md,1))), z=.6745*(ok[i].g-md)/mad, c=ok[i];
+      if(z>=cut(cfg,1)&&c.g>=3*Math.max(md,0)&&c.g>=floorOf(k,c.x1,0)&&!grace(id,c.B)){
+        const ps=peerShare(k,c.B,c.B+len*H);
+        push({rule,m:k,vid:id,t0:c.B,t1:c.B+len*H,tp:c.B,cur:c.x1,prev:c.x1-c.g,chg:c.g,base:md,thr:3*md,z,zs:z,win:60*len,nb:c.n,conf:true,common:ps.n>=cfg.peerMin&&ps.up/ps.n>=cfg.peerFrac,peers:ps.up+"/"+ps.n,dens:H,leg:c.leg,nbase:hist.length,sevFixed:k==="l"?2:(z>=cut(cfg,2)?2:1)})}}
+  }
+  /* like-to-view ratio L5: own history and the peer fence */
+  {const R={}; for(const id of ids){const lv=B.v[id][60],ll=B.l[id][60],r=new Map();for(const [b,c] of lv){const d=ll.get(b); if(d&&c.x1>=500) r.set(b,{r:d.x1/c.x1,v:c.x1,dens:Math.max(c.dens,d.dens),leg:c.leg||d.leg,B:c.B})} R[id]=r}
+   const bs=new Set(); for(const id of ids) for(const b of R[id].keys()) bs.add(b);
+   const fence={}; for(const b of bs){const a=ids.map(id=>R[id].get(b)).filter(Boolean).map(x=>x.r).sort((x,y)=>x-y); if(a.length>=cfg.peerFence){const q1=q(a,.25),q3=q(a,.75),i=q3-q1;fence[b]=[q1-1.5*i,q3+1.5*i]}}
+   for(const id of ids){const r=R[id],fires=[]; mark(id,"L5",r.size>=24?"active":"learning ("+r.size+" of 24 hours)");
+     for(const [b,x] of r){const hist=[];for(let j=b-168;j<b;j++){const y=r.get(j);if(y)hist.push(y.r)} if(hist.length<24||!fence[b]) continue;
+       const md=med(hist), mad=Math.max(madOf(hist,md),.6745*Math.sqrt(Math.max(md*(1-md),1e-6)/x.v)), z=.6745*(x.r-md)/mad;
+       if(Math.abs(z)>=cut(cfg,0)&&(x.r<fence[b][0]||x.r>fence[b][1])) fires.push({W:60,c:{b,B:x.B,x0:md,x1:x.r,g:x.r-md,dens:x.dens,leg:x.leg},r:{z:Math.abs(z),md,n:hist.length}})}
+     mergeEpisodes(fires,cfg,ep=>{const top=ep.reduce((a,y)=>y.r.z>a.r.z?y:a,ep[0]);
+       push({rule:"L5",m:"l",vid:id,t0:ep.t0,t1:ep.t1,tp:top.c.B,cur:top.c.x1,prev:top.c.x0,chg:top.c.g,base:top.r.md,thr:cut(cfg,0),z:top.r.z,zs:top.r.z,win:60,nb:ep.length,conf:true,common:false,dens:top.c.dens,leg:ep.some(y=>y.c.leg),nbase:top.r.n,sevFixed:Math.min(1,sevBase(top.r.z,cfg))})});}}
+  /* raw versus valid divergence C8 */
+  for(const id of ids){const mc=B.c[id][60], mr=B.r[id][60], r=new Map(), fires=[];
+    for(const [b,c] of mc){const d=mr.get(b); if(d&&d.x1>=50&&c.x1<=d.x1*1.0001) r.set(b,{r:c.x1/d.x1,B:c.B,dens:Math.max(c.dens,d.dens)})}
+    mark(id,"C8",r.size>=cfg.minWin?"active":"learning ("+r.size+" of "+cfg.minWin+" hours)");
+    for(const [b,x] of r){const hist=[];for(let j=b-24;j<b;j++){const y=r.get(j);if(y)hist.push(y.r)} if(hist.length<cfg.minWin) continue; const md=med(hist); if(md-x.r>=.15) fires.push({W:60,c:{b,B:x.B,x0:md,x1:x.r,g:x.r-md,dens:x.dens,leg:false},r:{z:(md-x.r)/.15,md,n:hist.length}})}
+    mergeEpisodes(fires,cfg,ep=>{const top=ep.reduce((a,y)=>y.r.z>a.r.z?y:a,ep[0]);
+      push({rule:"C8",m:"c",vid:id,t0:ep.t0,t1:ep.t1,tp:top.c.B,cur:top.c.x1,prev:top.c.x0,chg:top.c.g,base:top.r.md,thr:-.15,z:top.r.z,zs:top.r.z,win:60,nb:ep.length,conf:true,common:false,dens:top.c.dens,leg:false,nbase:top.r.n,sevFixed:top.c.x0-top.c.x1>=.30?1:0})});}
+  /* Cross-metric ratios are evaluated per six-hour window against each unit's prior day. */
+  for(const [rule,a,bName] of [["X1","v","l"],["X2","v","c"]]) for(const id of ids){
+    const A=B[a][id][60],D=B[bName][id][60],rates=new Map();
+    for(const b of A.keys()){
+      if(!D.has(b))continue;let ga=0,gd=0,ok=true;
+      for(let j=b-5;j<=b;j++){if(!A.has(j)||!D.has(j)){ok=false;break}ga+=A.get(j).g;gd+=D.get(j).g}
+      if(ok&&gd>0)rates.set(b,{b,B:A.get(b).B,g:ga/gd,A:A.get(b),D:D.get(b)});
+    }
+    mark(id,rule,rates.size>=cfg.minWin?"active":"learning");
+    const fires=[];for(const [b,x] of rates){const hist=[];for(let j=b-24;j<b;j++){const y=rates.get(j);if(y)hist.push(y.g)}if(hist.length<cfg.minWin)continue;
+      const md=med(hist),mad=Math.max(madOf(hist,md),.25),z=.6745*(x.g-md)/mad;
+      if(Math.abs(z)>=cut(cfg,0))fires.push({W:60,c:{b,B:x.B,E:x.B+H,x0:md,x1:x.g,g:x.g-md,dens:Math.max(x.A.dens,x.D.dens),leg:x.A.leg||x.D.leg},r:{z:Math.abs(z),md,n:hist.length}})}
+    mergeEpisodes(fires,cfg,ep=>{const top=ep.reduce((a,x)=>x.r.z>a.r.z?x:a,ep[0]);push({rule,m:"x",vid:id,t0:ep.t0,t1:ep.t1,tp:top.c.B,cur:top.c.x1,prev:top.c.x0,chg:top.c.g,base:top.r.md,thr:cut(cfg,0),z:top.r.z,zs:top.r.z,win:360,nb:ep.length,conf:ep.length>=2,common:false,dens:top.c.dens,leg:ep.some(x=>x.c.leg),nbase:top.r.n})});
+  }
+  /* V6: one metric's normalized six-hour gain is at least five times another's. */
+  for(const id of ids){
+    const maps=["v","l","c"].map(k=>B[k][id][60]), fires=[];
+    for(const b of maps[0].keys()){
+      if(maps.some(m=>!m.has(b)))continue;const g=[];for(let k=0;k<maps.length;k++){let s=0,ok=true;for(let j=b-5;j<=b;j++){if(!maps[k].has(j)){ok=false;break}s+=maps[k].get(j).g}g[k]=ok?s:null}
+      if(g.some(x=>x==null))continue;
+      const rel=g.map((x,k)=>x>0?x/Math.max(1,maps[k].get(b-5).x0):0),base=Math.min(...rel.filter(x=>x>0));
+      if(!base)continue;const hi=Math.max(...rel),ix=rel.indexOf(hi),lo=Math.max(...rel.filter((x,i)=>i!==ix),.0001);
+      if(g[ix]>=floorOf(["v","l","c"][ix],maps[ix].get(b).x1)&&hi/lo>=5)fires.push({W:60,c:maps[ix].get(b),r:{z:hi/lo,md:lo,n:6},dir:["views","likes","comments"][ix]});
+    }
+    mark(id,"V6",maps[0].size>=12?"active":"learning");
+    mergeEpisodes(fires,cfg,ep=>{const top=ep.reduce((a,x)=>x.r.z>a.r.z?x:a,ep[0]);push({rule:"V6",m:"v",vid:id,t0:ep.t0,t1:ep.t1,tp:top.c.B,cur:top.c.x1,prev:top.c.x0,chg:top.c.g,base:top.r.md,thr:5,z:top.r.z,zs:top.r.z,win:360,nb:ep.length,conf:ep.length>=2,common:false,dir:top.dir,dens:top.c.dens,leg:top.c.leg,nbase:6,sevFixed:1})});
+  }
+  /* growth versus peers X3 (views and likes): own growth against the baseline, compared with the other units */
+  for(const k of ["v","l"]){const bs=new Set(); for(const id of ids) for(const b of Z[k][id].keys()) bs.add(b);
+    const per={}; for(const id of ids) per[id]=[];
+    for(const b of [...bs].sort((x,y)=>x-y)){const rows=ids.map(id=>{const r=Z[k][id].get(b);return r?{id,r,q:r.cur.g/Math.max(r.md,1)}:null}).filter(Boolean);
+      if(rows.length<cfg.nPeersX3) continue; const qs=rows.map(x=>x.q), mq=med(qs), mm=Math.max(madOf(qs,mq),.25);
+      for(const x of rows){const z=.6745*(x.q-mq)/mm; if(z>=cut(cfg,1)&&x.q>=3&&mq<=1.5&&x.r.cur.g>=floorOf(k,x.r.cur.x1,0)&&!grace(x.id,x.r.cur.B)) per[x.id].push({W:60,c:x.r.cur,r:{z,md:x.r.md,n:x.r.n},mq})}}
+    for(const id of ids) mergeEpisodes(per[id],cfg,ep=>{const top=ep.reduce((a,y)=>y.r.z>a.r.z?y:a,ep[0]);
+      push({rule:"X3",m:k,vid:id,t0:ep.t0,t1:ep.t1,tp:top.c.B,cur:top.c.x1,prev:top.c.x0,chg:top.c.g,base:top.r.md,thr:3,z:top.r.z,zs:top.r.z,win:60,nb:ep.length,conf:ep.length>=2,common:false,dens:top.c.dens,leg:ep.some(y=>y.c.leg),nbase:top.r.n,sevFixed:Math.min(2,sevBase(top.r.z,cfg))})});}
+  /* comments saved on this device (comment items), evaluated on the current state: C1 C2 C3 C9 */
+  const cmEv=o.CM?commentRules(o.CM,cfg,now,unitOf):[]; cmEv.forEach(e=>raw.push(e));
+  /* X4 is context only: explain large rank changes caused by the relative score, never an alert. */
+  if(P.S.length>1){
+    const latest=P.S[P.S.length-1], target=latest.t-H; let prior=P.S[0];
+    for(const s of P.S){if(s.t<=target)prior=s;else break}
+    if(latest.t-prior.t>=30*MIN&&latest.t-prior.t<=6*H){
+      const scoreRows=s=>{
+        const ids2=ids.filter(id=>{const r=s.d[id],u=unitOf(id);return r&&usable("v",r)&&usable("c",r)&&(!cfg.mon||cfg.mon.includes(u))});
+        const mv=Math.max(1,...ids2.map(id=>+s.d[id][0]||0)),mc=Math.max(1,...ids2.map(id=>+s.d[id][2]||0)),wV=cfg.wV==null?15:cfg.wV,wC=cfg.wC==null?10:cfg.wC;
+        const scores=ids2.map(id=>[id,wV*(+s.d[id][0]||0)/mv+wC*(+s.d[id][2]||0)/mc]).sort((a,b)=>b[1]-a[1]);
+        return new Map(scores.map((x,i)=>[x[0],{rank:i+1,score:x[1]}]));
+      };
+      const a=scoreRows(prior),b=scoreRows(latest);
+      for(const id of ids){const x=a.get(id),y=b.get(id);if(!x||!y||Math.abs(x.rank-y.rank)<3)continue;
+        push({rule:"X4",m:"x",vid:id,t0:prior.t,t1:latest.t,tp:latest.t,prev:x.rank,cur:y.rank,chg:y.rank-x.rank,pct:null,base:x.score,thr:3,z:Math.abs(x.rank-y.rank),zs:0,win:Math.round((latest.t-prior.t)/MIN),nb:1,conf:true,common:false,dens:latest.t-prior.t,leg:false,nbase:2,info:true,sevFixed:0,detail:"Relative rank changed "+Math.abs(x.rank-y.rank)+" places; this is score-context only, not an anomaly."});
+      }
+    }
+  }
+  /* severity, evidence, recurrence, incidents */
+  const evs=finish(raw,cfg,now,o.since).filter(e=>!(cfg.disabled||[]).includes(e.rule));
+  return {events:evs,status,gaps:P.gaps,nSnaps:P.S.length,notYet:NOT_YET,t0:t0all,t1:P.S.length?P.S[P.S.length-1].t:null,cfg};
+}
+/* union of firing windows into episodes; a re-trigger inside the cool-down joins the same episode */
+function mergeEpisodes(fires,cfg,emit){
+  if(!fires.length) return; const f=fires.slice().sort((a,b)=>a.c.B-b.c.B); let cur=null;
+  const flush=()=>{if(cur){cur.t0=cur[0].c.B;cur.t1=Math.max(...cur.map(x=>x.c.E||x.c.B+H));emit(cur)}};
+  for(const x of f){ if(cur&&x.c.B<=cur.t1x+cfg.cool){cur.push(x);cur.t1x=Math.max(cur.t1x,x.c.E||x.c.B+H)} else{flush();cur=[x];cur.t1x=x.c.E||x.c.B+H} }
+  flush();
+}
+function finish(raw,cfg,now,since){
+  const evs=raw.filter(e=>!(since&&e.t1<since));
+  const byRule={}; evs.sort((a,b)=>a.t0-b.t0);
+  for(const e of evs){
+    e.fam=famOf(e);
+    const zb=e.sevFixed!==undefined?e.sevFixed:sevBase(e.z,cfg);
+    const prior=evs.filter(x=>x!==e&&x.vid===e.vid&&x.rule===e.rule&&x.t0<e.t0&&x.t0>e.t0-7*DAY&&x.k0!==false).length; e.rec=prior;
+    let s=zb; if(e.nb>=2&&e.sevFixed===undefined) s=Math.min(3,s+1); if(prior>=2&&!e.info) s=Math.max(s,3);
+    e.sevRaw=s; e.ev=e.ev||evOf(e.dens,e.leg,e.nbase,cfg);
+    let c=s; if(e.conf===false) c=Math.min(c,0); if(e.common) c=Math.min(c,1); if(e.ev==="Low") c=Math.min(c,1);
+    e.sev=c; e.sevRank=c;
+    e.key=e.vid+"|"+e.rule+"|"+Math.floor(e.t0/H);
+    e.pct=e.pct!==undefined?e.pct:(e.prev?e.chg/e.prev:null);
+    e.st="Detected";
+  }
+  /* incidents: signals on one unit within an hour of each other are one incident */
+  const by={}; evs.forEach(e=>(by[e.vid]=by[e.vid]||[]).push(e));
+  for(const id in by){const a=by[id].sort((x,y)=>x.t0-y.t0); let g=null;
+    const close=()=>{if(!g) return; const fams=new Set(g.map(x=>x.fam)), top=g.reduce((p,x)=>x.sev>p.sev?x:p,g[0]);
+      g.forEach(x=>{x.inc=g[0].vid+"|"+Math.floor(g[0].t0/H);x.incN=g.length});
+      const strong=g.filter(x=>x.sev>=2&&x.ev==="High"&&!x.common);
+      if(fams.size>=2){const ok=g.filter(x=>x.sev>=1&&!x.common&&x.ev!=="Low"); if(new Set(ok.map(x=>x.fam)).size>=2) ok.forEach(x=>{if(x.sev<2)x.sev=2,x.corr=true})}
+      if(g.length>=3&&new Set(strong.map(x=>x.fam)).size>=2) strong.forEach(x=>{x.sev=4;x.corr=true})};
+    for(const e of a){ if(g&&e.t0<=Math.max(...g.map(x=>x.t1))+H) g.push(e); else{close();g=[e]} } close();}
+  evs.forEach(e=>{e.sevName=LV[e.sev];e.sevRawName=LV[e.sevRaw]; e.visible=e.sev>=cfg.notify&&!e.common});
+  return evs.sort((a,b)=>a.t0-b.t0);
+}
+/* comment rules on what is saved: the contest's own exclusions (own channel) are left out and never counted as conduct signals */
+function commentRules(CM,cfg,now,unitOf){
+  const out=[], day=Math.floor((now+OFF)/DAY);
+  for(const id in CM){const it=(CM[id].items||[]).filter(x=>!x[4]); const n=it.length; if(!n) continue;
+    const mk=(rule,sev,extra)=>out.push(Object.assign({rule,m:"c",vid:id,t0:day*DAY-OFF,t1:now,tp:now,cur:n,prev:null,chg:null,base:0,z:0,zs:0,win:0,nb:1,conf:true,common:false,dens:0,leg:false,nbase:n,ev:"Medium",sevFixed:sev,state:true},extra));
+    const spam=it.filter(x=>x[3]).length; if(n>=cfg.spamMinN&&spam/n>=cfg.spamShare) mk("C1",spam/n>=.3?1:0,{detail:spam+" of "+n+" saved comments are flagged as spam"});
+    const byT={}; it.forEach(x=>{(byT[x[1]]=byT[x[1]]||new Set()).add(x[2])}); let dupC=0,maxC=0; for(const h in byT){const c=byT[h].size; if(c>=2) dupC+=c; maxC=Math.max(maxC,c)}
+    if(n>=cfg.dupMinN&&(maxC>=cfg.dupCopies||dupC/n>=cfg.dupShare)) mk("C2",maxC>=6?1:0,{detail:"up to "+maxC+" accounts used the same text; "+dupC+" of "+n+" comments share text"});
+    const byA={}; it.forEach(x=>byA[x[2]]=(byA[x[2]]||0)+1); const multi=Object.values(byA).filter(c=>c>=cfg.repAcct).length, rep=Object.values(byA).reduce((a,c)=>a+(c>1?c-1:0),0);
+    if(n>=cfg.repMinN&&(multi>0||rep/n>=cfg.repShare)) mk("C3",rep/n>=.3?1:0,{detail:multi+" accounts with "+cfg.repAcct+" or more comments; repeat share "+Math.round(100*rep/n)+"%"});
+    const pa=new Set(it.filter(x=>x[5]===1||x[5]===2).map(x=>x[2])); if(pa.size>=cfg.promoAcct) mk("C9",0,{detail:pa.size+" accounts posted promotional comments"});
+    const tok=s=>new Set(String(s||"").toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]);
+    const texts=it.map(x=>tok(x[6])).filter(x=>x.size>=4);let pairs=0,maxSim=0;
+    for(let i=0;i<texts.length;i++)for(let j=i+1;j<texts.length;j++){const inter=[...texts[i]].filter(x=>texts[j].has(x)).length, sim=inter/(texts[i].size+texts[j].size-inter);if(sim>=.8){pairs++;maxSim=Math.max(maxSim,sim)}}
+    if(texts.length>=cfg.dupMinN&&pairs)mk("C4",pairs>=3?1:0,{detail:pairs+" comment pairs have at least "+Math.round(maxSim*100)+"% word overlap"});
+    const timed=it.filter(x=>+x[8]>0&&+x[8]*MIN>=now-DAY);const buckets={};
+    timed.forEach(x=>{const b=Math.floor(x[8]*MIN/(15*MIN));buckets[b]=(buckets[b]||0)+1});
+    const peak=Math.max(0,...Object.values(buckets)), base=timed.length/(24*4);
+    if(timed.length>=20&&peak/timed.length>=.3&&peak>=10*base)mk("C5",2,{detail:peak+" of "+timed.length+" dated comments were posted in one 15-minute span"});
+  }
+  for(const [vid,events] of Object.entries(out.reduce((a,e)=>{(a[e.vid]=a[e.vid]||[]).push(e);return a},{}))){
+    const components=events.filter(e=>/^C[2-6]$/.test(e.rule));if(new Set(components.map(e=>e.rule)).size>=2){
+      out.push({rule:"C10",m:"c",vid,t0:day*DAY-OFF,t1:now,tp:now,cur:components.length,prev:null,chg:null,base:0,z:0,zs:0,win:0,nb:components.length,conf:true,common:false,dens:0,leg:false,nbase:components.length,ev:"Medium",sevFixed:2,state:true,detail:components.map(e=>e.rule).join(", ")+" occurred together"});
+    }
+  }
+  out.forEach(e=>{e.unit=unitOf(e.vid)}); return out;
+}
+/* store: keep review fields of events already stored, add new ones, update the rest, then cap */
+function merge(st,evs,now,days,cap){
+  st=st&&st.ev?st:{v:1,mode:"shadow",seen:0,ev:[]}; const ix=new Map(st.ev.map((e,i)=>[e.key,i])); let add=0,upd=0;
+  for(const e of evs){const s=slim(e); let i=ix.get(e.key);
+    if(i===undefined){
+      const overlapping=st.ev.findIndex(o=>o.vid===s.vid&&o.rule===s.rule&&s.t0<=o.t1+H&&s.t1>=o.t0-H);
+      if(overlapping>=0){s.key=st.ev[overlapping].key;i=overlapping}
+    }
+    if(i===undefined){st.ev.push(s);ix.set(e.key,st.ev.length-1);add++}
+    else{const o=st.ev[i]; const keep={key:o.key,st:o.st,rem:o.rem,role:o.role,evidence:o.evidence,aud:o.aud}; st.ev[i]=Object.assign(s,keep,{t0:Math.min(o.t0,s.t0),t1:Math.max(o.t1,s.t1)}); upd++}}
+  const cutT=now-(days||90)*DAY, open=e=>/^(Detected|Pending Review|Under review|Unresolved)$/.test(e.st||"Detected");
+  st.ev=st.ev.filter(e=>e.t1>=cutT||open(e)).sort((a,b)=>a.t0-b.t0); if(st.ev.length>(cap||500)){
+    const closed=st.ev.filter(e=>!open(e)).slice(0,Math.max(0,st.ev.length-(cap||500))), drop=new Set(closed.map(e=>e.key)); st.ev=st.ev.filter(e=>!drop.has(e.key));
+  }
+  st.seen=now; return {st,add,upd};
+}
+const r2=x=>x==null||!isFinite(x)?null:Math.round(x*100)/100;
+function slim(e){return {key:e.key,vid:e.vid,u:e.unit,rule:e.rule,m:e.m,fam:e.fam,t0:e.t0,t1:e.t1,tp:e.tp,prev:r2(e.prev),cur:r2(e.cur),chg:r2(e.chg),pct:r2(e.pct),base:r2(e.base),thr:r2(e.thr),z:r2(e.z),
+  sev:e.sev,sr:e.sevRaw,ev:e.ev,conf:e.conf?1:0,com:e.common?1:0,peers:e.peers||"",win:e.win,nb:e.nb,rec:e.rec,inc:e.inc,incN:e.incN,leg:e.leg?1:0,corr:e.corr?1:0,dir:e.dir||"",detail:e.detail||"",st:e.st||"Detected"}}
+return {run,merge,slim,commentRules,DEF,RULES,LV,QF,MET,NOT_YET,med,prep,segments,bucketsOf};
+})();
+
+/* ===== integrity shadow mode (phase 2): runs after each refresh, logs events, shows nothing but a count on the Data check page ===== */
+const INTK="pnpcarol.ano", INTC="pnpcarol.intcfg";
+const intCfg=()=>({on:S.intOn!=="no",mode:S.intMode,sens:S.intSens,baseH:S.intBase,minWin:S.intMinWin,retain:S.intRetain,notify:S.intNotify,night:S.intNight,disabled:S.intDisabled,wV:S.wV,wC:S.wC,mon:monList().map(u=>u[0])});
+let intBusy=false, intLast=null;
+function intUnit(id){
+  const e=entries.find(x=>x.id===id); if(e&&e.unit) return e.unit;
+  if(OVR[id]&&OVR[id]!=="__none") return OVR[id];
+  const k=KN.v&&KN.v[id]; const u=k&&matchUnit(k.title||""); return u||id;
+}
+/* shadow run: reads local history only (no API calls), never writes to scoring state, and any fault stays inside this function */
+function intRun(){
+  if(intBusy||!intCfg().on||mode!=="live") return; intBusy=true;
+  try{
+    const now=Date.now(), pub={}; Object.values(KN.v||{}).forEach(v=>{const p=Date.parse(v.pub); if(isFinite(p)) pub[v.id]=p});
+    const R=INT.run({snaps:snaps(),now,unitOf:intUnit,pub,CM,since:now-48*3600e3,cfg:intCfg()});
+    const before=new Set(((store.get(INTK,null)||{ev:[]}).ev||[]).map(e=>e.key));
+    const m=INT.merge(store.get(INTK,null),R.events,now,S.intRetain||90,500);
+    store.set(INTK,m.st); intLast={add:m.add,upd:m.upd,n:m.st.ev.length,t:now,learn:Object.values(R.status).reduce((a,s)=>a+Object.values(s).filter(x=>/^learning/.test(x)).length,0),all:Object.values(R.status).reduce((a,s)=>a+Object.keys(s).length,0)};
+    if(S.intMode==="live"){const fresh=m.st.ev.filter(e=>!before.has(e.key)&&e.sev>=S.intNotify&&!e.com);if(fresh.length)toast(fresh.length+" new integrity item"+(fresh.length>1?"s":""),{type:fresh.some(e=>e.sev>=3)?"warn":"info",text:fresh.length+" unusual change"+(fresh.length>1?"s":"")+" need review. This is not a finding of wrongdoing.",action:{label:"Review",fn:()=>go("int")},id:"intalert"})}
+  }catch(e){intLast={err:String(e&&e.message||e)}}
+  intBusy=false; try{renderInt();renderIntStrip();if(page==="chk")renderDataOverview()}catch(e){} try{if(typeof IG!=="undefined"){IG.badge(); if(page==="int") IG.render()}}catch(e){}
+}
+function renderIntStrip(){
+  const box=$("intStrip");if(!box)return;const open=(store.get(INTK,null)||{ev:[]}).ev.filter(e=>e.sev>=2&&!e.com&&/^(Detected|Pending Review|Under review|Unresolved)$/.test(e.st||"Detected"));
+  box.hidden=mode!=="live"||!open.length;if(box.hidden)return;
+  box.innerHTML='<span aria-hidden="true">'+I("alert")+'</span><p><b>'+open.length+' integrity item'+(open.length===1?"":"s")+' need review.</b> These are unusual changes, not findings of wrongdoing.</p><button class="btn" data-go="int" type="button">Review</button>';
+}
+function renderInt(){
+  if(page!=="chk") return; const b=$("intB"); if(!b) return;
+  const st=mode==="sample"?{ev:IG.events()}:store.get(INTK,null), c=intCfg(), n=st&&st.ev?st.ev.length:0;
+  const vis=st&&st.ev?st.ev.filter(e=>e.sev>=2&&!e.com).length:0;
+  b.innerHTML='<div class="ops-empty"><span class="fi">'+I(n?"scale":"check")+'</span><div><b>'+(n?fmt(vis)+" priority item"+(vis===1?"":"s")+" in the review queue":'No items need review')+'</b><p>'+(n?fmt(n)+' logged deviation'+(n===1?"":"s")+' · shadow mode · no score or count affected':'Clean start: the local engine has not logged a deviation.')+'</p></div></div>'+
+    (intLast&&intLast.all?'<div class="analysis-context"><i class="dot warn"></i><b>'+fmt(intLast.learn)+' of '+fmt(intLast.all)+' checks learning</b><span>Baselines need more clean observations.</span></div>':'')+
+    (intLast&&intLast.err?'<p class="ferr">The last run stopped with an error and was skipped: '+esc(intLast.err)+'</p>':'')+
+    '<div class="actions" style="margin-top:12px"><button class="btn primary" data-go="int" type="button">Review items</button><button class="btn" id="intDl" type="button"'+(n&&mode!=="sample"?'':' disabled')+'>Export log</button><button class="btn ghost" id="intTog" type="button"'+(mode==="sample"?' disabled':'')+'>'+(c.on?'Pause engine':'Resume engine')+'</button></div>';
+  $("intDl").onclick=intDownload;
+  $("intTog").onclick=()=>{S.intOn=intCfg().on?"no":"yes";store.set("pnpcarol.settings",S);store.set(INTC,{});toast(intCfg().on?"Shadow detection is on":"Shadow detection is paused",{type:"info"});renderInt();if(page==="set")fillForm()};
+}
+function renderDataOverview(){
+  const b=$("opsKpis");if(!b)return;
+  const c=coverage(snaps(),Date.now()),runs=store.get(RUNK,[]),last=runs[runs.length-1],events=mode==="sample"&&typeof IG!=="undefined"?IG.events():((store.get(INTK,null)||{ev:[]}).ev||[]);
+  const open=events.filter(e=>e.sev>=2&&!e.com&&/^(Detected|Pending Review|Under review|Unresolved)$/.test(e.st||"Detected")).length;
+  const bad=(mode==="sample"?demo:entries).filter(e=>!isDemo(e)&&(e.gone||e.cOff||e.err)&&(!e.unit||isMon(e.unit))).length;
+  const coverageText=c?Math.round(c.pct*100)+"%":mode==="sample"?"Preview":"No data";
+  const quality=c?c.pct>=.9?"High confidence":c.pct>=.75?"Caution":"Low confidence":mode==="sample"?"Not stored":"Awaiting history";
+  const collection=last?(last.ok?"Successful":"Failed"):mode==="sample"?"Simulated":"Not run";
+  const cards=[
+    ["Monitoring coverage",coverageText,quality,c&&c.pct<.75?"bad":c&&c.pct<.9?"warn":"neutral"],
+    ["Priority review",fmt(open),open?"Action required":"Queue clear",open?"warn":"neutral"],
+    ["Last collection",collection,last?" "+ago(last.t):mode==="sample"?"Sample numbers only":"Refresh to begin",last&&!last.ok?"bad":"neutral"],
+    ["Data issues",fmt(bad),bad?"Review affected videos":"No immediate issues",bad?"bad":"neutral"]
+  ];
+  b.innerHTML=cards.map(x=>'<section class="card ops-kpi '+x[3]+'"><span>'+x[0]+'</span><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></section>').join("");
+  $("opsLead").textContent=bad||open?"There "+(bad+open===1?"is ":"are ")+(bad+open)+" item"+(bad+open===1?"":"s")+" that may need attention before relying on analytical conclusions.":"Monitoring is configured and no immediate data-quality or review issue is visible.";
+  $("monSummary").textContent=nMon()+" of "+UNITS.length+" units currently feed the dashboard and analysis.";
+  const ready=$("readyB"),readyIcon=bad||open?"alert":"check",readyTitle=bad||open?(bad+open)+" item"+(bad+open===1?"":"s")+" need attention":"Ready for analytical review";
+  const readyText=bad?"Resolve affected-video problems before treating held or incomplete metrics as fresh.":open?"Open the review queue and document whether each deviation is explained.":mode==="sample"?"Sample figures demonstrate the interface only; use live data for decisions.":"Coverage, collection and assignment checks show no immediate blocker.";
+  ready.innerHTML='<div class="ops-empty"><span class="fi">'+I(readyIcon)+'</span><div><b>'+readyTitle+'</b><p>'+readyText+'</p></div></div><div class="actions" style="margin-top:12px">'+(open?'<button class="btn primary" data-go="int" type="button">Open review queue</button>':'')+(bad?'<button class="btn" type="button" data-ready-issues>Review data issues</button>':'')+'<button class="btn" data-go="set" type="button">Analysis settings</button></div>';
+}
+document.addEventListener("click",ev=>{if(ev.target.closest("[data-ready-issues]"))$("hp").scrollIntoView({block:"center",behavior:"smooth"})});
+function intDownload(){
+  const st=store.get(INTK,null); if(!st||!st.ev||!st.ev.length) return;
+  const f=t=>new Date(t+8*3600e3).toISOString().replace("T"," ").slice(0,16), q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+  const head=["start_manila","end_manila","unit","video","rule","rule_name","previous","current","change","pct","baseline","threshold","z","severity","severity_before_caps","evidence","confirmed","common_cause","peers_rising","windows","recurrence","incident","detail","status"];
+  const rows=st.ev.map(e=>[f(e.t0),f(e.t1),e.u,e.vid,e.rule,(INT.RULES[e.rule]||["",""])[1],e.prev,e.cur,e.chg,e.pct,e.base,e.thr,e.z,INT.LV[e.sev],INT.LV[e.sr],e.ev,e.conf,e.com,e.peers,e.nb,e.rec,e.inc,e.detail,e.st].map(q).join(","));
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([[head.join(",")].concat(rows).join("\n")],{type:"text/csv"})); a.download="pnp-carol-shadow-log-"+new Date().toISOString().slice(0,10)+".csv"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  toast("Shadow log downloaded",{type:"ok",text:fmt(rows.length)+" items."});
 }
 
 /* ---------- comment counting (contest rule: spam and duplicate comments count as one) ---------- */
@@ -1176,14 +1872,18 @@ function classify(t){
   return phrase?1:0;
 }
 const isSpam=t=>{const c=classify(t);return c===1||c===2};
-function toItem(c,id,det){
+function toItem(c,id,det,reply,parentId){
   const s=c.snippet, txt=s.textOriginal||s.textDisplay||"";
   const n=txt.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"")||txt.trim().toLowerCase();
   const au=(s.authorChannelId&&s.authorChannelId.value)||s.authorDisplayName||"";
   const code=classify(txt);
-  /* [id, text hash, account hash, spam, own, code, snippet, author] - snippet and author kept for flagged comments, and for every comment of the reviewed unit */
-  return [id,h32(n),h32(au),(code===1||code===2)?1:0,au===S.channelId?1:0,code,
-    (code||det)?txt.replace(/\s+/g," ").trim().slice(0,240):"",(code||det)?(s.authorDisplayName||"").slice(0,40):""];
+  /* [id, text hash, account hash, spam, own, code, snippet, author, published minute, reply, like count, parent thread hash]
+     snippet and author kept for flagged comments, and for every comment of the reviewed unit.
+     Indices 8 to 11 are schema 2/3 metadata. They are absent on older saved comments and never affect contest counting. */
+  const pm=Math.floor(Date.parse(s.publishedAt)/6e4);
+  return [c.id||id,h32(n),h32(au),(code===1||code===2)?1:0,au===S.channelId?1:0,code,
+    (code||det)?txt.replace(/\s+/g," ").trim().slice(0,240):"",(code||det)?(s.authorDisplayName||"").slice(0,40):"",
+    isNaN(pm)?0:pm,reply?1:0,Math.max(0,+s.likeCount||0),reply?h32(parentId||""):0];
 }
 /* state of every comment: ok (counted), spam (all spam counts once), dup (repeat account or text), own (PNP TV) */
 function evalItems(items){
@@ -1203,40 +1903,43 @@ function recompute(e){
   const rec=CM[e.id];
   e.cv=(rec&&(rec.raw===e.c||e.hold))?validCount(rec.items):undefined;
 }
-let hiVid="",syncing=false,resync=false,syncNote="";
+let hiVid="",syncing=false,resync=false,syncNote="",syncStats={videos:0,calls:0};
 /* videos YouTube no longer returns keep their last saved numbers (gone=true), or all saved numbers when offline (gone=false) */
 function fromKnown(seen,gone){
   const now=Date.now();
   return Object.values(KN.v).filter(k=>!seen.has(k.id)&&OVR[k.id]!=="__none").map(k=>{
     if(gone&&!k.gone) k.gone=now;
-    return {id:k.id,title:k.title,pub:k.pub,v:k.v,l:k.l,c:k.c,hold:true,gone:gone?k.gone:0};
+    return {id:k.id,title:k.title,pub:k.pub,v:k.v,l:k.l,c:k.c,hold:true,kn:1,gone:gone?k.gone:0};
   });
 }
 async function syncComments(e){
+  syncStats.videos++;syncStats.calls++;
   const old=e.full?{raw:-1,newest:"",items:[]}:(CM[e.id]||{raw:-1,newest:"",items:[]});
   const det=!!old.det||e.id===hiVid;
   const have=new Set(old.items.map(x=>x[0]));
-  const fresh=[]; let page="",stop=false,pages=0,newest=old.newest;
+  const fresh=[]; let page="",stop=false,pages=0,newest=old.newest,complete=false;
   while(!stop&&pages<80){
     const p={part:"snippet,replies",videoId:e.id,maxResults:100,order:"time",textFormat:"plainText"};
     if(page) p.pageToken=page;
     const j=await api("commentThreads",p);
+    syncStats.calls+=page?1:0;
     for(const th of j.items){
       const top=th.snippet.topLevelComment, ts=top.snippet.publishedAt;
       if(old.newest&&ts<old.newest){stop=true;break}
       for(const c of [top].concat((th.replies&&th.replies.comments)||[])){
         const id=h32(c.id); if(have.has(id)) continue;
-        have.add(id); fresh.push(toItem(c,id,det));
+        have.add(id); fresh.push(toItem(c,id,det,c!==top,top.id));
       }
       if(ts>newest) newest=ts;
     }
-    page=j.nextPageToken; pages++; if(!page) break;
+    page=j.nextPageToken; pages++; if(!page){complete=true;break}
   }
-  CM[e.id]={raw:e.c,newest,items:fresh.concat(old.items),det:det?1:0};
+  const covered=!page&&(!old.newest||stop);
+  CM[e.id]={raw:e.c,newest,items:fresh.concat(old.items),det:det?1:0,detailAt:Date.now(),complete:!!(complete||covered||old.complete)};
 }
 async function syncAll(){
   if(syncing){resync=true;return}
-  syncing=true; syncNote="";
+  syncing=true; syncNote=""; syncStats={videos:0,calls:0};
   try{
     const hr=lastRows.find(r=>r.ab===S.hi); hiVid=hr&&hr.e&&!isDemo(hr.e)?hr.e.id:"";
     const todo=entries.filter(e=>{
@@ -1266,6 +1969,16 @@ async function syncAll(){
     saveCM(); render(entries);
   }finally{syncing=false}
   if(resync){resync=false;await syncAll()}
+}
+async function refreshCommentDetails(){
+  const row=lastRows.find(r=>r.ab===S.hi),e=row&&row.e;
+  if(!e||isDemo(e)){toast("Live comments required",{type:"info",text:"Comment detail refresh is available only for a live video.",id:"cmDetail"});return}
+  const ok=await confirmBox({title:"Refresh comment details?",text:"This re-reads the complete comment list for "+S.hi+". It updates timestamps, reply information and like counts without changing the contest rules. It can use about one YouTube quota unit per 100 comments.",ok:"Refresh details"});
+  if(!ok)return;
+  e.full=true;busyOn("Refreshing comment details","Reading the complete list for "+S.hi+"...");
+  try{syncStats={videos:0,calls:0};await syncComments(e);saveCM();recompute(e);render(entries);toast("Comment details refreshed",{type:"ok",text:fmt(syncStats.calls)+" API request"+(syncStats.calls===1?"":"s")+" completed.",id:"cmDetail"})}
+  catch(err){toast("Comment details not refreshed",{type:"err",text:err.message,id:"cmDetail"})}
+  finally{busyOff();e.full=false}
 }
 
 /* ---------- rows ---------- */
@@ -1319,8 +2032,362 @@ function needFor(me,above,key,rows){
   return lo;
 }
 
+/* ---------- local, explainable sentiment: no text leaves this browser ---------- */
+const SENT=(function(){
+  "use strict";
+  const V=2, K="pnpcarol.sent", OV="pnpcarol.sentov";
+  const POS=["galing","magaling","ang ganda","ganda","maganda","salamat","saludo","congrats","congratulations","proud","ipinagmamalaki","mahusay","husay","nakakaproud","nakakatuwa","nakaka-inspire","panalo","support","amazing","beautiful","awesome","excellent","love it","god bless","mabuhay","merry christmas","maligayang pasko","blessed","inspiring","idol"];
+  const NEG=["sintunado","walang kwenta","pangit","boring","mahina","malabo","magulo","walang dating","hindi malinaw","disappointing","bad audio","poor audio","bad sound","horrible","pangit ang audio","sakit sa tenga","sayang","dapat ayusin","maayos ba"];
+  const INT=["sobrang","super","napaka","very","really","grabe","talagang"], DIM=["medyo","slight","kinda","slightly","bahagya"];
+  const NEGATE=["hindi","wala","walang","not","no","never"], CONTRAST=["pero","kaso","ngunit","but","however"];
+  const EMOP=["❤️","❤","😍","🥰","👏","👍","🔥","🎄","✨"], EMON=["👎","💔","😡","😠","😞","🙄","🤮"], SARC=["talaga ba","daw","eye roll","🙄"];
+  const CL=["Positive","Neutral","Negative","Mixed","Unclassified"], THEMES=[
+    ["Performance or voices",/voice|boses|voice|kant|performance|singer|choir/],
+    ["Message or lyrics",/lyrics|lyric|message|mensahe|awitin|kanta/],
+    ["Production and visuals",/video|visual|camera|editing|costume|production|cinematography|lights?/],
+    ["Audio quality",/audio|sound|tunog|music|musika|mic|microphone|sintunado/],
+    ["Unit or PNP pride",/proud|ipinagmamalaki|our unit|aming unit|pnp|unit/],
+    ["Suggestions",/sana|suggest|dapat|next time|please|pwede|better/],
+    ["Criticism",/sintunado|pangit|boring|mahina|disappoint|poor|bad audio/]
+  ];
+  const clean=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/(.)\1{2,}/g,"$1$1");
+  function hits(text){
+    const t=clean(text), toks=t.match(/[\p{L}\p{N}]+|[^\s\p{L}\p{N}]/gu)||[], scored=[], evidence=[];
+    const weigh=ph=>{const a=t.indexOf(ph);if(a<0)return;let before=t.slice(0,a).split(/\s+/).slice(-3),w=1,why="";
+      if(before.some(x=>NEGATE.includes(x))){w*=-1;why+=" negated"}
+      if(before.some(x=>INT.includes(x))){w*=1.5;why+=" intensified"}
+      if(before.some(x=>DIM.includes(x))){w*=.5;why+=" softened"}return {w,why}}
+    let p=0,n=0;
+    POS.forEach(x=>{const q=weigh(x);if(!q)return;const w=3*q.w;(w>=0?p+=w:n+=-w);evidence.push({t:x,w,why:q.why})});
+    NEG.forEach(x=>{const q=weigh(x);if(!q)return;const w=-3*q.w;(w>=0?p+=w:n+=-w);evidence.push({t:x,w,why:q.why})});
+    EMOP.forEach(x=>{if(text.includes(x)){p+=1.5;evidence.push({t:x,w:1.5,why:" emoji"})}});
+    EMON.forEach(x=>{if(text.includes(x)){n+=1.5;evidence.push({t:x,w:-1.5,why:" emoji"})}});
+    let con=t.search(new RegExp("\\b("+CONTRAST.join("|")+")\\b","i"));if(con>=0)for(const e of evidence){if(t.indexOf(e.t)>con)e.w*=1.25;p=0;n=0;for(const x of evidence){if(x.w>0)p+=x.w;else n+=-x.w}}
+    const sar=SARC.some(x=>t.includes(x)), short=toks.length<2, topical=/thank|greet|christmas|pasko|salamat|proud|unit|galing|ganda|carol|video|audio|boses|kanta|sana/.test(t);
+    return {p,n,evidence,sar,short,topical,tokens:toks.length};
+  }
+  function classify(text,id){
+    const h=hits(text), ov=store.get(OV,{})[String(id)];
+    let cls="Unclassified",conf=.25,reason="Not enough context";
+    if(ov){cls=ov.cls;conf=.99;reason="Manual reviewer decision"}
+    else if(h.sar){cls="Mixed";conf=.35;reason="Possible sarcasm; verify manually"}
+    else if(h.p>0&&h.n>0&&Math.min(h.p,h.n)>=Math.max(h.p,h.n)*.35){cls="Mixed";conf=Math.min(.8,.35+(h.p+h.n)/15);reason="Both positive and negative evidence"}
+    else if(h.p-h.n>=1.5){cls="Positive";conf=Math.min(.95,.45+(h.p-h.n)/12);reason="More positive evidence"}
+    else if(h.n-h.p>=1.5){cls="Negative";conf=Math.min(.95,.45+(h.n-h.p)/12);reason="More negative evidence"}
+    else if(h.topical||/thank|greeting|merry|christmas|pasko|hello|po sa lahat/.test(clean(text))){cls="Neutral";conf=.5;reason="Clear low-valence statement or greeting"}
+    const trunc=String(text).length>=239;if(trunc&&!ov)conf*=.8;
+    if(h.short&&cls!=="Unclassified"&&!ov){conf=Math.min(conf,.45);reason+="; very short comment"}
+    return {id:String(id),cls,conf:+conf.toFixed(2),reason,evidence:h.evidence,score:+(h.p-h.n).toFixed(2),trunc};
+  }
+  const cache=()=>store.get(K,{v:V,by:{}});
+  function analyse(items,population,unit){
+    const st=evalItems(items), out=[];
+    const saved=unit?cache().by[unit]||{}:null;
+    items.forEach((it,i)=>{if(!it[6]||(population==="valid"&&st[i]!=="ok")||(population==="all"&&(st[i]==="spam"||st[i]==="own")))return;
+      const h=h32(String(it[6])), old=saved&&saved[String(it[0])], r=old&&old.v===V&&old.h===h?Object.assign({},old,{id:String(it[0])}):classify(it[6],it[0]);
+      r.time=+it[8]||0;r.reply=+it[9]===1;r.likes=+it[10]||0;r.text=it[6];r.state=st[i];out.push(r)});
+    return out;
+  }
+  function run(unit,items,population){
+    const rows=analyse(items,population||"valid",unit), c=cache();c.v=V;c.by[unit]={};rows.forEach(x=>c.by[unit][x.id]={v:V,h:h32(x.text),cls:x.cls,conf:x.conf,score:x.score,reason:x.reason,evidence:x.evidence,trunc:x.trunc});const units=Object.keys(c.by);if(units.length>3)delete c.by[units[0]];if(!store.set(K,c))warn="Sentiment results could not be cached; calculations still completed.";return rows;
+  }
+  function themes(rows){return THEMES.map(([name,re])=>({name,n:rows.filter(x=>re.test(clean(x.text))).length})).filter(x=>x.n)}
+  function override(id,cls){const o=store.get(OV,{});if(cls)o[id]={cls};else delete o[id];store.set(OV,o)}
+  function mask(s){return String(s||"").replace(/https?:\/\/\S+|www\.\S+/gi,"[link]").replace(/\b[\w.+-]+@[\w.-]+\.\w+\b/g,"[email]").replace(/\b0?9\d{9}\b/g,"[phone]").replace(/(^|\s)@\w+/g,"$1[handle]").slice(0,140)}
+  const fixtures=[["Galing ng performance!","Positive"],["Ang ganda ng video.","Positive"],["Pangit ang audio.","Negative"],["Hindi pangit ang performance.","Positive"],["Maganda pero mahinang tunog.","Mixed"],["Salamat at Mabuhay!","Positive"],["Merry Christmas to all.","Positive"],["Galing talaga ba yan?","Mixed"],["Sana mas malinaw ang audio.","Neutral"],["👍👍","Positive"],["😡 hindi malinaw","Negative"],["Hello po sa lahat","Neutral"]];
+  function validate(){const tested=fixtures.map(([text,expected])=>({text,expected,actual:classify(text,"fixture").cls})),passed=tested.filter(x=>x.expected===x.actual).length;return {passed,total:tested.length,tested}}
+  return {V,CL,run,analyse,classify,themes,override,mask,validate};
+})();
+
 /* ---------- navigation ---------- */
-const PAGES={dash:"Dashboard",rank:"Ranking",chg:"Changes",rev:"Comment review",chk:"Data check",set:"Settings",bak:"Back up data",share:"Share kit"};
+/* ---------- Unit Intelligence (assessment tab): every figure comes from values the dashboard already stores ---------- */
+const UI=(function(){
+  let tab="a"; const HR=3600e3;
+  function unitQuality(id){
+    if(String(id).startsWith("demo")) return {coverage:0,clean:0,dated:0,datedPct:0,total:0,n:0,complete:true,grade:"Sample"};
+    const c=coverage(snaps(),Date.now()),L=snaps().filter(x=>x.d&&x.d[id]).slice(-48),flags=L.map(x=>snapRow(x,id)).filter(Boolean);
+    const clean=flags.length?flags.filter(x=>x.f===0).length/flags.length:0, dated=CM[id]?(CM[id].items||[]).filter(x=>+x[8]>0).length:0,total=CM[id]?(CM[id].items||[]).length:0;
+    const complete=CM[id]&&CM[id].complete===true;
+    return {coverage:c?c.pct:0,clean,dated,datedPct:total?dated/total:0,total,n:L.length,complete,grade:!c?"Insufficient":c.pct>=.9&&clean>=.9&&complete?"High":c.pct>=.75&&clean>=.75&&CM[id]?"Medium":"Low"};
+  }
+  function grow(id,hrs,ix){
+    const L=snaps().filter(x=>analysisRow(x,id,ix)); if(L.length<2) return null;
+    const last=L[L.length-1], tgt=last.t-hrs*HR; let b=null; for(const x of L){if(x.t<=tgt) b=x; else break}
+    if(!b||last.t-b.t>hrs*HR*1.6||(ix===2&&last.m!==b.m)) return null; return last.d[id][ix]-b.d[id][ix];
+  }
+  function previousGrow(id,hrs,ix){
+    const L=snaps().filter(x=>analysisRow(x,id,ix));if(L.length<3)return null;
+    const end=L[L.length-1], midTarget=end.t-hrs*HR, startTarget=end.t-hrs*2*HR;
+    let a=null,b=null;for(const x of L){if(x.t<=startTarget)a=x;if(x.t<=midTarget)b=x}
+    if(!a||!b||b.t-a.t<hrs*HR*.6||b.t-a.t>hrs*HR*1.6||(ix===2&&a.m!==b.m))return null;
+    return b.d[id][ix]-a.d[id][ix];
+  }
+  function direction(cur,prev){
+    if(cur==null||prev==null||prev<=0)return "insufficient history";
+    const ratio=cur/prev;return ratio>=1.15?"improving":ratio<=.85?"declining":"stable";
+  }
+  const med=a=>{a=a.filter(x=>x!=null).sort((p,q)=>p-q); const n=a.length; return n?(n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2):null};
+  const sg=n=>(n>0?"+":"")+fmt(Math.round(n));
+  const li=a=>'<ul class="uil'+(a.cls?" "+a.cls:"")+'">'+a.map(x=>'<li><span>'+x+'</span></li>').join("")+'</ul>';
+  function mini(id,ix,label){
+    const a=snaps().filter(x=>analysisRow(x,id,ix)&&x.t>Date.now()-72*HR).slice(-48), vals=a.map(x=>+x.d[id][ix]).filter(Number.isFinite);
+    if(vals.length<2)return '<section class="igchart"><h3>'+label+'</h3><p class="mut">Not enough clean history for a chart.</p></section>';
+    const lo=Math.min(...vals),hi=Math.max(...vals),w=520,h=180,left=36,right=12,top=18,bottom=30,range=Math.max(1,hi-lo),plotW=w-left-right,plotH=h-top-bottom;
+    const points=vals.map((v,i)=>[left+i*plotW/Math.max(1,vals.length-1),top+(hi-v)*plotH/range]);
+    const line=points.map(x=>x.map(y=>y.toFixed(1)).join(",")).join(" "),area=left+","+(h-bottom)+" "+line+" "+(w-right)+","+(h-bottom);
+    const grid=[0,.5,1].map((q,i)=>{const y=top+q*plotH,v=hi-q*range;return '<line class="chart-grid" x1="'+left+'" y1="'+y.toFixed(1)+'" x2="'+(w-right)+'" y2="'+y.toFixed(1)+'"/><text class="chart-label" x="'+(left-7)+'" y="'+(y+3).toFixed(1)+'" text-anchor="end">'+esc(fmt(Math.round(v)))+'</text>'}).join("");
+    const fam=["v","l","c"][ix], log=(mode==="sample"?[]:(store.get(INTK,null)||{ev:[]}).ev).filter(x=>x.vid===id&&x.fam===fam&&x.sev>=2&&!x.com);
+    const marks=log.map(x=>{let i=0;for(let j=1;j<a.length;j++)if(Math.abs(a[j].t-x.t1)<Math.abs(a[i].t-x.t1))i=j;return {i,x}}).filter(x=>x.i>=0&&Math.abs(a[x.i].t-x.x.t1)<=6*HR).map(({i,x})=>'<circle class="anomaly-point" cx="'+points[i][0]+'" cy="'+points[i][1]+'" r="5"><title>'+esc(INT.RULES[x.rule][1])+' · '+INT.LV[x.sev]+'</title></circle>').join("");
+    const dots=points.map((p,i)=>i===0||i===points.length-1||i%Math.max(1,Math.floor(points.length/6))===0?'<circle class="line-point" cx="'+p[0]+'" cy="'+p[1]+'" r="3"><title>'+new Date(a[i].t).toLocaleString("en-PH")+': '+fmt(vals[i])+'</title></circle>':'').join("");
+    const dates='<text class="chart-label" x="'+left+'" y="'+(h-8)+'">'+esc(new Date(a[0].t).toLocaleDateString("en-PH",{month:"short",day:"numeric"}))+'</text><text class="chart-label" x="'+(w-right)+'" y="'+(h-8)+'" text-anchor="end">'+esc(new Date(a[a.length-1].t).toLocaleDateString("en-PH",{month:"short",day:"numeric"}))+'</text>';
+    const idg="trend-"+h32(id+"-"+ix), svg='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+label+' from '+fmt(vals[0])+' to '+fmt(vals[vals.length-1])+'"><defs><linearGradient id="'+idg+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".28"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".02"/></linearGradient></defs>'+grid+'<polygon points="'+area+'" fill="url(#'+idg+')"/><line class="chart-axis" x1="'+left+'" y1="'+(h-bottom)+'" x2="'+(w-right)+'" y2="'+(h-bottom)+'"/><polyline fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="'+line+'"/>'+dots+marks+dates+'</svg>';
+    return '<section class="igchart"><h3>'+label+'</h3>'+svg+'<small><b>'+fmt(vals[vals.length-1])+'</b> latest · '+fmt(vals[vals.length-1]-vals[0])+' net change across '+a.length+' observations'+(marks?' · red markers indicate integrity review items':'')+'</small><details><summary>Show chart data</summary><div class="chart-table-wrap"><table><thead><tr><th>Time</th><th>'+esc(label)+'</th></tr></thead><tbody>'+a.map((s,i)=>'<tr><td>'+new Date(s.t).toLocaleString("en-PH")+'</td><td>'+fmt(s.d[id][ix])+'</td></tr>').join("")+'</tbody></table></div></details></section>';
+  }
+  function rankAt(id,mins){
+    const L=snaps().filter(x=>x.m&&analysisRow(x,id,0)&&analysisRow(x,id,2)),now=L.length&&L[L.length-1].t,tgt=now-mins*60000;if(!now)return null;
+    let b=null;for(const x of L){if(x.t<=tgt)b=x;else break}if(!b||now-b.t>mins*60000*2)return null;
+    const ids=Object.keys(b.d).filter(v=>isMon(intUnit(v))&&analysisRow(b,v,0)&&analysisRow(b,v,2)&&b.m===L[L.length-1].m),mv=Math.max(1,...ids.map(v=>+b.d[v][0]||0)),mc=Math.max(1,...ids.map(v=>+(S.cmMode==="raw"?b.d[v][3]:b.d[v][2])||0));
+    const score=v=>S.wV*(+v[0]||0)/mv+S.wC*(+(S.cmMode==="raw"?v[3]:v[2])||0)/mc,row=b.d[id];if(!row)return null;
+    const mine=score(row);return 1+ids.filter(v=>score(b.d[v])>mine).length;
+  }
+  function render(){
+    const root=$("uiB"); if(!root) return;
+    const me=lastBy.find(r=>r.ab===S.hi), e=me&&me.e, n=lastBy.filter(r=>r.e).length, cw=S.cmMode==="raw"?"comments":"valid comments";
+    const nm=me?esc(me.name.replace(/^PNP /,"")):"";
+    const uq=e?unitQuality(e.id):{grade:"Insufficient",coverage:0,clean:0,datedPct:0,total:0},lastRun=store.get(RUNK,[]).slice(-1)[0];
+    $("uiHead").innerHTML='<div><div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap"><label for="uiUnit" class="mut">Unit</label><select id="uiUnit" aria-label="Unit Intelligence unit">'+monList().map(u=>'<option value="'+u[0]+'"'+(u[0]===S.hi?' selected':'')+'>'+u[0]+" - "+esc(u[1].replace(/^PNP /,""))+'</option>').join("")+'</select><b style="font-size:18px">'+esc(S.hi)+'</b> <span class="mut">'+nm+'</span></div><p>Analysis follows the selected unit. '+(lastUpdate?'Figures as of '+new Date(lastUpdate).toLocaleString("en-PH",{hour:"numeric",minute:"2-digit",month:"short",day:"numeric"})+'.':'')+'</p><div class="analysis-context"><i class="dot'+(uq.grade==="High"?"":uq.grade==="Medium"?" warn":" bad")+'"></i><b>'+uq.grade+' data confidence</b><span>'+Math.round(uq.coverage*100)+'% monitoring coverage</span><span>'+Math.round(uq.clean*100)+'% clean observations</span>'+(lastRun?'<span>Last collection '+ago(lastRun.t)+'</span>':'')+'</div></div><div class="seg" role="tablist" aria-label="Unit Intelligence tabs">'+[["a","Assessment"],["s","Sentiment"],["r","Recommendations"]].map(t=>'<button type="button" role="tab" data-uit="'+t[0]+'" aria-selected="'+(tab===t[0])+'"'+(tab===t[0]?' class="on"':'')+'>'+t[1]+'</button>').join("")+'</div>';
+    $("uiUnit").onchange=e=>{pickUnit(e.target.value)};
+    if(tab==="s"){SENTUI.render(root,me,e);return}
+    if(tab==="r"){REPORT.render(root,me,e);return}
+    if(!me||!e){root.innerHTML='<section class="card uip"><p class="mut">'+esc(S.hi)+' has no video yet, so there is nothing to assess.</p></section>';return}
+    const live=!isDemo(e), above=me.pos>1?lastBy[me.pos-2]:null, lead=lastBy[0], second=lastBy[1];
+    const gv=live?grow(e.id,24,0):null, gc=live?grow(e.id,24,2):null, pgv=live?previousGrow(e.id,24,0):null, pgc=live?previousGrow(e.id,24,2):null;
+    const viewDirection=direction(gv,pgv),commentDirection=direction(gc,pgc);
+    const peers=live?lastBy.filter(r=>r.e&&!isDemo(r.e)):[], mv=med(peers.map(r=>grow(r.e.id,24,0))), mc=med(peers.map(r=>grow(r.e.id,24,2)));
+    const ilog=mode==="sample"&&typeof IG!=="undefined"?IG.events():(store.get(INTK,null)||{ev:[]}).ev;
+    const log=ilog.filter(x=>x.u===S.hi&&x.sev>=2&&!x.com&&/^(Detected|Pending Review|Under review|Unresolved)$/.test(x.st||"Detected")), top=log.reduce((m,x)=>Math.max(m,x.sev),0);
+    const flag=e.gone?"the video is unavailable on YouTube, so its last saved numbers are used":e.cOff?"comments are turned off, so the last saved comment count is used":e.err?"the comments could not be refreshed, so the last saved count is used":"";
+    const rv=me.vr&&me.vr.r, rc=me.cr&&me.cr.r, third=Math.ceil(n/3);
+    let nv=null,nc=null; if(above){try{nv=needFor(me,above,"v",lastRows);nc=needFor(me,above,"c",lastRows)}catch(x){}}
+    const S1=esc(me.ab)+' is ranked #'+me.pos+' of '+n+' with a total score of '+me.et.toFixed(2)+'%'+(above?(above===lead?', '+(lead.et-me.et).toFixed(2)+' points behind the leader '+esc(lead.ab):', '+(above.et-me.et).toFixed(2)+' points behind '+esc(above.ab)+' (#'+above.pos+') and '+(lead.et-me.et).toFixed(2)+' points behind the leader '+esc(lead.ab)):(second?', the leader, '+(me.et-second.et).toFixed(2)+' points ahead of '+esc(second.ab):''))+'.';
+    const S2=rv&&rc?'It ranks #'+rv+' for views and #'+rc+' for '+cw+(Math.abs(rv-rc)>=3?', so '+(rc>rv?cw:'views')+' is the weaker of the two':', which is a balanced position')+'.':'';
+    const S3=gv!=null&&gc!=null?'In the last 24 hours it gained '+fmt(gv)+' views and '+fmt(gc)+' '+cw+(mv!=null?'. The median monitored unit gained '+fmt(Math.round(mv))+' views, so views growth was '+(gv>mv?'above':gv<mv?'below':'level with')+' the median':'')+'.':'There is not enough saved history yet to describe the last 24 hours.';
+    const S4=above&&(nv!=null||nc!=null)?'To pass '+esc(above.ab)+' it needs about '+[nv!=null?'+'+fmt(nv)+' views':'',nc!=null?'+'+fmt(nc)+' '+cw:''].filter(Boolean).join(' or ')+', if the other units stay as they are.':'';
+    const S5=log.length?'Engagement Integrity has '+log.length+' open item'+(log.length>1?'s':'')+' for this unit, the highest at '+INT.LV[top]+'. These are deviations from a baseline that need a reviewer, not findings of wrongdoing.':'There are no open Engagement Integrity items for this unit in the shadow log.';
+    const oldRank=rankAt(e.id,60),S6=oldRank&&Math.abs(oldRank-me.pos)>=3?'Its rank changed by '+(oldRank-me.pos>0?'+':'')+(oldRank-me.pos)+' places over about one hour; this is context from relative scoring, not an anomaly or violation.':'';
+    const S7=viewDirection!=="insufficient history"?'Its 24-hour view momentum is '+viewDirection+' versus the prior 24 hours'+(commentDirection!=="insufficient history"?', while '+cw+' momentum is '+commentDirection:'')+'.':commentDirection!=="insufficient history"?'Its 24-hour '+cw+' momentum is '+commentDirection+' versus the prior 24 hours.':'Two comparable 24-hour periods are not yet available, so performance direction is not classified.';
+    const st=[],at=[];
+    if(rv&&rv<=third) st.push('Views rank #'+rv+' of '+n+', in the top third.'); if(rc&&rc<=third) st.push(cw.charAt(0).toUpperCase()+cw.slice(1)+' rank #'+rc+' of '+n+', in the top third.');
+    if(gv!=null&&mv!=null&&gv>mv) st.push('Views growth in the last 24 hours is above the median unit.'); if(gc!=null&&mc!=null&&gc>mc) st.push(cw.charAt(0).toUpperCase()+cw.slice(1)+' growth in the last 24 hours is above the median unit.');
+    if(!log.length) st.push('No open integrity items.');
+    if(rv&&rc&&Math.abs(rv-rc)>=3) at.push((rc>rv?cw.charAt(0).toUpperCase()+cw.slice(1):'Views')+' ranks #'+(rc>rv?rc:rv)+', behind the other measure (#'+(rc>rv?rv:rc)+').');
+    if(gv!=null&&mv!=null&&gv<mv) at.push('Views growth in the last 24 hours is below the median unit.'); if(gc!=null&&mc!=null&&gc<mc) at.push(cw.charAt(0).toUpperCase()+cw.slice(1)+' growth in the last 24 hours is below the median unit.');
+    if(above&&above.et-me.et<0.5) at.push('Only '+(above.et-me.et).toFixed(2)+' points behind '+esc(above.ab)+', so a small gain could change the rank.');
+    if(log.length) at.push(log.length+' open integrity item'+(log.length>1?'s':'')+' to review.'); if(flag) at.push('Data note: '+flag+'.');
+    const kp=[["Rank","#"+me.pos+" of "+n],["Total score",me.et.toFixed(2)+"%"],["Views",fmt(me.v)+(rv?" (#"+rv+")":"")],[S.cmMode==="raw"?"Comments":"Valid comments",fmt(me.c)+(rc?" (#"+rc+")":"")],["Views, last 24 h",gv==null?"No history":sg(gv)],["View performance",viewDirection]];
+    const near=lastBy.filter(r=>r.pos>=me.pos-2&&r.pos<=me.pos+2&&r.e);
+    const L=live?snaps().filter(x=>x.d&&x.d[e.id]):[], lastS=L.length?L[L.length-1].t:0;
+    root.innerHTML='<div class="igkpi uik">'+kp.map(k=>'<div class="igk"><span>'+k[0]+'</span><b style="font-size:'+(k[1].length>9?'19px;padding-top:6px':'24px')+'">'+esc(k[1])+'</b></div>').join("")+'</div>'+
+     '<section class="card uip"><div class="exec-grid"><div><h3>Executive assessment<span class="uidr">Traceable</span></h3><div class="exec-summary">'+[S1,S2,S3,S4,S5,S6,S7].filter(Boolean).map(t=>'<p>'+t+'</p>').join("")+'</div></div><aside class="data-grade"><b>'+uq.grade+' confidence</b><span>Analytical readiness of the current observation set</span><div class="quality-list"><div>Monitoring coverage <i>'+Math.round(uq.coverage*100)+'%</i></div><div>Clean observations <i>'+Math.round(uq.clean*100)+'%</i></div><div>Dated comments <i>'+Math.round(uq.datedPct*100)+'% ('+fmt(uq.dated)+' of '+fmt(uq.total)+')</i></div><div>Saved observations <i>'+fmt(uq.n)+'</i></div><div>Comment collection <i>'+(uq.complete?"Complete":"Partial / unknown")+'</i></div></div></aside></div><details><summary class="hint">Show source and calculation</summary><div class="trace">rank='+me.pos+'/'+n+'; priorRank='+oldRank+'; score='+me.et+'; views='+me.v+'; '+cw+'='+me.c+'; viewsGrowth='+String(gv)+'; priorViewsGrowth='+String(pgv)+'; commentsGrowth='+String(gc)+'; priorCommentsGrowth='+String(pgc)+'; peerMedianViews='+String(mv)+'; peerMedianComments='+String(mc)+'; snapshot='+lastS+'; openIntegrity='+log.length+'</div></details><p class="hint" style="margin:0">Every sentence is built from stored figures. It describes measured values and does not judge intent.</p></section>'+
+     '<div class="uig"><section class="card uip"><h3>Strengths</h3>'+(st.length?li(st):'<p class="mut">Nothing stands out yet.</p>')+'</section><section class="card uip"><h3>Areas needing attention</h3>'+(at.length?(at.cls="at",li(at)):'<p class="mut">Nothing stands out.</p>')+'</section></div>'+
+     '<div class="igcharts">'+mini(e.id,0,"Views trend")+(S.cmMode==="raw"?mini(e.id,2,"Comments trend"):mini(e.id,2,"Valid comments trend"))+mini(e.id,1,"Likes trend")+'</div>'+
+     '<section class="card"><div class="ch"><h2>Nearby units</h2><span class="mut" style="font-size:13px">Compared with the '+n+' monitored units out of '+UNITS.length+'</span></div><div style="overflow:auto"><table class="tbl"><thead><tr><th>Rank</th><th>Unit</th><th>Score</th><th>Views</th><th>'+(S.cmMode==="raw"?"Comments":"Valid comments")+'</th></tr></thead><tbody>'+near.map(r=>'<tr'+(r.ab===S.hi?' class="me"':'')+'><td>#'+r.pos+'</td><td><b>'+esc(r.ab)+'</b></td><td>'+r.et.toFixed(2)+'%</td><td>'+fmt(r.v)+'</td><td>'+fmt(r.c)+'</td></tr>').join("")+'</tbody></table></div></section>'+
+     '<section class="card uip"><h3>Data quality</h3><dl class="uid"><dt>Source</dt><dd>'+(live?"Live YouTube data":"Sample numbers")+'</dd><dt>Video</dt><dd>'+(e.gone?"Unavailable, last saved":e.cOff?"Comments off, last saved":e.err?"Not refreshed, last saved":"Read in full")+'</dd><dt>Comments counted as</dt><dd>'+(S.cmMode==="raw"?"Raw total":"Valid comments")+'</dd><dt>Saved snapshots</dt><dd>'+(live?fmt(L.length):"0")+'</dd><dt>Latest snapshot</dt><dd>'+(lastS?ago(lastS):"None")+'</dd></dl></section>';
+  }
+  document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-uit]"); if(b){tab=b.dataset.uit;render()}});
+  return {render,grow,previousGrow,direction,rankAt,unitQuality};
+})();
+
+const SENTUI=(function(){
+  let population="valid";
+  function itemsFor(e){if(!e)return[];if(mode==="sample")return DEMO_REV;return (CM[e.id]&&CM[e.id].det?CM[e.id].items:[])||[]}
+  function render(root,me,e){
+    const items=itemsFor(e), available=items.filter(x=>x[6]).length;
+    if(S.sentOn==="no"){root.innerHTML='<section class="card uip"><h3>Sentiment</h3><p>Local sentiment analysis is off in Settings.</p></section>';return}
+    const rows=SENT.run(S.hi,items,population), counts=Object.fromEntries(SENT.CL.map(x=>[x,0]));rows.forEach(x=>counts[x.cls]++);
+    const complete=mode==="sample"||!!(e&&CM[e.id]&&CM[e.id].complete);
+    const smoke=SENT.validate();
+    const classified=rows.filter(x=>x.cls!=="Unclassified").length, enough=rows.length>=S.sentMin;
+    const pct=(k)=>rows.length?(100*counts[k]/rows.length).toFixed(1):"0.0",shown=(k)=>enough?pct(k)+"%":"Below sample floor";
+    const avgConf=rows.length?rows.reduce((a,x)=>a+x.conf,0)/rows.length:0, replies=rows.filter(x=>x.reply).length, liked=items.filter(x=>+x[10]>0).reduce((a,x)=>a+(+x[10]||0),0);
+    const coveragePct=me&&me.craw?Math.min(100,100*items.length/me.craw):0;
+    const cards=SENT.CL.map((x,i)=>'<div class="sentk"><span>'+x+'</span><b>'+counts[x]+'</b><small>'+shown(x)+'</small></div>').join("");
+    const bars=[["Positive","pos"],["Neutral","neu"],["Negative","neg"],["Mixed","mix"],["Unclassified","un"]].map(([x,c])=>'<i class="sp-'+c+'" style="width:'+pct(x)+'%" title="'+x+': '+counts[x]+'"></i>').join("");
+    const themes=SENT.themes(rows), dated=rows.filter(x=>x.time), byDay={};dated.forEach(x=>{const k=new Date(x.time*60000+8*3600e3).toISOString().slice(0,10);byDay[k]=(byDay[k]||[]).concat(x)});
+    const trend=Object.entries(byDay).sort().map(([k,a])=>'<tr><td>'+esc(k)+'</td><td>'+a.length+'</td><td>'+Math.round(100*a.filter(x=>x.cls==="Positive").length/a.length)+'%</td><td>'+Math.round(100*a.filter(x=>x.cls==="Negative").length/a.length)+'%</td></tr>').join("");
+    const examples=rows.filter(x=>x.cls!=="Unclassified").sort((a,b)=>b.conf-a.conf).slice(0,8).map(x=>'<div class="sente"><b>'+esc(x.cls)+'</b> <small>'+(Math.round(x.conf*100))+'% confidence · '+esc(x.reason)+(x.trunc?'; text was truncated':'')+'</small><div class="sentmeta">'+(x.likes?'<span>'+x.likes+' comment like'+(x.likes===1?'':'s')+'</span>':'')+(x.reply?'<span>Reply</span>':'')+(x.time?'<span>'+new Date(x.time*60000).toLocaleDateString("en-PH",{month:"short",day:"numeric"})+'</span>':'')+'</div><p>'+esc(SENT.mask(x.text))+'</p><div class="actions"><span class="trace">'+esc(x.evidence.slice(0,4).map(y=>y.t+y.why).join(", ")||"Greeting or low-valence wording")+'</span><select data-sent="'+esc(x.id)+'" aria-label="Manual sentiment for comment">'+SENT.CL.map(c=>'<option'+(x.cls===c?' selected':'')+'>'+c+'</option>').join("")+'<option value="reset">Use automatic result</option></select></div></div>').join("");
+    root.innerHTML='<section class="card uip"><div class="ch"><h3>Audience view <span class="uidr">Analytical estimate</span> '+(mode==="sample"?'<span class="simribbon">Simulated</span>':'')+'</h3><button class="btn" id="sentRefresh" type="button"'+(mode==="sample"?' disabled':'')+'>Refresh comment details</button></div><p>'+fmt(rows.length)+' comments analysed from '+fmt(items.length)+' stored; YouTube currently reports '+fmt(me?me.craw:0)+'. '+fmt(available)+' stored comments contain text, so text coverage is '+coveragePct.toFixed(1)+'%. '+(complete?'The saved comment collection is complete.':'The collection is partial or its completeness is unknown.')+' '+(e&&CM[e.id]&&CM[e.id].detailAt?'Details last refreshed '+ago(CM[e.id].detailAt)+'.':'')+'</p><div class="analysis-context"><i class="dot warn"></i><b>Ruleset v'+SENT.V+' · '+smoke.passed+'/'+smoke.total+' synthetic smoke cases · not validated on real comments</b><span>Use as a structured review aid, not a population estimate. A 300-comment hand-labelled evaluation is still required.</span></div><div class="opstatus sent-metrics"><div><span>Text coverage</span><b>'+coveragePct.toFixed(1)+'%</b></div><div><span>Collection</span><b>'+(complete?"Complete":"Partial / unknown")+'</b></div><div><span>Mean confidence</span><b>'+Math.round(avgConf*100)+'%</b></div><div><span>Replies included</span><b>'+fmt(replies)+'</b></div><div><span>Comment likes</span><b>'+fmt(liked)+'</b></div></div>'+
+      '<div class="fl sent-controls"><button class="btn'+(population==="valid"?' primary':'')+'" data-sent-pop="valid" type="button">Contest-valid population</button><button class="btn'+(population==="all"?' primary':'')+'" data-sent-pop="all" type="button">All non-spam</button></div>'+
+      '<div class="sentgrid">'+cards+'</div><div class="sentbar" role="img" aria-label="Sentiment distribution">'+bars+'</div>'+
+      '<p class="hint" style="margin-top:10px">'+(enough?"Percentages may be shown, but commenters are not representative of the public.":"Below the minimum sample of "+S.sentMin+"; percentage conclusions and the recommendation threshold are suppressed.")+' '+classified+' of '+rows.length+' comments were classified; '+(rows.length-classified)+' need manual context. Sarcasm and regional slang cannot be detected reliably.</p></section>'+
+      '<div class="uig"><section class="card uip"><h3>Keyword themes</h3>'+(themes.length?'<dl class="uid">'+themes.map(x=>'<dt>'+x.name+'</dt><dd>'+x.n+'</dd>').join("")+'</dl>':'<p class="mut">No configured theme terms matched.</p>')+'</section><section class="card uip"><h3>Trend by publication date</h3>'+(trend?'<div style="overflow:auto"><table class="tbl"><thead><tr><th>Date</th><th>Comments</th><th>Positive</th><th>Negative</th></tr></thead><tbody>'+trend+'</tbody></table></div>':'<p class="mut">No timestamps are available yet. New comments collect this field; old comments require a deliberate recount.</p>')+'</section></div>'+
+      '<section class="card uip"><h3>Representative anonymous excerpts</h3><p class="hint">Names are omitted; links, handles, emails and phone numbers are masked.</p><div class="sentlist">'+(examples||'<p class="mut">No classifiable excerpts are available.</p>')+'</div></section>';
+    if($("sentRefresh"))$("sentRefresh").onclick=refreshCommentDetails;
+  }
+  document.addEventListener("click",ev=>{const b=ev.target.closest("[data-sent-pop]");if(!b)return;population=b.dataset.sentPop;UI.render()});
+  document.addEventListener("change",ev=>{const b=ev.target.closest("[data-sent]");if(!b)return;SENT.override(b.dataset.sent,b.value==="reset"?null:b.value);toast(b.value==="reset"?"Automatic sentiment restored":"Sentiment decision saved",{type:"ok",text:"This changes analysis only, not a score or count.",id:"sentov"});UI.render()});
+  return {render,itemsFor};
+})();
+
+const REPORT=(function(){
+  let hours=24,from="",to="";
+  const banned=[/\bbuy(?:ing)?\b/i,/bulk[- ]?post/i,/automat(?:e|ed|ing) engagement/i,/evad(?:e|ing) detection/i,/reset(?:ting)? metrics/i];
+  const safe=s=>!banned.some(re=>re.test(s));
+  function periodResult(id,ix){
+    const L=snaps().filter(x=>analysisRow(x,id,ix));if(!L.length)return null;
+    const last=L[L.length-1];let a,b,lastA,lastB;if(from&&to){a=Date.parse(from+"T00:00:00+08:00");b=Date.parse(to+"T23:59:59.999+08:00");for(const x of L){if(x.t<=a)lastA=x;if(x.t<=b)lastB=x}}else{a=(lastUpdate||last.t)-hours*3600000;b=last.t;for(const x of L){if(x.t<=a)lastA=x;if(x.t<=b)lastB=x}}
+    if(!lastA||!lastB||(ix===2&&lastA.m!==lastB.m))return null;
+    const gain=lastB.d[id][ix]-lastA.d[id][ix],span=lastB.t-lastA.t,requested=b-a;
+    return {gain,aT:lastA.t,bT:lastB.t,span,requested,apx:Math.abs(span-requested)>Math.max(10*60e3,requested*.1)};
+  }
+  function periodGrow(id,ix){const x=periodResult(id,ix);return x?x.gain:null}
+  function facts(me,e){
+    const vr=periodResult(e.id,0),cr=periodResult(e.id,2),gv=vr&&vr.gain,gc=cr&&cr.gain,peers=lastBy.filter(r=>r.e&&!isDemo(r.e)),mv=INT.med(peers.map(r=>periodGrow(r.e.id,0)).filter(x=>x!=null));
+    const start=from?Date.parse(from+"T00:00:00+08:00"):Date.now()-hours*3600000,end=to?Date.parse(to+"T23:59:59.999+08:00"):Date.now();
+    const ilog=mode==="sample"&&typeof IG!=="undefined"?IG.events():(store.get(INTK,null)||{ev:[]}).ev;
+    const int=ilog.filter(x=>x.u===S.hi&&x.t1>=start&&x.t0<=end&&x.sev>=2&&!x.com&&!/^(Explained \/ Legitimate Activity|False positive|Resolved|Confirmed violation)$/.test(x.st));
+    const items=SENTUI.itemsFor(e), sentiment=S.sentOn==="no"?[]:SENT.analyse(items,"valid"), neg=sentiment.filter(x=>x.cls==="Negative").length, spam=items.filter(x=>x[3]).length;
+    const uq=UI.unitQuality(e.id), counts=Object.fromEntries(SENT.CL.map(x=>[x,0]));sentiment.forEach(x=>counts[x.cls]=(counts[x.cls]||0)+1);
+    return {me,e,vr,cr,gv,gc,mv,peers,int,sentiment,neg,spam,above:me.pos>1?lastBy[me.pos-2]:null,uq,counts,start,end,retrieved:lastUpdate};
+  }
+  function build(me,e){
+    const f=facts(me,e),a=[];
+    if(f.above){a.push({h:"Short-term",t:"Maintain legitimate outreach through official unit channels and monitor whether views move faster than the median monitored unit.",e:"Views growth "+(f.gv==null?"has insufficient history":f.gv+" versus peer median "+fmt(Math.round(f.mv||0)))})}
+    if(f.gv!=null&&f.mv!=null&&f.gv<f.mv)a.push({h:"Short-term",t:"Review planned official-channel sharing and add the video to routine unit communications; keep monitoring.",e:"24-hour views "+fmt(f.gv)+", peer median "+fmt(Math.round(f.mv))});
+    if(f.sentiment.length>=S.sentMin&&f.neg/f.sentiment.length>.15)a.push({h:"Short-term",t:"Reply professionally to genuine feedback, record the lesson for future uploads, and improve captions and accessibility.",e:"Negative classified comments "+Math.round(100*f.neg/f.sentiment.length)+"%"});
+    if(f.spam>=3||itemsTooRepetitive(SENTUI.itemsFor(e)))a.push({h:"Immediate",t:"Review the comments in Comment review and remind participants that one comment per account counts and promotional comments are excluded.",e:f.spam+" spam comments saved"});
+    if(f.int.some(x=>x.sev>=3))a.push({h:"Immediate",t:"Document the timeline and timestamped screenshots, ask the unit about official sharing that could explain the change, verify through PNP TV and YouTube Studio, and refer the evidence to the contest committee. Do not act on the dashboard finding alone.",e:f.int.length+" open integrity items"});
+    const cov=coverage(snaps(),Date.now());if(cov&&cov.pct<.8)a.push({h:"Continued monitoring",t:"Keep one tab open with auto-refresh every 5 to 10 minutes and treat results as lower confidence.",e:"Monitoring coverage "+Math.round(cov.pct*100)+"%"});
+    if(e.cOff)a.push({h:"Immediate",t:"Confirm with PNP TV whether comments can be enabled, noting the effect on the comment score.",e:"Comments are currently off"});
+    if(!a.length)a.push({h:"Preventive",t:"Continue voluntary engagement through official channels, follow the contest guidelines and monitor data quality.",e:"No stronger action rule matched"});
+    if(a.some(x=>!safe(x.t)))throw new Error("Recommendation library failed the phrase safety check");
+    return {f,a};
+  }
+  function itemsTooRepetitive(items){const states=evalItems(items);return items.length&&states.filter(x=>x==="dup"||x==="spam").length/items.length>.15}
+  function render(root,me,e){
+    if(!me||!e){root.innerHTML='<section class="card uip"><p>No video is available for decision support.</p></section>';return}
+    const {f,a}=build(me,e),hs=["Immediate","Short-term","Continued monitoring","Preventive"];
+    const period=from&&to?from+" to "+to:"last "+hours+" hours",exec=me.ab+" is #"+me.pos+" of "+lastBy.length+" with "+me.et.toFixed(2)+"%. "+(f.gv==null?"There is not enough clean history to describe velocity for the "+period+".":"It gained "+fmt(f.gv)+" views in the "+period+" versus a peer median of "+fmt(Math.round(f.mv||0))+".")+" "+(f.int.length?f.int.length+" integrity items remain open for review.":"No open moderate-or-higher integrity item is recorded.");
+    const reportTime=f.retrieved?new Date(f.retrieved).toLocaleString("en-PH"):"Not yet retrieved";
+    root.innerHTML='<section class="card uip"><div class="ch"><h3>Executive decision support '+(mode==="sample"?'<span class="simribbon">Simulated</span>':'')+'</h3><div class="actions rpt-print-hide"><button class="btn'+(hours===24&&!from?' primary':'')+'" data-rpt-per="24">24 hours</button><button class="btn'+(hours===168&&!from?' primary':'')+'" data-rpt-per="168">7 days</button><button class="btn" id="rptPrint">Print report</button><button class="btn" id="rptCsv">Export CSV</button></div></div><div class="fl rpt-print-hide"><label>From <input id="rptFrom" type="date" value="'+esc(from)+'"></label><label>To <input id="rptTo" type="date" value="'+esc(to)+'"></label><button class="btn" id="rptRange" type="button">Apply custom period</button></div><p>'+esc(exec)+'</p><p class="hint">Observations and recommendations are rule-based. They do not determine violations or change contest results.</p><div class="opstatus"><div><span>Retrieved</span><b>'+esc(reportTime)+'</b></div><div><span>24 h coverage</span><b>'+Math.round(f.uq.coverage*100)+'%</b></div><div><span>Clean observations</span><b>'+Math.round(f.uq.clean*100)+'%</b></div><div><span>Comment collection</span><b>'+(f.uq.complete?"Complete":"Partial / unknown")+'</b></div></div><div class="trace">Sources: rank/score from current '+lastBy.length+'-unit ranking; velocity from saved snapshots; integrity from local review log; sentiment from this device; period '+esc(period)+'.'+(f.vr&&f.vr.apx?' View timing is approximate because the nearest snapshots do not exactly match the requested period.':'')+'</div></section>'+
+      '<section class="card uip"><h3>Observation summary</h3><dl class="uid"><dt>Current views</dt><dd>'+fmt(me.v)+'</dd><dt>Current '+(S.cmMode==="raw"?"comments":"valid comments")+'</dt><dd>'+fmt(me.c)+'</dd><dt>Raw comments</dt><dd>'+fmt(me.craw)+'</dd><dt>Open integrity items</dt><dd>'+fmt(f.int.length)+'</dd><dt>Sentiment analysed</dt><dd>'+fmt(f.sentiment.length)+' ('+fmt(f.counts.Positive||0)+' positive, '+fmt(f.counts.Negative||0)+' negative)</dd><dt>Spam saved</dt><dd>'+fmt(f.spam)+'</dd><dt>Monitoring limitation</dt><dd>'+(mode==="sample"?"Simulated figures only":"Monitoring is local and only occurs while this browser dashboard is open and refreshing")+'</dd></dl></section>'+
+      '<section class="card uip"><h3>Prioritised actions</h3><div class="rptacts">'+hs.map(h=>'<div class="rptcol"><h4>'+h+'</h4><ul>'+(a.filter(x=>x.h===h).map(x=>'<li>'+esc(x.t)+'</li>').join("")||'<li class="mut">No action rule triggered.</li>')+'</ul></div>').join("")+'</div></section>'+
+      '<section class="card uip"><h3>Risk and mitigation</h3><p class="hint">Growth and integrity findings use the selected period. Sentiment remains a current saved-comment snapshot unless publication timestamps are available; it is labelled separately and is not backfilled.</p><div style="overflow:auto"><table class="risk"><thead><tr><th>Risk or limitation</th><th>Evidence</th><th>Mitigation</th></tr></thead><tbody>'+a.map(x=>'<tr><td>'+esc(x.h)+'</td><td>'+esc(x.e)+'</td><td>'+esc(x.t)+'</td></tr>').join("")+'</tbody></table></div></section>'+
+      '<section class="card uip"><h3>Best-practice checklist</h3><ul><li>Use voluntary engagement and official channels.</li><li>Avoid spam and artificial engagement.</li><li>Respond professionally to genuine feedback.</li><li>Keep captions, audio and accessibility in view.</li><li>Preserve timestamps, screenshots and verification sources before any committee determination.</li><li>Follow the official contest guidelines and YouTube policies.</li></ul></section>';
+    $("rptPrint").onclick=()=>{document.body.classList.add("reporting");setTimeout(()=>window.print(),30)};
+    $("rptCsv").onclick=()=>csv(me,a);
+    $("rptRange").onclick=()=>{from=$("rptFrom").value;to=$("rptTo").value;if(!from||!to||from>to){toast("Choose a valid report range",{type:"warn",id:"rpt"});return}render(root,me,e)};
+  }
+  document.addEventListener("click",ev=>{const b=ev.target.closest("[data-rpt-per]");if(!b)return;hours=+b.dataset.rptPer;from="";to="";UI.render()});
+  function csv(me,a){
+    if(mode==="sample"){toast("Simulated report",{type:"info",text:"Sample recommendations are never exported as real data.",id:"rptcsv"});return}
+    const f=facts(me,me.e),period=from&&to?from+" to "+to:"last "+hours+" hours";
+    const q=x=>'"'+String(x==null?"":x).replace(/"/g,'""')+'"',lines=[["Section","Field","Value","Evidence"],
+      ["Metadata","Unit",me.ab,me.name],["Metadata","Report period",period],["Metadata","Retrieved at",f.retrieved?new Date(f.retrieved).toISOString():""],["Metadata","Monitored units",lastBy.length, "Official score uses monitored units only"],
+      ["Standing","Rank",me.pos,lastBy.length],["Standing","Total score",me.et.toFixed(4),me.ev.toFixed(4)+" views + "+me.ec.toFixed(4)+" comments"],["Standing","Views",me.v],["Standing","Valid comments",me.c],["Standing","Raw comments",me.craw],
+      ["Performance","Views gained",f.gv==null?"":f.gv,f.vr&&f.vr.apx?"Approximate endpoint":"Clean endpoint"],["Performance","Comments gained",f.gc==null?"":f.gc,f.cr&&f.cr.apx?"Approximate endpoint":"Clean endpoint"],["Data quality","Monitoring coverage",Math.round(f.uq.coverage*100)+"%"],["Data quality","Clean observations",Math.round(f.uq.clean*100)+"%"],["Data quality","Comment collection",f.uq.complete?"Complete":"Partial / unknown"],
+      ["Integrity","Open review items",f.int.length],["Sentiment","Comments analysed",f.sentiment.length],["Sentiment","Positive",f.counts.Positive||0],["Sentiment","Negative",f.counts.Negative||0],["Sentiment","Mixed",f.counts.Mixed||0],["Sentiment","Unclassified",f.counts.Unclassified||0],
+      ...a.map(x=>["Action",x.h,x.t,x.e])];
+    const u=document.createElement("a");u.href=URL.createObjectURL(new Blob([lines.map(r=>r.map(q).join(",")).join("\n")],{type:"text/csv"}));u.download="pnp-carol-"+me.ab+"-recommendations-"+new Date().toISOString().slice(0,10)+".csv";u.click();setTimeout(()=>URL.revokeObjectURL(u.href),3000);toast("CSV exported",{type:"ok",text:a.length+" recommendations.",id:"rptcsv"});
+  }
+  return {render,build,safe,periodResult};
+})();
+
+/* ---------- Engagement Integrity page (phase 3, shadow mode): reads the log written by intRun, review fields are st, rem, aud ---------- */
+const IG=(function(){
+  const STS=["Detected","Pending Review","Under review","Explained / Legitimate Activity","False positive","Unresolved","Resolved","Confirmed violation"], OPENS={"Detected":1,"Pending Review":1,"Under review":1,"Unresolved":1};
+  const FX={v:["A share or mention from a large page","Embedded or autoplay views","YouTube recounting or removing views","Real interest after an event or broadcast"],l:["A share or mention from a large page","Likes hidden or restored","YouTube clean-up of likes","Real reaction after an event"],c:["A call to comment by the unit","Spam or repeats that the counting rule already filters","Comments removed or held for review","Comments turned on or off"]};
+  const VF={v:"Compare the same hours in YouTube Studio (traffic sources and unique viewers).",l:"Check YouTube Studio for hidden or restored likes in the same hours.",c:"Open Comment review for this unit and read the comments from the same hours."};
+  let f={u:"",sv:"vis",st:"open",rule:"",q:"",per:"7d",from:"",to:""},lim=25,prevSeen=0,opener=null;
+  const T=t=>new Date(t+8*3600e3).toISOString().slice(0,16).replace("T"," ");
+  const simulated=()=>{const now=Date.now(),defs=[["V2","AKG",3,"v",680,520,160],["L1","HSS",2,"l",74,91,-17],["C2","ITMS",1,"c",null,9,null],["X3","CES",2,"v",410,120,290],["C8","DO",0,"c",.62,.8,-.18],["V1","DRD",2,"v",800,870,-70],["L5","FS",1,"l",.031,.022,.009],["C6","CSG",2,"c",82,65,17]];
+    return defs.map((x,i)=>({key:"demo|"+x[0]+"|"+i,vid:"demo-"+i,u:x[1],rule:x[0],m:x[3],fam:INT.RULES[x[0]][0],t0:now-(i+1)*5*3600e3,t1:now-i*3600e3-20*60e3,tp:now-i*3600e3,prev:x[4],cur:x[5],chg:x[6],pct:x[4]?x[6]/x[4]:0,base:x[4],thr:100,z:5.2+i,sev:x[2],sr:x[2]+(x[2]<4),ev:i%3?"Medium":"High",conf:1,com:i===3?1:0,peers:i===3?"8/27":"",win:60,nb:2,rec:0,incN:1,st:"Detected",sim:1,detail:"Simulated item for interface review."}))
+  };
+  const evs=()=>mode==="sample"?simulated():(store.get(INTK,null)||{ev:[]}).ev.slice().sort((a,b)=>b.t1-a.t1);
+  const rn=e=>(INT.RULES[e.rule]||[0,e.rule])[1], mn=e=>INT.MET[e.m]?INT.MET[e.m].nm:e.m;
+  const open=e=>!!OPENS[e.st||"Detected"], vis=e=>e.sev>=2&&!e.com;
+  const sv=e=>'<span class="sv sv'+e.sev+'">'+INT.LV[e.sev]+'</span>';
+  const sg=n=>(n>0?"+":"")+fmt(Math.round(n));
+  const chg=e=>e.chg==null?(e.cur==null?"":fmt(Math.round(e.cur))+" "+mn(e)):sg(e.chg)+" "+mn(e)+(e.pct!=null?" ("+(e.pct>0?"+":"")+(e.pct*100).toFixed(1)+"%)":"");
+  function badge(){const b=$("bdInt"); if(!b) return; const n=evs().filter(e=>vis(e)&&open(e)).length; b.textContent=n; b.hidden=!n}
+  function list(){const now=Date.now(),cut=f.from?new Date(f.from+"T00:00:00+08:00").getTime():f.per==="24h"?now-86400e3:f.per==="7d"?now-7*86400e3:0,end=f.to?new Date(f.to+"T23:59:59.999+08:00").getTime():Infinity,q=f.q.trim().toLowerCase();return evs().filter(e=>(!cut||e.t1>=cut)&&e.t0<=end&&(!f.u||e.u===f.u)&&(!f.rule||e.rule===f.rule)&&(f.sv==="all"||vis(e))&&(f.st==="all"||(f.st==="open"?open(e):!open(e)))&&(!q||[e.u,e.rule,rn(e),e.detail,e.st].join(" ").toLowerCase().includes(q)))}
+  function chartBox(title,html){return '<section class="igchart"><h3>'+title+'</h3>'+html+'</section>'}
+  function svgBars(a,max,label){
+    const W=520,H=180,left=18,right=12,top=18,bottom=34,g=Math.max(1,max),plotH=H-top-bottom,bw=(W-left-right)/Math.max(a.length,1);
+    const grid=[0,.5,1].map(q=>{const y=top+q*plotH;return '<line class="chart-grid" x1="'+left+'" y1="'+y.toFixed(1)+'" x2="'+(W-right)+'" y2="'+y.toFixed(1)+'"/>'}).join("");
+    const bars=a.map((x,i)=>{const bh=x.n?(x.n/g)*plotH:0,y=H-bottom-bh,cx=left+i*bw+bw*.5;return '<g tabindex="0" role="img" aria-label="'+esc(x.l)+': '+fmt(x.n)+'"><rect class="bar" x="'+(left+i*bw+bw*.2).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(bw*.6).toFixed(1)+'" height="'+Math.max(x.n?3:0,bh).toFixed(1)+'" rx="5"><title>'+esc(x.l)+': '+fmt(x.n)+'</title></rect><text class="chart-value" x="'+cx.toFixed(1)+'" y="'+Math.max(12,y-7).toFixed(1)+'" text-anchor="middle">'+fmt(x.n)+'</text><text class="chart-label" x="'+cx.toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle">'+esc(x.l)+'</text></g>'}).join("");
+    return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(label)+'">'+grid+bars+'<line class="chart-axis" x1="'+left+'" y1="'+(H-bottom)+'" x2="'+(W-right)+'" y2="'+(H-bottom)+'"/></svg>';
+  }
+  function charts(a){
+    const dayKey=t=>new Date(t+8*3600e3).toISOString().slice(0,10),days=[];for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*86400e3),k=dayKey(d.getTime()),n=a.filter(e=>dayKey(e.t0)===k).length;days.push({l:new Date(k+"T12:00:00+08:00").toLocaleDateString("en-PH",{weekday:"short"}),n})}
+    const types=Object.entries(a.reduce((o,e)=>{const k=INT.RULES[e.rule][0];o[k]=(o[k]||0)+1;return o},{})).sort((a,b)=>b[1]-a[1]).map(x=>({l:x[0].toUpperCase(),n:x[1]}));
+    const severity=INT.LV.map((l,i)=>({l,n:a.filter(e=>e.sev===i).length}));
+    const units=Object.entries(a.reduce((o,e)=>{o[e.u]=(o[e.u]||0)+1;return o},{})).sort((x,y)=>y[1]-x[1]).slice(0,8).map(([l,n])=>({l,n}));
+    $("igCharts").innerHTML=chartBox("Events by day",svgBars(days,Math.max(...days.map(x=>x.n),1),"Events by day")+'<table><thead><tr><th>Day</th><th>Items</th></tr></thead><tbody>'+days.map(x=>'<tr><td>'+x.l+'</td><td>'+x.n+'</td></tr>').join("")+'</tbody></table>')+
+      chartBox("Events by family",svgBars(types,Math.max(...types.map(x=>x.n),1),"Events by family")+'<table><thead><tr><th>Family</th><th>Items</th></tr></thead><tbody>'+(types.map(x=>'<tr><td>'+x.l+'</td><td>'+x.n+'</td></tr>').join("")||'<tr><td colspan="2">No events</td></tr>')+'</tbody></table>')+
+      chartBox("Severity distribution",svgBars(severity,Math.max(...severity.map(x=>x.n),1),"Severity distribution")+'<table><thead><tr><th>Severity</th><th>Items</th></tr></thead><tbody>'+severity.map(x=>'<tr><td>'+x.l+'</td><td>'+x.n+'</td></tr>').join("")+'</tbody></table>')+
+      chartBox("Most affected units",svgBars(units,Math.max(...units.map(x=>x.n),1),"Most affected units")+'<table><thead><tr><th>Unit</th><th>Items</th></tr></thead><tbody>'+(units.map(x=>'<tr><td>'+esc(x.l)+'</td><td>'+x.n+'</td></tr>').join("")||'<tr><td colspan="2">No events</td></tr>')+'</tbody></table>');
+  }
+  function show(){render()}
+  function render(){
+    const all=evs(), c=intCfg(), n=all.length, v=all.filter(vis), op=v.filter(open);
+    const top=op.reduce((m,e)=>Math.max(m,e.sev),-1), seen=+store.get("pnpcarol.igseen",0);
+    if(page==="int"&&!prevSeen) prevSeen=seen;
+    const fresh=v.filter(e=>e.t1>(prevSeen||seen)&&open(e)).length;
+    const cov=coverage(snaps(),Date.now()),run=store.get(RUNK,[]).slice(-1)[0],active=Object.keys(INT.RULES).length-(S.intDisabled||[]).length;
+    $("igHead").innerHTML='<div><span class="igm">'+(mode==="sample"?"Simulated":S.intMode==="live"?"Live review mode":"Shadow mode")+'</span><p>Items are '+(mode==="sample"?"labelled examples and are never stored or exported as real events":"logged for review")+'. No score or count is affected. An item is a deviation from a baseline, not a finding of wrongdoing. '+(S.intMode==="live"?"Notifications are enabled at the configured severity.":"Nothing is sent as an alert during shadow calibration.")+(c.on?"":" Detection is paused.")+'</p><div class="opstatus"><div><span>Monitoring</span><b>'+(mode==="sample"?"Sample":c.on?"Active":"Paused")+'</b></div><div><span>24 h coverage</span><b>'+(mode==="sample"?"Simulated":cov?Math.round(cov.pct*100)+"%":"No data")+'</b></div><div><span>Rules enabled</span><b>'+active+' of '+Object.keys(INT.RULES).length+'</b></div><div><span>Last engine run</span><b>'+(intLast?ago(intLast.t):run?ago(run.t):"Not run")+'</b></div></div>'+(intLast&&intLast.all?'<div class="analysis-context"><i class="dot warn"></i><b>'+fmt(intLast.learn)+' of '+fmt(intLast.all)+' checks are still learning</b><span>Keep the dashboard refreshing so baselines accumulate.</span></div>':'')+'</div><button class="btn" data-go="set" type="button">Integrity settings</button>';
+    const reviewed=all.filter(e=>!["Detected"].includes(e.st||"Detected")).length,resolved=all.filter(e=>["Explained / Legitimate Activity","False positive","Resolved","Confirmed violation"].includes(e.st)).length;
+    const K=[["Detected",n],["New since your last visit",fresh],["Needs review",op.filter(e=>(e.st||"Detected")==="Detected").length],["Under review",all.filter(e=>e.st==="Under review").length],["Reviewed",reviewed],["Resolved",resolved],["Highest open severity",top<0?"None":INT.LV[top]]];
+    $("igKpi").innerHTML=K.map(k=>'<div class="igk"><span>'+k[0]+'</span><b'+(typeof k[1]==="string"?' style="font-size:20px;padding-top:6px"':'')+'>'+(typeof k[1]==="number"?fmt(k[1]):esc(k[1]))+'</b></div>').join("");
+    const us=[...new Set(all.map(e=>e.u))].sort(), L=list();
+    const pill=(g,k,t)=>'<button type="button" data-ig="'+g+'" data-v="'+k+'"'+(f[g]===k?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+t+'</button>';
+    $("igF").innerHTML='<div class="fl" role="group" aria-label="Severity">'+pill("sv","vis","Moderate and above")+pill("sv","all","All logged")+'</div><div class="fl" role="group" aria-label="Review status">'+pill("st","open","Open")+pill("st","closed","Closed")+pill("st","all","All")+'</div><div class="fl" role="group" aria-label="Period">'+pill("per","24h","24 hours")+pill("per","7d","7 days")+pill("per","all","All")+'</div><label>From <input id="igFrom" type="date" value="'+esc(f.from)+'"></label><label>To <input id="igTo" type="date" value="'+esc(f.to)+'"></label><label>Unit <select id="igU"><option value="">All units</option>'+us.map(u=>'<option'+(f.u===u?' selected':'')+'>'+esc(u)+'</option>').join("")+'</select></label><label>Type <select id="igRule"><option value="">All types</option>'+Object.entries(INT.RULES).map(([k,v])=>'<option value="'+k+'"'+(f.rule===k?' selected':'')+'>'+v[1]+'</option>').join("")+'</select></label><label class="igsearch"><span>Search</span><input id="igQ" type="search" value="'+esc(f.q)+'" placeholder="Unit, rule or detail"></label>';
+    charts(L);
+    $("igN").textContent=" "+fmt(L.length);
+    $("igL").innerHTML=!L.length?'<div class="ige">'+(n?"Nothing matches these filters.":"Nothing has been logged yet. Detection needs clean history from regular refreshes. Keep the dashboard open on auto-refresh for about 3 days so the rules can learn their baselines.")+'</div>':
+      L.slice(0,lim).map(e=>'<button class="igr" data-k="'+esc(e.key)+'" type="button"><span class="igs">'+sv(e)+'</span><span class="igu"><b>'+esc(e.u)+'</b></span><span class="igt"><b>'+esc(rn(e))+'</b><small>'+T(e.t0)+' to '+T(e.t1).slice(11)+'</small></span><span class="igc">'+esc(chg(e))+'</span><span class="igp"><span class="igst'+(open(e)?" o":"")+'">'+esc(e.st||"Detected")+'</span></span></button>').join("")+(L.length>lim?'<div class="ige"><button class="btn" id="igMore" type="button">Show more ('+fmt(L.length-lim)+' left)</button></div>':"");
+    badge();
+  }
+  function drawer(key){
+    const e=evs().find(x=>x.key===key); if(!e) return; opener=document.activeElement;
+    const aud=(e.aud||[]).slice().reverse(), fx=FX[e.m]||[];
+    const row=(a,b)=>b==null||b===""?"":'<dt>'+a+'</dt><dd>'+esc(String(b))+'</dd>';
+    $("igD").innerHTML='<div class="igdh"><div style="flex:1"><div>'+sv(e)+'</div><h2 id="igDT" style="margin-top:8px">'+esc(rn(e))+' · '+esc(e.u)+'</h2></div><button class="ib" id="igX" type="button" aria-label="Close details"><svg class="i"><use href="#i-x"/></svg></button></div><div class="igdb">'+
+     '<div><h3>What was observed</h3><p>'+esc(e.u)+', '+esc(mn(e))+(e.prev!=null&&e.cur!=null?' went from '+fmt(Math.round(e.prev))+' to '+fmt(Math.round(e.cur)):'')+(e.chg!=null?' ('+esc(chg(e).split(" ")[0])+(e.pct!=null?', '+(e.pct>0?"+":"")+(e.pct*100).toFixed(1)+'%':'')+')':'')+' between '+T(e.t0)+' and '+T(e.t1)+' (Asia/Manila). This is a statistical deviation, not a finding of wrongdoing.'+(e.detail?' '+esc(e.detail):'')+'</p></div>'+
+     '<div><h3>Measurements</h3><dl class="igdl">'+row("Previous",e.prev!=null?fmt(Math.round(e.prev)):"")+row("Current",e.cur!=null?fmt(Math.round(e.cur)):"")+row("Expected (baseline)",e.base?fmt(Math.round(e.base)):"")+row("Threshold",e.thr?fmt(Math.round(Math.abs(e.thr))):"")+row("Strength (Z)",e.z?e.z.toFixed(1):"")+row("Severity",INT.LV[e.sev]+(e.sr!=null&&e.sr!==e.sev?" (before caps: "+INT.LV[e.sr]+")":""))+row("Evidence quality",e.ev)+row("Confirmed by second window",e.conf?"Yes":"No")+row("Rose with other units",e.com?"Yes"+(e.peers?" ("+e.peers+")":""):"No")+row("Repeats",e.rec>1?e.rec+" times":"")+row("Window",e.win?e.win+" min":"")+row("Older history (limited)",e.leg?"Yes":"")+'</dl></div>'+
+     (fx.length?'<div><h3>Possible contributing factors</h3><ul>'+fx.map(x=>'<li>'+x+'</li>').join("")+'</ul></div><div><h3>Suggested check</h3><p>'+VF[e.m]+'</p></div>':'')+
+     '<div class="igrv"><h3>Review</h3><label>Status<select id="igSt">'+STS.map(x=>'<option'+((e.st||"Detected")===x?' selected':'')+'>'+x+'</option>').join("")+'</select></label><label>Reviewed by (optional)<input id="igBy" type="text" maxlength="40" value="'+esc(store.get("pnpcarol.igby",""))+'"></label><label>Authorising role (required to confirm)<input id="igRole" type="text" maxlength="80" value="'+esc(e.role||"")+'"></label><label>Independent evidence reference (required to confirm)<input id="igEvidence" type="text" maxlength="200" value="'+esc(e.evidence||"")+'"></label><label>Remarks<textarea id="igRm" rows="3" maxlength="500">'+esc(e.rem||"")+'</textarea></label><p id="igEr" class="ferr" hidden>Reviewer name, role, independent evidence and remarks are required to confirm a violation.</p><p class="hint" style="margin:0">Statuses are set by a reviewer. The dashboard itself only reports deviations. Notes stay in this browser.</p><div><button class="btn primary" id="igSave" data-k="'+esc(e.key)+'" type="button">Save review</button></div></div>'+
+     '<div class="igau"><h3>Audit trail</h3>'+(aud.length?'<ul class="igau">'+aud.map(a=>'<li>'+T(a.t)+' · '+esc(a.by||"Unnamed")+(a.role?' ('+esc(a.role)+')':'')+': '+esc(a.f)+' to '+esc(a.to)+(a.evidence?'<br>Evidence: '+esc(a.evidence):'')+(a.n?'<br>'+esc(a.n):'')+'</li>').join("")+'</ul>':'<p>No review yet.</p>')+'</div></div>';
+    $("igS").hidden=false; $("igD").hidden=false; $("igX").focus();
+  }
+  function close(){$("igD").hidden=true;$("igS").hidden=true;if(opener&&opener.focus)try{opener.focus()}catch(x){}}
+  async function save(key){
+    const to=$("igSt").value, rem=$("igRm").value.trim(), by=$("igBy").value.trim(), role=$("igRole").value.trim(), evidence=$("igEvidence").value.trim();
+    if(to==="Confirmed violation"&&!(rem&&by&&role&&evidence)){$("igEr").hidden=false;return}
+    if(mode==="sample"){toast("Simulated item",{type:"info",text:"Sample reviews are not saved."});return}
+    if(to==="Confirmed violation"&&!(await confirmBox({title:"Record a confirmed violation?",text:"This is a user-entered local record, not a conclusion verified by the dashboard. The role, evidence reference and remarks will be retained in the audit trail.",ok:"Record confirmation",danger:true})))return;
+    const st=store.get(INTK,null); const e=st&&st.ev.find(x=>x.key===key); if(!e) return;
+    const from=e.st||"Detected"; if(from!==to||rem!==(e.rem||"")){(e.aud=e.aud||[]).push({t:Date.now(),by:by,role,evidence,f:from,to:to,n:rem});}
+    e.st=to; e.rem=rem;e.role=role;e.evidence=evidence;
+    if(!store.set(INTK,st)){toast("Review not saved",{type:"err",text:"Browser storage is full or blocked. Copy your remarks before closing this item.",id:"igsave"});return}
+    store.set("pnpcarol.igby",by); render(); drawer(key);
+  }
+  document.addEventListener("click",ev=>{
+    const t=ev.target; if(!t.closest) return;
+    const p=t.closest("[data-ig]"); if(p){f[p.dataset.ig]=p.dataset.v;if(p.dataset.ig==="per"){f.from="";f.to=""}lim=25;render();return}
+    const r=t.closest(".igr"); if(r){drawer(r.dataset.k);return}
+    if(t.closest("#igMore")){lim+=25;render();return}
+    if(t.closest("#igX")||t.id==="igS"){close();return}
+    const sv2=t.closest("#igSave"); if(sv2) save(sv2.dataset.k);
+  });
+  document.addEventListener("change",ev=>{if(ev.target.id==="igU"){f.u=ev.target.value;lim=25;render()}if(ev.target.id==="igRule"){f.rule=ev.target.value;lim=25;render()}});
+  document.addEventListener("change",ev=>{if(ev.target.id==="igFrom"){f.from=ev.target.value;f.per="all";render()}if(ev.target.id==="igTo"){f.to=ev.target.value;f.per="all";render()}});
+  document.addEventListener("input",ev=>{if(ev.target.id==="igQ"){const p=ev.target.selectionStart;f.q=ev.target.value;lim=25;render();const q=$("igQ");if(q){q.focus();try{q.setSelectionRange(p,p)}catch(e){}}}});
+  document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!$("igD").hidden)close()});
+  function leave(){try{store.set("pnpcarol.igseen",Date.now())}catch(e){} prevSeen=0}
+  return {show,badge,leave,render,events:evs};
+})();
+const PAGES={dash:"Dashboard",rank:"Ranking",chg:"Changes",int:"Engagement Integrity",ui:"Unit Intelligence",rev:"Comment review",chk:"Data check",set:"Settings",bak:"Back up data",share:"Share kit"};
 const SYS={set:1,bak:1,share:1}; /* pages that work before any data has loaded */
 let page="dash",lastBy=[];
 /* p = page, keepScroll = do not jump to top, fromHash = came from the address bar or first load, force = skip the unsaved-changes check */
@@ -1333,6 +2400,7 @@ function go(p,keepScroll,fromHash,force){
     });
     return;
   }
+  if(page==="int"&&p!=="int"){try{IG.leave()}catch(e){}}
   page=p;
   document.querySelectorAll(".pg").forEach(s=>s.classList.toggle("on",s.id==="pg-"+p));
   document.querySelectorAll(".ni[data-go]").forEach(b=>{const on=b.dataset.go===p;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
@@ -1346,8 +2414,10 @@ function go(p,keepScroll,fromHash,force){
   }catch(e){ if(!fromHash){try{location.hash=p}catch(e2){}} }
   if(p==="set") fillForm();
   if(p==="bak") renderBackup();
+  if(p==="int"){try{IG.show()}catch(e){}}
+  if(p==="ui"){try{UI.render()}catch(e){}}
   if(p==="share"&&typeof SK!=="undefined") SK.show();
-  if(p==="chk"){monDraft=null;renderMon()}
+  if(p==="chk"){monDraft=null;renderMon();renderDataOverview();renderCoverage();renderRuns();try{renderInt()}catch(e){}}
   showView();
   if(!keepScroll){window.scrollTo(0,0);try{$("ttl").focus({preventScroll:true})}catch(e){}}
 }
@@ -1481,6 +2551,7 @@ function render(src){
   const {rows,byScore,extra,bV,bC}=buildRows(src);
   lastRows=rows; lastBy=byScore;
   const nBad=renderHealth(src);
+  if(page==="chk")renderDataOverview();
   const maxEt=Math.max(0.0001,...rows.map(r=>r.et));
   const rkf=x=>x?"#"+x.r+(x.tie?"T":""):"";
   const x={maxEt,rk:rkf};
@@ -1506,7 +2577,7 @@ function render(src){
   /* highlighted unit */
   $("pickAb").textContent=S.hi;
   const hu=UNITS.find(u=>u[0]===S.hi); $("pickNm").textContent=hu?hu[1].replace(/^PNP /,""):"";
-  fillPick();
+  fillPick(); try{if(typeof UI!=="undefined"&&page==="ui") UI.render()}catch(e){}
   if(me&&withV.length){
     const above=byScore[me.pos-2];
     $("heroA").innerHTML='<div class="hs"><div class="bigrank">#'+me.pos+'<i>of '+nMon()+'</i></div><div class="sc"><b>'+me.et.toFixed(2)+'%</b><span>total score</span></div></div>'+
@@ -1531,8 +2602,9 @@ function render(src){
       return '<div class="nb"><div class="need-h">To pass '+esc(t.ab)+tag+'</div>'+
         (opts.length?'<div class="opts">'+opts.join("")+'</div>':'<p>It takes a mix of more views and more '+cw+'.</p>')+'</div>';
     };
-    $("heroC").innerHTML=above?'<div class="nbs">'+block(above,above===lead?" (leader)":" (#"+above.pos+")")+(above!==lead?block(lead," (leader)"):"")+'</div><p class="note">Estimates, if the other units stay as they are.</p>'
-      :'<div class="nb"><div class="need-h">Leading the contest</div><p>'+esc(S.hi)+' is first by score. Keep adding views and '+cw+' to stay ahead.</p></div>';
+    const intel='<div class="actions" style="margin-top:12px"><button class="btn" data-go="ui" type="button">Open Unit Intelligence</button></div>';
+    $("heroC").innerHTML=(above?'<div class="nbs">'+block(above,above===lead?" (leader)":" (#"+above.pos+")")+(above!==lead?block(lead," (leader)"):"")+'</div><p class="note">Estimates, if the other units stay as they are.</p>'
+      :'<div class="nb"><div class="need-h">Leading the contest</div><p>'+esc(S.hi)+' is first by score. Keep adding views and '+cw+' to stay ahead.</p></div>')+intel;
   }else{
     $("heroA").innerHTML=""; $("heroB").innerHTML='<p class="none">No videos found yet.</p>'; $("heroC").innerHTML="";
   }
@@ -1554,6 +2626,7 @@ function render(src){
   const span=b=>b?wl(b.span):"no history yet", adv=winAdvice(S.mV,S.mC,+S.auto);
   $("chgF").textContent="YouTube only gives current totals, so changes are measured against snapshots saved in this browser each time the dashboard refreshes. Right now views and likes are measured over "+span(bV)+" and comments over "+span(bC)+". Italic figures are partial: not enough history is saved yet. A figure marked with ≈ is approximate: the real gap is far from the window."+
     (adv?" Auto-refresh runs every "+wl(S.auto)+", longer than your "+wl(adv.w)+" window, so short-window figures will be approximate. Try refreshing every "+wl(adv.sug)+" in Settings.":"");
+  renderIntStrip();
 
   chgView(rows,withV,src);
 
@@ -1570,7 +2643,7 @@ function render(src){
         action:{label:"Undo",fn:()=>{if(was===undefined)delete OVR[id];else OVR[id]=was;store.set("pnpcarol.override",OVR);rerender();toast("Change undone",{type:"info",id:"assign"})}}});
     });
   }
-  $("chkOk").hidden=!!(nBad||extra.length);
+  $("chkOk").hidden=true;
   const nChk=nBad+extra.length; $("bdChk").textContent=nChk; $("bdChk").hidden=!nChk;
   bakBadge();
 
@@ -1671,6 +2744,7 @@ async function refresh0(auto){
     return;
   }
   demo=null; warn=""; setStatus("Loading from YouTube...");
+  collectAudit={started:Date.now(),calls:0,videoCalls:0,playlistCalls:0,commentCalls:0};
   if(!auto) busyOn("Refreshing from YouTube","Loading videos...");
   try{
     const list=snaps();
@@ -1680,8 +2754,8 @@ async function refresh0(auto){
     const seen=new Set(got.map(e=>e.id));
     got.forEach(e=>{
       const k=KN.v[e.id];
-      if(e.v===null) e.v=k?k.v:0;
-      if(e.l===null) e.l=k?k.l:0;
+      if(e.v===null){e.v=k?k.v:0;e.vh=1} /* hidden by YouTube: carried forward, and marked so history can tell */
+      if(e.l===null){e.l=k?k.l:0;e.lh=1}
       if(e.off){e.c=k?k.c:0;e.cOff=true;e.hold=true} /* comments are off: keep the last count we saw */
       KN.v[e.id]={id:e.id,title:e.title,pub:e.pub,v:e.v,l:e.l,c:e.c,t:now,ct:e.off?(k&&k.ct)||0:now,gone:0};
     });
@@ -1691,7 +2765,11 @@ async function refresh0(auto){
     lastUpdate=now; mode="live";
     render(entries);
     if(S.cmMode!=="raw") await syncAll();
-    saveSnap(list,now);
+    const completed=Date.now();
+    saveSnap(list,completed,{started:collectAudit.started,calls:collectAudit.calls,videos:got.length,commentVideos:syncStats.videos});
+    recordRun({ok:1,t:completed,ms:completed-collectAudit.started,calls:collectAudit.calls,playlistCalls:collectAudit.playlistCalls,videoCalls:collectAudit.videoCalls,commentCalls:collectAudit.commentCalls,videos:got.length,note:[syncNote,warn].filter(Boolean).join(" ")});
+    try{renderCoverage()}catch(e){}
+    setTimeout(intRun,0); /* shadow detection: deferred, isolated, never blocks a refresh */
     const note=[syncNote,warn].filter(Boolean).join(" ");
     setStatus(note||(entries.length?"":"No carol videos found since "+S.since+". Check the title filter and date in Settings."),!!note||!entries.length);
     busyOff();
@@ -1699,14 +2777,15 @@ async function refresh0(auto){
     if(!entries.length) toast("No carol videos found",{type:"warn",text:"Nothing matched since "+S.since+". Check the title filter and the date in Settings.",action:{label:"Open Settings",fn:()=>go("set")},id:"refnote"});
     else if(note) toast("Updated, with a problem",{type:"warn",text:note,id:"refnote"});
     else if(!auto) toast("Data updated",{type:"ok",text:got.length+" video"+(got.length===1?"":"s")+" read from YouTube at "+t+".",id:"refok"});
-    if(page==="bak") renderBackup();
+    if(page==="bak") renderBackup();if(page==="chk"){renderRuns();renderDataOverview()}
   }catch(e){
     busyOff();
     if(!entries.length&&Object.keys(KN.v).length){entries=fromKnown(new Set(),false);mode="live";lastUpdate=KN.at||Date.now();render(entries)}
     const net=e instanceof TypeError?"Could not reach YouTube. Check your internet connection":e.message;
+    const ended=Date.now();recordRun({ok:0,t:ended,ms:ended-(collectAudit&&collectAudit.started||ended),calls:collectAudit&&collectAudit.calls||0,commentCalls:collectAudit&&collectAudit.commentCalls||0,videos:entries.length,note:net});
     setStatus("Could not load data: "+net+(entries.length?". Showing the last saved results.":""),true);
     toast("Could not load data",{type:"err",text:net+(entries.length?". Showing the last saved results.":"."),id:"refnote",action:{label:"Try again",fn:()=>refresh()}});
-  }
+  }finally{collectAudit=null}
 }
 /* count comments with a visible "working" toast (used after a unit or setting change) */
 async function syncWithToast(title){
@@ -1729,9 +2808,11 @@ function loadDemo(){
   mode="sample"; lastUpdate=Date.now();
   setStatus("These are sample numbers copied from your screenshot, not live data.");
   render(demo);
+  try{IG.badge();if(page==="int")IG.render();if(page==="ui")UI.render();if(page==="chk")renderDataOverview()}catch(e){}
   toast("Sample data loaded",{type:"info",text:"These numbers are made up. Add your API key to see live standings.",id:"demo"});
 }
 function csv(){
+  if(mode==="sample"){toast("Simulated data",{type:"info",text:"Sample rankings are never exported as real data.",id:"csv"});return}
   const h=["Position","Unit","Views","Views change ("+wl(S.mV)+")","Likes","Likes change ("+wl(S.mV)+")","Valid comments","Valid comments change ("+wl(S.mC)+")","Raw comments","Views score %","Comments score %","Total score %","Link","Views and likes measured over (min)","Comments measured over (min)"];
   const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
   const lines=[h.map(q).join(",")].concat(lastRows.map((r,i)=>[i+1,r.name+" ("+r.ab+")",r.v,r.dv,r.l,r.dl,r.c,r.dc,r.craw,r.ev.toFixed(2),r.ec.toFixed(2),r.et.toFixed(2),r.e&&!r.e.id.startsWith("demo")?"https://www.youtube.com/watch?v="+r.e.id:"",r.bv?Math.round(r.bv.span):"",r.bc?Math.round(r.bc.span):""].map(q).join(",")));
@@ -1927,10 +3008,10 @@ $("cwC").onchange=e=>setWin("mC",e.target.value);
 
 /* ---------- settings page ---------- */
 $("sHi").innerHTML=UNITS.map(u=>'<option value="'+u[0]+'">'+u[0]+" - "+esc(u[1])+"</option>").join("");
-const FIELDS=["sKey","sChan","sFilter","sSince","sWV","sWC","sHV","sHC","sHi","sAuto","sCm","sOwn"];
+const FIELDS=["sKey","sChan","sFilter","sSince","sWV","sWC","sHV","sHC","sHi","sAuto","sCm","sOwn","sInt","sIntMode","sSens","sBase","sMinWin","sRetain","sNotify","sNightA","sNightB","sSent","sSentMin"];
 const KEYHINT="Stored only in this browser. Each refresh uses about 5 to 10 of your 10,000 daily quota units.";
 let setDirty=false,formSnap="";
-const raw=()=>{const o={};FIELDS.forEach(f=>o[f]=$(f).value);return o};
+const raw=()=>{const o={};FIELDS.forEach(f=>o[f]=$(f).value);const rules=$("sRules");if(rules)o.intDisabled=[...rules.querySelectorAll("input:not(:checked)")].map(x=>x.value);return o};
 function setKeyMsg(t,cls){const m=$("keyMsg");m.textContent=t;m.className="hint"+(cls?" "+cls:"")}
 function showErrors(err){
   FIELDS.forEach(id=>{
@@ -1965,6 +3046,9 @@ function fillForm(){
   $("sHi").innerHTML=monList().map(u=>'<option value="'+u[0]+'">'+u[0]+" - "+esc(u[1])+"</option>").join("");
   $("sKey").value=S.apiKey;$("sChan").value=S.channelId;$("sFilter").value=S.filter;$("sSince").value=S.since;
   $("sWV").value=S.wV;$("sWC").value=S.wC;$("sHV").innerHTML=winOpts(S.mV);$("sHV").value=S.mV;$("sHC").innerHTML=winOpts(S.mC);$("sHC").value=S.mC;$("sHi").value=S.hi;$("sAuto").value=S.auto;$("sCm").value=S.cmMode;$("sOwn").value=S.exOwn;
+  $("sInt").value=S.intOn;$("sIntMode").value=S.intMode;$("sSens").value=String(S.intSens);$("sBase").value=S.intBase;$("sMinWin").value=S.intMinWin;$("sRetain").value=S.intRetain;$("sSent").value=S.sentOn;$("sSentMin").value=S.sentMin;
+  $("sNotify").value=S.intNotify;$("sNightA").value=S.intNight[0];$("sNightB").value=S.intNight[1];
+  $("sRules").innerHTML=Object.entries(INT.RULES).map(([id,r])=>'<label class="mon on"><input type="checkbox" value="'+id+'"'+(!S.intDisabled.includes(id)?' checked':'')+'><b>'+id+'</b><span>'+esc(r[1])+'</span></label>').join("");
   $("sKey").type="password";$("sKeyShow").textContent="Show";$("sKeyShow").setAttribute("aria-pressed","false");
   setKeyMsg(KEYHINT); showErrors({}); formSnap=JSON.stringify(raw()); hints(); syncBar();
 }
@@ -1980,6 +3064,12 @@ function validate(){
   v.mV=+r.sHV||DEF.mV; v.mC=+r.sHC||DEF.mC;
   v.auto=num("sAuto","Enter whole minutes from 0 to 1440. 0 turns auto-refresh off.",0,1440,true);
   v.cmMode=r.sCm; v.exOwn=r.sOwn; v.hi=r.sHi; v.mon=S.mon;
+  v.intOn=r.sInt; v.intMode=r.sIntMode;v.intSens=+r.sSens||1;
+  v.intBase=num("sBase","Enter a baseline from 12 to 168 hours.",12,168,true);
+  v.intMinWin=num("sMinWin","Enter 6 to 168 clean windows.",6,168,true);
+  v.intRetain=num("sRetain","Enter 30 to 365 days.",30,365,true);
+  v.intNotify=+r.sNotify; const na=num("sNightA","Enter an overnight start hour from 0 to 23.",0,23,true),nb=num("sNightB","Enter an overnight end hour from 1 to 24.",1,24,true);if(na!=null&&nb!=null&&na>=nb)err.sNightB="The end must be later than the start.";v.intNight=[na,nb];v.intDisabled=[...$("sRules").querySelectorAll("input:not(:checked)")].map(x=>x.value);
+  v.sentOn=r.sSent; v.sentMin=num("sSentMin","Enter a sample size from 10 to 500 comments.",10,500,true);
   return {err,v};
 }
 /* puts new settings to work and returns what happened, so the caller can say it */
@@ -2068,6 +3158,7 @@ const monCur=()=>new Set(monList().map(u=>u[0]));
 function monFoot(){
   const cur=monCur(), same=cur.size===monDraft.size&&[...cur].every(x=>monDraft.has(x));
   $("monCount").textContent=monDraft.size+" of "+UNITS.length+" units selected";
+  if($("monSummary"))$("monSummary").textContent=monDraft.size+" of "+UNITS.length+" units selected · expands the full monitoring configuration";
   $("monApply").disabled=same||!monDraft.size; $("monReset").disabled=same; $("monErr").hidden=!!monDraft.size;
 }
 function renderMon(){
@@ -2100,6 +3191,7 @@ $("monApply").onclick=applyMon;
 
 /* ---------- back up data page ---------- */
 const LB="pnpcarol.lastbackup";
+const BKV=3; /* v1 = legacy; v2 = schema 2; v3 = provenance and collection audit. Older formats still restore. */
 const lastBackup=()=>{try{return localStorage.getItem(LB)||""}catch(e){return ""}};
 function ago(t){
   const m=Math.round((Date.now()-t)/60000); if(m<1) return "just now"; if(m<60) return m+" minute"+(m>1?"s":"")+" ago";
@@ -2130,7 +3222,9 @@ function renderBackup(){
 }
 function backup(){
   const {apiKey,...rest}=S;
-  const d={app:"pnp-carol",v:1,at:new Date().toISOString(),settings:rest,known:KN,snaps:snaps(),override:OVR,cmo:OVC};
+  const d={app:"pnp-carol",v:BKV,schema:SCHEMA,at:new Date().toISOString(),settings:rest,known:KN,snaps:snaps(),override:OVR,cmo:OVC,
+    ano:store.get(INTK,{v:1,mode:"shadow",seen:0,ev:[]}),sent:store.get("pnpcarol.sent",{v:1,by:{}}),sentov:store.get("pnpcarol.sentov",{}),runs:store.get(RUNK,[])};
+  if($("bkText").checked) d.cm=CM;
   const blob=new Blob([JSON.stringify(d)],{type:"application/json"}), name="pnp-carol-backup-"+d.at.slice(0,10)+".json";
   const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),3000);
   try{localStorage.setItem(LB,d.at)}catch(e){}
@@ -2147,8 +3241,8 @@ async function pickBackup(f){
   try{
     if(f.size>25e6) throw new Error("the file is too large to be a backup");
     let d; try{d=JSON.parse(await f.text())}catch(e){throw new Error("the file is not valid JSON")}
-    if(!d||d.app!=="pnp-carol"||!d.known||typeof d.known.v!=="object") throw new Error("this is not a PNP Carol backup file");
-    if(d.v>1) throw new Error("this backup was made by a newer version of the dashboard");
+    if(!validBackup(d)) throw new Error("this is not a valid PNP Carol backup file");
+    if(d.v>BKV) throw new Error("this backup was made by a newer version of the dashboard");
     restoreData={d,name:f.name,size:f.size}; showPreview();
     toast("Backup file ready",{type:"info",text:"Review it below, then press Restore backup.",id:"bkfile"});
   }catch(err){
@@ -2156,11 +3250,23 @@ async function pickBackup(f){
     bkError(m); toast("Could not read the backup",{type:"err",text:m,id:"bkfile"});
   }
 }
+function validBackup(d){
+  if(!d||d.app!=="pnp-carol"||!d.known||!d.known.v||Array.isArray(d.known.v)||typeof d.known.v!=="object") return false;
+  if(d.snaps!=null&&!Array.isArray(d.snaps)) return false;
+  if(d.runs!=null&&!Array.isArray(d.runs)) return false;
+  if(d.cm!=null&&(Array.isArray(d.cm)||typeof d.cm!=="object")) return false;
+  if(d.ano!=null&&(!Array.isArray(d.ano.ev))) return false;
+  if(d.settings!=null&&(Array.isArray(d.settings)||typeof d.settings!=="object")) return false;
+  if(d.cm&&Object.values(d.cm).some(x=>!x||!Array.isArray(x.items))) return false;
+  if(d.snaps&&(d.snaps.length||0)>20000) return false;
+  return true;
+}
 function showPreview(){
   const {d,name,size}=restoreData;
   const n=o=>fmt(Object.keys(o||{}).length);
   $("bkPrev").innerHTML='<div class="rp"><h3>'+esc(name)+'</h3><small class="none">'+kb(size)+(d.at&&when(d.at)?" · made "+esc(when(d.at)):"")+'</small>'+
-    '<dl><div><dt>Videos</dt><dd>'+n(d.known.v)+'</dd></div><div><dt>Snapshots</dt><dd>'+fmt((d.snaps||[]).length)+'</dd></div><div><dt>Comment decisions</dt><dd>'+n(d.cmo)+'</dd></div><div><dt>Video choices</dt><dd>'+n(d.override)+'</dd></div></dl>'+
+    '<dl><div><dt>Videos</dt><dd>'+n(d.known.v)+'</dd></div><div><dt>Snapshots</dt><dd>'+fmt((d.snaps||[]).length)+'</dd></div><div><dt>Integrity items</dt><dd>'+fmt(((d.ano||{}).ev||[]).length)+'</dd></div><div><dt>Collection runs</dt><dd>'+fmt((d.runs||[]).length)+'</dd></div><div><dt>Sentiment decisions</dt><dd>'+n(d.sentov)+'</dd></div><div><dt>Comment decisions</dt><dd>'+n(d.cmo)+'</dd></div><div><dt>Video choices</dt><dd>'+n(d.override)+'</dd></div><div><dt>Comment text included</dt><dd>'+(d.cm?"Yes":"No")+'</dd></div></dl>'+
+    ((d.v||1)<2?'<p class="none" style="margin:10px 0 0">Older backup format. Its history has no quality flags, so it is kept as legacy history: fine for views and likes, not used for comment checks.</p>':'')+
     '<p class="warnline">'+I("alert")+'<span>Restoring replaces the saved numbers, history, decisions and settings in this browser. Your API key is kept. Download a backup first if you want to keep the current data.</span></p>'+
     '<div class="actions" style="margin-top:14px"><button class="btn primary" id="bkGo" type="button">Restore backup</button><button class="btn" id="bkNo" type="button">Cancel</button></div></div>';
   $("bkPrev").hidden=false; $("drop").hidden=true; $("bkGo").focus();
@@ -2169,9 +3275,17 @@ $("bkPrev").onclick=ev=>{
   if(ev.target.closest("#bkNo")){closePreview();toast("Restore cancelled",{type:"info",text:"Nothing was changed.",id:"bkfile"});return}
   if(!ev.target.closest("#bkGo")||!restoreData) return;
   const {d}=restoreData;
-  const ok=[store.set("pnpcarol.known",d.known),store.set("pnpcarol.snaps",d.snaps||[]),store.set("pnpcarol.override",d.override||{}),store.set("pnpcarol.cmo",d.cmo||{}),
-    store.set("pnpcarol.settings",Object.assign({},DEF,migrate(d.settings),{apiKey:S.apiKey}))];
-  if(ok.includes(false)){toast("Restore failed",{type:"err",text:"The browser storage is full, so the backup could not be saved here.",id:"bkfile"});return}
+  const payload=[
+    ["pnpcarol.known",d.known],["pnpcarol.snaps",d.snaps||[]],["pnpcarol.override",d.override||{}],["pnpcarol.cmo",d.cmo||{}],
+    ["pnpcarol.settings",Object.assign({},DEF,migrate(d.settings),{apiKey:S.apiKey})],[INTK,d.ano||{v:1,mode:"shadow",seen:0,ev:[]}],
+    ["pnpcarol.sent",d.sent||{v:1,by:{}}],["pnpcarol.sentov",d.sentov||{}],[RUNK,d.runs||[]],["pnpcarol.cm",d.cm||{}]
+  ];
+  let previous={};try{payload.forEach(([k])=>previous[k]=localStorage.getItem(k))}catch(e){}
+  const ok=payload.map(([k,v])=>store.set(k,v));
+  if(ok.includes(false)){
+    try{payload.forEach(([k])=>{if(previous[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,previous[k])})}catch(e){}
+    toast("Restore failed",{type:"err",text:"Browser storage could not accept the complete backup. Previous data was kept.",id:"bkfile"});return}
+  store.set("pnpcarol.schema",Math.max(SCHEMA,+d.schema||1));
   clearInterval(timer);
   try{sessionStorage.setItem("pnpcarol.toast",JSON.stringify({title:"Backup restored",type:"ok",text:fmt(Object.keys(d.known.v).length)+" videos, "+fmt((d.snaps||[]).length)+" snapshots and your decisions are back."}))}catch(e){}
   toast("Backup restored",{type:"ok",text:"Reloading the dashboard...",id:"bkfile"});
@@ -2446,7 +3560,7 @@ page.addEventListener("click",async e=>{
     setTimeout(()=>window.print(),60);
   }
 });
-window.addEventListener("afterprint",()=>document.body.classList.remove("sk-printing"));
+window.addEventListener("afterprint",()=>document.body.classList.remove("sk-printing","reporting"));
 
 function show(){
   renderRecent();

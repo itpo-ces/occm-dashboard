@@ -6,7 +6,7 @@ It runs entirely in the browser. There is no server, no build step and no databa
 
 ## Features
 
-- A **side menu** with seven pages: **Dashboard**, **Ranking**, **Changes**, **Comment review**, **Data check**, **Back up data** and **Settings**. Counts on the menu show how many comments of the highlighted unit are not counted and how many videos need attention. On a phone the menu opens from the menu button.
+- A **side menu** with ten pages: **Dashboard**, **Ranking**, **Changes**, **Engagement Integrity**, **Unit Intelligence**, **Comment review**, **Data check**, **Share kit**, **Back up data** and **Settings**. On a phone the menu opens from the menu button.
 - **Dashboard**: a standing card for the highlighted unit, then a short ranking (the top two units and the units around the highlighted one).
   - The card shows rank, total score, current views and comments (raw and valid), the points behind the next unit and the leader, and how many more views or valid comments it would take to pass each of them.
   - **Pick the highlighted unit on the card.** Open the unit box, type to search, and choose. The review panel and the standing card switch together. The choice is saved in this browser.
@@ -15,13 +15,14 @@ It runs entirely in the browser. There is no server, no build step and no databa
 - **Changes**: totals and the leader with their trends, and a table of views, likes and comment changes by unit.
   - **Rolling window** measures change over the last hour, day and so on. **Custom range** lets you pick a **From** and **To** date and time (or a quick range: Today, Yesterday, Last 7 days, Since contest start, with an **Until now** option) and shows views, pace, share, likes, comments and the score and rank change for that period. It needs saved history, so it works with a live API key and not in sample mode.
 - **Comment review**: lists the comments of the highlighted unit that are not counted (spam, repeats, PNP TV) and the counted ones, so you can correct the spam filter by hand.
-- **Data check**: starts with **Units to monitor**, a checklist where you select all units or only some (search, **Select all**, **Clear all**, then **Apply**, with **Undo**). The Dashboard, Ranking, Changes, Comment review and the unit picker then show only the monitored units, and the **Monitoring N of 28 units** button on the Dashboard and Ranking opens the list. Below it are the videos YouTube could not give in full, and videos that are not assigned to a unit.
+- **Data check** is an operations centre: four top-level readiness indicators, monitoring coverage, the integrity review queue and the collection audit are visible before administrative configuration. **Units to monitor** is a collapsed management section that expands on demand, with search, **Select all**, **Clear all**, **Apply** and **Undo**. The Dashboard, Ranking, Changes, Comment review and the unit picker then show only the monitored units.
+  - **Monitoring coverage** shows how much of the last 24 hours the dashboard actually saw. The dashboard only records numbers while it is open and refreshing, so a pause much longer than the usual refresh gap is listed as a gap. A gap means nothing is known about that time; it never means "nothing unusual happened".
+- **Share kit**: paste the link of a carol video to get ready-to-send messages, a QR code and a checklist for getting your unit's real viewers to watch, like and comment. It keeps its own small store in this browser and does not change any score.
 - **Settings page**: connection, videos to track, score weights, comment counting, tracking and maintenance, in separate cards. It works before any data loads, so you can add your API key first. A **Test key** button checks the key and channel, fields are checked as you type, a bar at the bottom shows **Unsaved changes** with **Save settings** and **Discard changes**, and leaving with unsaved changes asks first.
-- **Back up data page**: shows when you last backed up (the menu shows **Due** after 7 days without one), what is saved in this browser and how much storage it uses. **Download backup** saves one file. **Restore from a backup** accepts a dropped or chosen file, shows what is inside it, and only restores after you press **Restore backup**.
+- **Back up data page**: shows when you last backed up (the menu shows **Due** after 7 days without one), what is saved in this browser and how much storage it uses. Format 3 includes integrity events and reviews, sentiment cache and decisions, and the collection audit. Comment text and author names are optional and off by default.
 - **Notifications**: every action answers with a small message in the corner: refreshing, saving settings, testing the key, picking a unit, marking a comment, assigning or ignoring a video, exporting a CSV, backing up, restoring, switching the theme and errors. Messages with **Undo** (comment decisions, unit assignments, **Stop tracking**) let you take the action back. Auto-refresh stays quiet unless something goes wrong.
 - Light, dark and **Auto** themes (Auto follows your device). The menu can be hidden on a computer with the button beside the page title.
 - Optional auto-refresh and a layout that works on phones.
-- Optional auto-refresh.
 - A **Preview sample** mode with made-up numbers, so you can see the layout without an API key.
 
 ## Files
@@ -85,8 +86,30 @@ The dashboard saves the last good numbers (views, likes, comment count and valid
 - Change tracking keeps working, because the saved numbers are written into every snapshot instead of falling to zero.
 - **Hidden views or likes:** if YouTube hides a count, the last saved number is kept instead of 0.
 - **Safe saving:** the saved numbers have a second copy, and if the main copy is damaged the dashboard recovers from it. If browser storage fills up, saved comment text of units you are not reviewing is dropped first, and counts stay correct. A message appears if anything still cannot be saved.
-- **Backup:** the **Back up data** page (side menu) downloads a file with the saved numbers, change history, your spam decisions and settings (not the API key). **Restore from a backup** on the same page loads it on this or another device, after a preview and your confirmation.
+- **Backup:** the **Back up data** page downloads saved numbers, change history, decisions, sentiment and integrity state, plus the collection audit. **Restore from a backup** requires a preview and confirmation. Backups are format 3; format 1 and 2 files still restore, and their history remains legacy where needed. A file made by a newer version is refused.
 - Saved numbers are tied to the channel, title filter and start date in Settings. If you change one of them, the saved list starts again.
+
+## Engagement Integrity
+
+**Engagement Integrity** is a new page in the **Analysis** group of the side panel. It reads the shadow log written after each refresh and lets a reviewer work through it. It does not change any score, rank, count or CSV.
+
+- **Calibration mode:** the default is shadow mode. Live notifications can be enabled only after changing the display mode in Settings. Neither mode changes scores, ranks or comment counts.
+- **Page:** summary cards, daily and family charts with data tables, severity, review, unit, rule, search, preset and custom From/To filters, and a review list.
+- **Details:** click an item for what was observed, the measurements (previous, current, expected, threshold, strength, severity, evidence quality), possible contributing factors and a suggested check.
+- **Review:** set a status (Detected, Pending Review, Under review, Explained / Legitimate Activity, False positive, Unresolved, Resolved or Confirmed violation), add remarks and a reviewer name. Confirming a violation also requires an authorising role and independent evidence reference. Every change is retained in an audit trail and survives the next detection run.
+- **Badge:** the menu badge counts open items at Moderate or above that were not caused by a contest-wide rise.
+- The menu and Dashboard show open Moderate-or-higher items. Sample mode uses clearly labelled simulated items that are never saved or exported.
+
+## Unit Intelligence
+
+**Unit Intelligence** is a page in the **Analysis** group. It follows the highlighted unit (change it on the Dashboard) and has three tabs.
+
+- **Assessment (built):** six summary cards for current standing and view performance, an executive assessment, strengths, areas needing attention, nearby units, and a data quality panel. Twenty-four-hour momentum is classified as improving, stable or declining only when two comparable clean periods exist.
+- **Executive assessment:** short sentences built only from stored figures: standing and gaps, views against comments rank, 24 hour growth against the median monitored unit, what is needed to pass the next unit, open Engagement Integrity items and any data note. It describes measured values and does not judge intent. The wording is a draft for your approval.
+- **Growth and provenance:** trend and score figures show coverage, clean-observation share, snapshot counts and collection recency. Calculations remain traceable to stored values; insufficient history is stated instead of guessed.
+- **Sentiment:** a local bilingual English, Filipino and Taglish classifier with Positive, Neutral, Negative, Mixed and Unclassified classes, confidence, evidence, keyword themes, dated trends, privacy-safe excerpts and manual overrides. It reports text coverage, mean confidence, reply share, saved comment likes and collection completeness. Unchanged classifications are reused from a versioned local cache. A targeted detail refresh updates timestamps, likes and reply metadata without changing contest counting.
+- **Validation:** ruleset v2 includes clearly labelled synthetic smoke cases. These are not an accuracy claim or a substitute for a reviewed language sample. Before operational use, hand-label at least 300 real comments across units and classes, compare precision, recall and the confusion table, and tune the lexicon.
+- **Recommendations:** a deterministic closed action library, risk and mitigation table, four action horizons, print report and a management CSV containing the period, retrieval time, standing, coverage, sentiment, integrity, actions and evidence. It runs a phrase-safety check before rendering.
 
 ## Setup
 
@@ -137,6 +160,8 @@ Settings is a page in the side menu (not a pop-up). Nothing changes until you pr
 | Auto-refresh | Minutes between automatic refreshes. 0 turns it off. |
 | Count comments as | One comment per account (default), identical comments count once, or raw total. |
 | Ignore comments by PNP TV itself | On by default. |
+| Engagement Integrity | Shadow/live mode, sensitivity, baseline, minimum clean windows, retention, notification floor, overnight window and per-rule switches. |
+| Sentiment | Enable local analysis and set the minimum sample before percentages may support a conclusion. |
 | Recount all comments | Clears the saved comment data and counts again. Use it if comments were deleted. Asks for confirmation. |
 | Reset settings to defaults | Puts every setting back to its default. Keeps the API key and saved data. Asks for confirmation. |
 
@@ -152,14 +177,35 @@ The unit list is at the top of the script in `index.html` (`const UNITS`). To ad
 
 ## How changes are tracked
 
-YouTube only provides current totals, so the dashboard saves a snapshot of the numbers each time it refreshes (at least 5 minutes apart) and compares against it. Snapshots are kept for 7 days in the browser.
+YouTube only provides current totals, so the dashboard saves a snapshot of the numbers each time it refreshes (at least 5 minutes apart) and compares against it. Snapshots are kept every 5 minutes for 48 hours, then one per hour up to 7 days, then one per day up to 90 days.
 
 - Changes shown in *italics* are partial: there is not enough history yet, so they count from the first snapshot saved in that browser.
 - A figure marked **≈** is approximate: snapshots only exist when the dashboard refreshes (at least about 5 minutes apart), so the real gap can be far from the window. Hover a figure for the time it was really measured over, for example "Measured over 32 min". The note under the Changes table also states it, and the CSV adds two columns with the measured minutes.
 - Short windows need frequent refresh. Auto-refresh every 5 minutes uses roughly 1,500 to 3,000 of your 10,000 daily quota units, and more when comments change. Settings shows this estimate, and warns you if your shortest window is shorter than the auto-refresh interval.
-- Snapshots are kept every 5 minutes for 48 hours, then thinned to one per hour up to 7 days, so browser storage stays small.
+- Older snapshots are thinned (see above), so browser storage stays small.
 - Snapshots belong to one browser. Another browser or device builds its own history.
 - If you change the comment counting mode, the comment change figures can be wrong until new snapshots are saved under the new mode.
+
+### What each snapshot records (data schema 3)
+
+Each snapshot holds, for every video: views, likes, comments (the valid count, or the raw count while the valid count is not known), the raw YouTube comment count, and a **quality flag**. The flag records why a number may not be a fresh reading: the whole video came from the last saved numbers, views or likes were hidden and carried forward, comments are off, the video was removed, the valid count was not known yet, the unit is not monitored, comment refresh failed, or the collection took more than 15 minutes and metric completion times materially differ. Each snapshot also records the **counting setup** in force, because a change there moves the comment numbers without any real comment change.
+
+Each snapshot also keeps collection provenance: start and completion time, API request count, videos read and comment-detail videos refreshed. Saved comments keep publication time, reply status, like count and a hashed parent-thread reference, plus an explicit completeness marker when all available comment pages were read. Newly read comments retain the full opaque YouTube comment ID; older saved records remain compatible. These metadata fields never affect contest counting.
+
+Nothing here changes scores, ranks, counting or the change figures: they read the same three numbers as before. Snapshots saved by earlier versions have no flags. They are kept as **legacy history**: usable for views and likes, but their quality is unknown, so they are not used for comment checks. The data schema number is stored in this browser (`pnpcarol.schema`) and is only ever raised.
+
+### Integrity shadow log (phase 2, shadow mode)
+
+After each refresh the dashboard checks its saved history for unusual changes and writes them to a log on the **Data check** page. This is **shadow mode**: nothing appears as an alert, nothing changes scores, ranks or comment counts, and no extra YouTube requests are made. The log exists so the rules and thresholds can be reviewed before anything is switched on.
+
+- **What a logged item means.** A deviation from the unit's own recent baseline, graded Informational, Low, Moderate, High or Critical. It is a prompt to look, not a finding of wrongdoing. Public numbers cannot show whether views or likes are organic, paid or manipulated.
+- **How it is judged.** Gains are measured per 30 and 60 minutes from real elapsed time, against the median of the last 24 hours with a robust spread (MAD, modified Z score) and a noise floor. A change must also pass a size floor, be confirmed by a second window, and clear a data-quality check. Values that were held, hidden, carried forward or from a different counting setup are excluded. A gap is shown as a gap, never as "nothing happened".
+- **Common cause.** If most units rose together, the item is kept but capped at Low and marked as a common cause.
+- **Evidence quality.** History saved before schema 2 has no quality flags, so its items are graded "Low evidence" and cannot rise above Low. The grade before that cap is kept in the log for calibration.
+- **Rules.** Likes: L1 to L6. Views: V1 to V6. Comments: C1 to C10. Cross-metric: X1 to X3. Rules that need publication times or denser history remain in a learning state until those observations exist. X4 is shown only as context and is never an alert.
+- **Needs history.** Most rules need about 12 hours of clean snapshots, and the overnight rules need 3 earlier nights. Until then a check is "learning". The dashboard only records while it is open and refreshing, so keep one tab on auto-refresh at 5 to 10 minutes.
+- **Download.** *Download shadow log (CSV)* on the Data check page. *Pause shadow detection* stops the checks. Events are retained for the configured 30 to 365 days (up to 500); open events are kept until closed. Reviews, audit fields and collection history are included in backup format 3.
+- **Comments.** C1, C2, C3 and C9 look at the comments saved on this device, leaving out the contest's own exclusions (your own channel). They store counts, never author names.
 
 ## Limitations
 
